@@ -1,0 +1,562 @@
+{
+  "2025-01": {
+    "finals": {
+      "check": {
+        "end": "2025-01-31",
+        "entry": 28029,
+        "exit": 38403,
+        "n": 70
+      }
+    },
+    "weeks": {}
+  },
+  "2025-02": {
+    "finals": {
+      "check": {
+        "end": "2025-02-28",
+        "entry": 29324,
+        "exit": 41807,
+        "n": 80
+      }
+    },
+    "weeks": {}
+  },
+  "2025-03": {
+    "finals": {
+      "check": {
+        "end": "2025-03-31",
+        "entry": 28135,
+        "exit": 39849,
+        "n": 97
+      }
+    },
+    "weeks": {}
+  },
+  "2025-04": {
+    "finals": {
+      "check": {
+        "end": "2025-04-30",
+        "entry": 28433,
+        "exit": 43373,
+        "n": 110
+      }
+    },
+    "weeks": {}
+  },
+  "2025-05": {
+    "finals": {
+      "check": {
+        "end": "2025-05-31",
+        "entry": 29269,
+        "exit": 40533,
+        "n": 89
+      }
+    },
+    "weeks": {}
+  },
+  "2025-06": {
+    "finals": {
+      "check": {
+        "end": "2025-06-30",
+        "entry": 28818,
+        "exit": 41810,
+        "n": 102
+      }
+    },
+    "weeks": {}
+  },
+  "2025-07": {
+    "finals": {
+      "check": {
+        "end": "2025-07-31",
+        "entry": 29348,
+        "exit": 41872,
+        "n": 91
+      }
+    },
+    "weeks": {}
+  },
+  "2025-08": {
+    "finals": {
+      "check": {
+        "end": "2025-08-31",
+        "entry": 29164,
+        "exit": 41551,
+        "n": 102
+      }
+    },
+    "weeks": {}
+  },
+  "2025-09": {
+    "finals": {
+      "check": {
+        "end": "2025-09-30",
+        "entry": 26701,
+        "exit": 39996,
+        "n": 106
+      }
+    },
+    "weeks": {}
+  },
+  "2025-10": {
+    "finals": {
+      "check": {
+        "end": "2025-10-31",
+        "entry": 28814,
+        "exit": 45143,
+        "n": 89
+      }
+    },
+    "weeks": {}
+  },
+  "2025-11": {
+    "finals": {
+      "check": {
+        "end": "2025-11-30",
+        "entry": 27893,
+        "exit": 43079,
+        "n": 127
+      }
+    },
+    "weeks": {}
+  },
+  "2025-12": {
+    "finals": {
+      "check": {
+        "end": "2025-12-31",
+        "entry": 28832,
+        "exit": 45321,
+        "n": 118
+      }
+    },
+    "weeks": {}
+  },
+  "2026-01": {
+    "finals": {
+      "check": {
+        "end": "2026-01-31",
+        "entry": 29772,
+        "exit": 45540,
+        "n": 75
+      }
+    },
+    "weeks": {}
+  },
+  "2026-02": {
+    "finals": {
+      "check": {
+        "end": "2026-02-28",
+        "entry": 29322,
+        "exit": 47315,
+        "n": 83
+      }
+    },
+    "weeks": {}
+  },
+  "2026-03": {
+    "finals": {
+      "check": {
+        "end": "2026-03-31",
+        "entry": 31734,
+        "exit": 49134,
+        "n": 110
+      }
+    },
+    "weeks": {}
+  },
+  "2026-04": {
+    "finals": {
+      "check": {
+        "end": "2026-04-30",
+        "entry": 30290,
+        "exit": 53543,
+        "n": 99
+      }
+    },
+    "weeks": {}
+  },
+  "2026-05": {
+    "finals": {
+      "check": {
+        "end": "2026-05-31",
+        "entry": 30661,
+        "exit": 51950,
+        "n": 122
+      }
+    },
+    "weeks": {}
+  },
+  "2026-06": {
+    "finals": {
+      "check": {
+        "end": "2026-06-30",
+        "entry": 31743,
+        "exit": 54018,
+        "n": 96
+      }
+    },
+    "weeks": {}
+  },
+  "2026-07": {
+    "finals": {
+      "check": {
+        "end": "2026-07-31",
+        "entry": 31807,
+        "exit": 53345,
+        "n": 99
+      }
+    },
+    "weeks": {}
+  },
+  "2026-08": {
+    "finals": {
+      "check": {
+        "end": "2026-08-31",
+        "entry": 33156,
+        "exit": 58472,
+        "n": 131
+      }
+    },
+    "weeks": {}
+  },
+  "2026-09": {
+    "finals": {
+      "check": {
+        "end": "2026-09-30",
+        "entry": 33702,
+        "exit": 56771,
+        "n": 123
+      },
+      "time": {
+        "days": 20.8,
+        "drive": 66.3,
+        "driveN": 210,
+        "end": "2026-09-30",
+        "n": 179,
+        "rDrive": null,
+        "rDriveN": 0,
+        "rd": null,
+        "rn": 0,
+        "training": 102.6,
+        "trainingN": 210
+      }
+    },
+    "weeks": {}
+  },
+  "2026-10": {
+    "finals": {
+      "cancel": {
+        "end": "2026-10-31",
+        "paid": 285350,
+        "revenue": 16441608.74,
+        "share": 1.74
+      },
+      "check": {
+        "end": "2026-10-31",
+        "entry": 32568,
+        "exit": 57754,
+        "n": 115,
+        "target": null
+      },
+      "time": {
+        "days": 12,
+        "drive": 70.8,
+        "driveN": 198,
+        "end": "2026-10-31",
+        "n": 207,
+        "rDrive": null,
+        "rDriveN": 0,
+        "rd": null,
+        "rn": 0,
+        "training": 118.6,
+        "trainingN": 198
+      }
+    },
+    "weeks": {
+      "2026-10-04": {
+        "check": {
+          "end": "2026-10-04",
+          "entry": 34169,
+          "exit": 48273,
+          "n": 11,
+          "start": "2026-10-01",
+          "target": null
+        },
+        "time": {
+          "days": 21.3,
+          "end": "2026-10-04",
+          "n": 22,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-09-28"
+        }
+      },
+      "2026-10-11": {
+        "check": {
+          "end": "2026-10-11",
+          "entry": 32185,
+          "exit": 59869,
+          "n": 13,
+          "start": "2026-10-05",
+          "target": null
+        },
+        "time": {
+          "days": 9,
+          "end": "2026-10-11",
+          "n": 82,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-10-05"
+        }
+      },
+      "2026-10-18": {
+        "check": {
+          "end": "2026-10-18",
+          "entry": 33135,
+          "exit": 59370,
+          "n": 38,
+          "start": "2026-10-12",
+          "target": null
+        },
+        "time": {
+          "days": 10.8,
+          "end": "2026-10-18",
+          "n": 35,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-10-12"
+        }
+      },
+      "2026-10-25": {
+        "check": {
+          "end": "2026-10-25",
+          "entry": 37666,
+          "exit": 54508,
+          "n": 12,
+          "start": "2026-10-19",
+          "target": null
+        },
+        "norm": {
+          "absent": 43,
+          "beforeG": 33,
+          "bought": 13,
+          "end": "2026-10-25",
+          "expiring": 135,
+          "extra": 35,
+          "issued": "2026-10-26",
+          "listed": 422,
+          "long": 1046,
+          "noMaster": 53,
+          "onTime": 0,
+          "passed": 9,
+          "reached": 44,
+          "removed": 123,
+          "start": "2026-10-19"
+        },
+        "time": {
+          "days": 16.5,
+          "end": "2026-10-25",
+          "n": 19,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-10-19",
+          "waiting": 59
+        }
+      },
+      "2026-10-31": {
+        "check": {
+          "end": "2026-10-31",
+          "entry": 30243,
+          "exit": 59080,
+          "n": 41,
+          "start": "2026-10-26",
+          "target": null
+        }
+      }
+    }
+  },
+  "2026-11": {
+    "finals": {
+      "cancel": {
+        "end": "2026-11-30",
+        "paid": 256950,
+        "revenue": 14969120,
+        "share": 1.72
+      },
+      "check": {
+        "end": "2026-11-30",
+        "entry": 34089,
+        "exit": 60785,
+        "n": 98,
+        "target": 59300
+      }
+    },
+    "weeks": {
+      "2026-11-01": {
+        "norm": {
+          "absent": 39,
+          "attempts": 129,
+          "beforeG": 30,
+          "bought": 15,
+          "done": 24,
+          "early": 1,
+          "end": "2026-11-01",
+          "expiring": 140,
+          "extra": 28,
+          "gibdd": 82,
+          "gibddLessons": 17.8,
+          "issued": "2026-11-02",
+          "lessons": 13.2,
+          "listed": 416,
+          "long": 1064,
+          "noMaster": 44,
+          "onTime": 0,
+          "passed": 9,
+          "reached": 51,
+          "removed": 134,
+          "ruliCount": 16,
+          "ruliDays": null,
+          "ruliIdle": 0,
+          "ruliPace": 0,
+          "start": "2026-10-26",
+          "studying": 4052,
+          "target": 17
+        },
+        "time": {
+          "days": 14.9,
+          "end": "2026-11-01",
+          "n": 66,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-10-26",
+          "waiting": 80
+        }
+      },
+      "2026-11-08": {
+        "cancel": {
+          "basis": "mtd",
+          "end": "2026-11-08",
+          "paid": 19700,
+          "revenue": 3273847,
+          "share": 0.6,
+          "start": "2026-11-02"
+        },
+        "check": {
+          "end": "2026-11-08",
+          "entry": 37395,
+          "exit": 58702,
+          "n": 21,
+          "start": "2026-11-02",
+          "target": 59300
+        }
+      },
+      "2026-11-15": {
+        "check": {
+          "end": "2026-11-15",
+          "entry": 33292,
+          "exit": 64011,
+          "n": 26,
+          "start": "2026-11-09",
+          "target": 59300
+        }
+      },
+      "2026-11-22": {
+        "check": {
+          "end": "2026-11-22",
+          "entry": 36106,
+          "exit": 62091,
+          "n": 26,
+          "start": "2026-11-16",
+          "target": 59300
+        },
+        "norm": {
+          "absent": 27,
+          "attempts": 128,
+          "beforeG": 40,
+          "bought": 21,
+          "done": 14,
+          "early": 5,
+          "end": "2026-11-22",
+          "expiring": 144,
+          "extra": 7,
+          "gibdd": 87,
+          "gibddLessons": 17.9,
+          "issued": "2026-11-23",
+          "lessons": 12.6,
+          "listed": 432,
+          "long": 1088,
+          "noMaster": 61,
+          "onTime": 0,
+          "passed": 12,
+          "reached": 55,
+          "removed": 147,
+          "ruliCount": 21,
+          "ruliDays": 22.1,
+          "ruliIdle": 1,
+          "ruliPace": 1,
+          "start": "2026-11-16",
+          "studying": 4048,
+          "target": 17
+        },
+        "time": {
+          "days": 19.3,
+          "end": "2026-11-22",
+          "n": 48,
+          "rd": 21.6,
+          "rn": 9,
+          "start": "2026-11-16",
+          "waiting": 49
+        }
+      },
+      "2026-11-29": {
+        "check": {
+          "end": "2026-11-29",
+          "entry": 30045,
+          "exit": 57823,
+          "n": 25,
+          "start": "2026-11-23",
+          "target": 59300
+        },
+        "norm": {
+          "absent": 35,
+          "asOf": "2026-11-29",
+          "attempts": 132,
+          "beforeG": 36,
+          "bought": 23,
+          "done": 21,
+          "early": 4,
+          "end": "2026-11-29",
+          "expiring": 146,
+          "extra": 22,
+          "gibdd": 97,
+          "gibddLessons": 18.2,
+          "issued": "2026-11-30",
+          "lessons": 12.7,
+          "listed": 424,
+          "long": 1122,
+          "noMaster": 52,
+          "onTime": 0,
+          "passed": 14,
+          "reached": 57,
+          "removed": 127,
+          "ruliCount": 21,
+          "ruliDays": 21.9,
+          "ruliIdle": 2,
+          "ruliPace": 3,
+          "start": "2026-11-23",
+          "studying": 4056,
+          "target": 17
+        },
+        "time": {
+          "days": 23,
+          "end": "2026-11-29",
+          "n": 24,
+          "rd": 19,
+          "rn": 1,
+          "start": "2026-11-23",
+          "waiting": 47
+        }
+      }
+    }
+  }
+}
