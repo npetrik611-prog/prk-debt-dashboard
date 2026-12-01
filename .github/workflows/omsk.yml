@@ -1,0 +1,58 @@
+name: Отчёты Омска
+on:
+  schedule:
+    - cron: '30 0 * * 1'
+    - cron: '30 1 2,5 * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: omsk-reports
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Проверить подключение к таблицам
+        env:
+          HAS_KEY: ${{ secrets.OMSK_GOOGLE_CREDENTIALS != '' }}
+          HAS_PROVIDER: ${{ vars.OMSK_GOOGLE_PROVIDER != '' && vars.OMSK_GOOGLE_SERVICE_ACCOUNT != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ] && [ "$HAS_PROVIDER" != "true" ]; then
+            echo "::error::Требуется доступ GitHub к закрытым отчётам Google только на чтение. Последний выпуск сохранён."
+            exit 1
+          fi
+      - name: Вход Google с правом чтения таблиц
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.OMSK_GOOGLE_PROVIDER }}
+          service_account: ${{ vars.OMSK_GOOGLE_SERVICE_ACCOUNT }}
+          credentials_json: ${{ secrets.OMSK_GOOGLE_CREDENTIALS }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
+          create_credentials_file: false
+      - name: Сверить четыре источника и обновить архив
+        env:
+          SHEETS_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          OMSK_RELEASE_SHEET: ${{ vars.OMSK_RELEASE_SHEET }}
+        run: python3 omsk_reports/update.py --live
+      - name: Сохранить проверенный выпуск и опубликовать
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- site/cities/omsk/data.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- site/cities/omsk/data.json
+            git commit -m 'Обновить отчёты Омска'
+            git push origin HEAD:main
+          fi
+          # Retry Pages even if a previous collection committed but deployment failed.
+          gh workflow run pages.yml --ref main -f city_only=true
