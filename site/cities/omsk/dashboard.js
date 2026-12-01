@@ -150,6 +150,7 @@ function detail(root,k){
       box("Практика ГИБДД · категория B",[["n","Учеников в расчёте"],["entry","Средний чек на входе"," р."],["exit","Средний чек на выходе"," р."],["target","Ориентир"," р."]],"На выходе учитываем оплаты по договору за вычетом возвратов по день первой успешной сдачи включительно.");
     }
     root.append(grid);
+    if(k==="check" && r.n===0)root.append(el("p","note","За этот период в расчёте нет учеников. Средний чек не рассчитывается."));
     const change=delta(k,r);if(change)root.append(el("p","note",spec.label[0].toUpperCase()+spec.label.slice(1)+" · "+change.label));
   }
   const link=el("a","link","Открыть исходный отчёт ↗");link.href="https://docs.google.com/spreadsheets/d/"+spec.id+"/edit#gid="+spec.gid;link.target="_blank";link.rel="noopener noreferrer";root.append(link);
