@@ -70,10 +70,27 @@ details li{margin:6px 0}
 @media(max-width:1100px){.cities{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div+div{border-top:1px solid #57452D;margin-top:16px;padding-top:14px}.hero>div:nth-child(2){border-left:0;margin-left:0;padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){main{padding-block:12px 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.hero{grid-template-columns:1fr}.hero>div+div{border-left:0;border-top:1px solid #57452D;margin:14px 0 0;padding:14px 0 0}.cities{grid-template-columns:1fr 1fr}.big{font-size:34px}h1{font-size:22px}.mast .lbl{display:none}table{min-width:720px}}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,265px);align-items:start;gap:14px}
+.history{padding:15px 17px;border-left:3px solid var(--accd)}
+.history h2{margin:0 0 8px;font-size:15px}.history h2:before{display:none}
+.history .amount{font-size:24px;font-weight:600;white-space:nowrap}
+.history p{margin:2px 0;color:var(--muted);font-size:12px}
+.history .all{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.history .all strong{color:var(--acc)}
+.history details{margin-top:8px;padding:5px 0;background:none;border:0}
+.history dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:6px 0}
+.history dd{margin:0;text-align:right;color:var(--ink)}
+.roz-link{display:inline-block;margin-top:10px;color:var(--acc);font-size:12px;text-underline-offset:3px}
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+.hero>div{min-width:0}.hero>div+div{padding-left:12px;margin-left:12px}
+.src .srow{flex-wrap:wrap;gap:2px 10px}.big{font-size:clamp(30px,2.7vw,44px)}
+@media(max-width:1250px){.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div+div{border-top:1px solid #57452D;margin-top:12px;padding-top:12px}.hero>div:nth-child(2){border-left:0;margin-left:0;padding-left:0}}
+@media(max-width:850px){.overview{grid-template-columns:1fr}.history{width:100%}}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero>div+div{margin-left:0;padding-left:0}.cities{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 </style>
 <aside id="freshness" style="padding:12px 20px;background:#2A2112;color:#FFD57F;font:15px/1.5 'Segoe UI',sans-serif" role="status"></aside>
 <script>
-(()=>{const dataDay='2026-11-30';function check(){
+(()=>{const dataDay='2026-12-01';function check(){
 const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Omsk',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const yesterday=new Date(Date.UTC(+p.year,+p.month-1,+p.day)-86400000).toISOString().slice(0,10);
 const el=document.getElementById('freshness');
@@ -88,6 +105,7 @@ else{el.textContent='Последний полный день данных: '+da
 
 <div class="tabs" id="tabs"></div>
 
+<div class="overview">
 <section class="hero">
  <div>
   <div class="k" id="heroK"></div>
@@ -102,18 +120,27 @@ else{el.textContent='Последний полный день данных: '+da
   <p class="note">Все деньги — от учеников, которые больше месяца не платили и снова начали (правило ИА). «Из списков» — ученик есть в рабочей таблице. Это само по себе не подтверждает оплату после звонка менеджера. «Вернулись сами» — в списках его нет.</p>
  </div>
 </section>
+<aside class="panel history" aria-label="Сводка с 17 ноября">
+ <h2>17–30 ноября</h2>
+ <strong class="amount" id="novTotal"></strong>
+ <p id="novPlan"></p>
+ <details><summary>По городам и источникам</summary><dl id="novCities"></dl></details>
+ <div class="all"><p id="allLabel"></p><strong class="amount" id="allTotal"></strong></div>
+</aside>
+</div>
 
-<section aria-label="Итоги ноября"><h2>Итоги 17–30 ноября и цель до 15 декабря</h2><p>По сети за 30 ноября — 226 002 р. против 22 100 р. днём ранее. Все поступления за день — из рабочих списков. Заплатили 14 учеников, из них впервые за этап — 12. За 17–30 ноября сбор вырос с 910 494 р. до 1 136 496 р. Выполнение плана — с 27,7% до 34,5%. Из списков за этап поступило 956 888 р., самостоятельно вернувшиеся внесли 179 608 р. Отставание от плана на дату выросло с 2 144 506 р. до 2 153 504 р. На последний день для выполнения плана требовалось 2 379 506 р. Цель нового этапа с 1 по 15 декабря включительно — 6 060 000 р. по сети, в среднем 404 000 р. в день.</p><details><summary style="cursor:pointer">Результаты и цели городов</summary><p>Омск. За 30 ноября — 21 900 р. За этап 17–30 ноября — 350 250 р. из 2 000 000 р. (17,5%). В основном списке с отметкой по-прежнему 652 из 658 строк. В списке без долга число назначенных выросло с 757 до 848, с результатом обработки — с 434 до 482. Цель на 1–15 декабря — 3 730 000 р.</p><p>Тюмень. За 30 ноября — 40 202 р. За этап 17–30 ноября — 247 296 р. из 170 000 р. (145,5%). Число обработанных строк осталось прежним — 308 из 423. Цель на 1–15 декабря — 500 000 р.</p><p>Сочи. За 30 ноября — 0 р. За этап 17–30 ноября — 78 450 р. из 330 000 р. (23,8%). Обработанных строк стало 268 из 277, на прошлом снимке было 267. Обновились отметки в 24 строках. Цель на 1–15 декабря — 930 000 р.</p><p>Санкт-Петербург. За 30 ноября — 136 000 р. За этап 17–30 ноября — 313 250 р. из 150 000 р. (208,8%). Отметки есть во всех 137 строках, как и на прошлом снимке. В рабочем листе по-прежнему требуется указать ответственных. Цель на 1–15 декабря — 400 000 р.</p><p>Екатеринбург. За 30 ноября — 27 900 р. За этап 17–30 ноября — 147 250 р. из 640 000 р. (23,0%). Обработка списков без изменений — 61 из 62 строк основного списка и 107 из 118 дополнительного. Цель на 1–15 декабря — 500 000 р.</p></details></section>
+
 <h2>Города</h2>
 <div class="cities" id="cities"></div>
-<div class="keys"><span><i style="background:var(--ok)"></i>идёт по плану или лучше</span><span><i style="background:var(--warn)"></i>отстаёт меньше чем на 30%</span><span><i style="background:var(--bad)"></i>отстаёт больше чем на 30%</span><span><i style="background:#fff"></i>белая черта — сколько должно быть собрано к сегодняшнему дню</span></div>
+<div class="keys"><span><i style="background:var(--ok)"></i>идёт по плану или лучше</span><span><i style="background:var(--warn)"></i>отстаёт меньше чем на 30%</span><span><i style="background:var(--bad)"></i>отстаёт больше чем на 30%</span><span><i style="background:#fff"></i>белая черта — сколько должно быть собрано к дате отчёта</span></div>
 
 <h2>Как копятся деньги</h2>
 <div class="panel"><svg id="chart" viewBox="0 0 1200 280" width="100%" role="img" aria-label="План и факт нарастающим итогом"></svg>
  <div class="keys"><span><i style="background:#6E6676"></i>план нарастающим итогом</span><span><i style="background:var(--acc)"></i>факт нарастающим итогом</span><span><i style="background:#5B4320"></i>факт за день</span></div></div>
 
+<section id="workSnapshot">
 <h2>Работа менеджеров</h2>
-<p class="sub" id="worknote">Работа со списками по снимкам 30 ноября и 1 декабря. Сумма долга взята из исходных списков. В Омске требуют уточнения отметки по 43 обработанным строкам основного списка. Подтверждённые поступления показаны за 17–30 ноября.</p>
+<p class="sub" id="worknote">Списки на 2 декабря. Под числом обработанных строк показано изменение числа строк с результатом с 1 декабря. Долг взят из исходных списков. В колонке оплат — подтверждённые поступления за 1 декабря.</p>
 <div class="panel wrap">
  <table id="funnel"></table>
  <div class="keys" id="skeys"></div>
@@ -125,6 +152,7 @@ else{el.textContent='Последний полный день данных: '+da
  <table id="nodebt"></table>
 </div>
 
+</section>
 <details><summary>Как считаем</summary><ul>
  <li><strong>План</strong> — цель ИА на ФОТ АУП по городам: к 30.11, к 15.12, к 30.12. Каждая сумма — отдельно на свой этап.</li>
  <li><strong>План дня</strong> = план этапа ÷ календарные дни этапа. Этап 1 — с 17.11 по 30.11 (14 дней), этап 2 — с 01.12 по 15.12 (15 дней), этап 3 — с 16.12 по 30.12 (15 дней).</li>
@@ -136,7 +164,7 @@ else{el.textContent='Последний полный день данных: '+da
 </main>
 <script>
 const D = {
- dataDate:'2026-11-30', updated:'01.12.2026 в 09:44',
+ dataDate:'2026-12-01', updated:'02.12.2026 в 10:02',
  cities:['Омск','Тюмень','Сочи','Санкт-Петербург','Екатеринбург'],
  stages:[
   {name:'Этап 1',to:'до 30.11',from:'2026-11-17',end:'2026-11-30',plan:{'Омск':2000000,'Тюмень':170000,'Сочи':330000,'Санкт-Петербург':150000,'Екатеринбург':640000}},
@@ -144,7 +172,7 @@ const D = {
   {name:'Этап 3',to:'до 30.12',from:'2026-12-16',end:'2026-12-30',plan:{'Омск':2000000,'Тюмень':170000,'Сочи':330000,'Санкт-Петербург':150000,'Екатеринбург':640000}}
  ],
  // факт по дням: {дата: {город: [из списков, вернулись сами]}}
- fact:{"2026-11-17":{"Омск":[1300,24450],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,14900]},"2026-11-18":{"Омск":[0,8000],"Тюмень":[27294,0],"Сочи":[23000,0],"Санкт-Петербург":[25000,0],"Екатеринбург":[0,0]},"2026-11-19":{"Омск":[0,17100],"Тюмень":[10633,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[7350,0]},"2026-11-20":{"Омск":[43000,13900],"Тюмень":[38216,0],"Сочи":[10000,0],"Санкт-Петербург":[22250,0],"Екатеринбург":[1300,0]},"2026-11-21":{"Омск":[11450,19500],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[6000,0]},"2026-11-22":{"Омск":[30700,0],"Тюмень":[0,0],"Сочи":[14450,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-23":{"Омск":[6000,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[30000,0],"Екатеринбург":[10300,0]},"2026-11-24":{"Омск":[11300,0],"Тюмень":[22300,0],"Сочи":[0,0],"Санкт-Петербург":[40000,0],"Екатеринбург":[14800,0]},"2026-11-25":{"Омск":[10300,21450],"Тюмень":[38150,10633],"Сочи":[16000,0],"Санкт-Петербург":[10000,0],"Екатеринбург":[18000,0]},"2026-11-26":{"Омск":[7300,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[21450,0]},"2026-11-27":{"Омск":[25525,45175],"Тюмень":[13934,0],"Сочи":[0,0],"Санкт-Петербург":[50000,0],"Екатеринбург":[25250,0]},"2026-11-28":{"Омск":[24800,0],"Тюмень":[45934,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-29":{"Омск":[2600,4500],"Тюмень":[0,0],"Сочи":[15000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-30":{"Омск":[21900,0],"Тюмень":[40202,0],"Сочи":[0,0],"Санкт-Петербург":[136000,0],"Екатеринбург":[27900,0]}}, work:{},
+ fact:{"2026-11-17":{"Омск":[1300,24450],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,14900]},"2026-11-18":{"Омск":[0,8000],"Тюмень":[27294,0],"Сочи":[23000,0],"Санкт-Петербург":[25000,0],"Екатеринбург":[0,0]},"2026-11-19":{"Омск":[0,17100],"Тюмень":[10633,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[7350,0]},"2026-11-20":{"Омск":[43000,13900],"Тюмень":[38216,0],"Сочи":[10000,0],"Санкт-Петербург":[22250,0],"Екатеринбург":[1300,0]},"2026-11-21":{"Омск":[11450,19500],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[6000,0]},"2026-11-22":{"Омск":[30700,0],"Тюмень":[0,0],"Сочи":[14450,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-23":{"Омск":[6000,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[30000,0],"Екатеринбург":[10300,0]},"2026-11-24":{"Омск":[11300,0],"Тюмень":[22300,0],"Сочи":[0,0],"Санкт-Петербург":[40000,0],"Екатеринбург":[14800,0]},"2026-11-25":{"Омск":[10300,21450],"Тюмень":[38150,10633],"Сочи":[16000,0],"Санкт-Петербург":[10000,0],"Екатеринбург":[18000,0]},"2026-11-26":{"Омск":[7300,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[21450,0]},"2026-11-27":{"Омск":[25525,45175],"Тюмень":[13934,0],"Сочи":[0,0],"Санкт-Петербург":[50000,0],"Екатеринбург":[25250,0]},"2026-11-28":{"Омск":[24800,0],"Тюмень":[45934,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-29":{"Омск":[2600,4500],"Тюмень":[0,0],"Сочи":[15000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-30":{"Омск":[21900,0],"Тюмень":[40202,0],"Сочи":[0,0],"Санкт-Петербург":[136000,0],"Екатеринбург":[27900,0]},"2026-12-01":{"Омск":[14450,26675],"Тюмень":[21900,0],"Сочи":[10700,10000],"Санкт-Петербург":[39300,0],"Екатеринбург":[0,0]}}, work:{},
  mgr:{},
  stNames:['Не обработан','Не берёт трубку','Ждём оплату','Частично оплатил','Оплатил','Отказ от оплаты','Проверка РОЗ','Согласована пауза','Нет долга / отчислен','Результат уточнить'],
  stColors:['#4A434F','#8C8494','#FFB731','#C98A1E','#3FBF7F','#FF5A4E','#7FA7FF','#5D7A9E','#A07A5B','#A1A1AA']
@@ -156,14 +184,25 @@ const dt=s=>new Date(s+'T00:00:00');
 const days=(a,b)=>Math.round((dt(b)-dt(a))/864e5)+1;
 const ddmm=s=>s.slice(8,10)+'.'+s.slice(5,7);
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
-let cur=0;
+const currentStage=Math.max(1,D.stages.findLastIndex(s=>s.from<=D.dataDate));
+let cur=currentStage;
+function historySummary(){
+ const november=stageCalc(D.stages[0]);
+ document.getElementById('novTotal').textContent=rub(november.totF);
+ document.getElementById('novPlan').textContent=pct(november.totF/november.plan)+' от плана '+rub(november.plan);
+ const items=D.cities.map(c=>[c,november.c[c].f]);
+ items.push(['Из списков',november.totL],['Вернулись сами',november.totO]);
+ document.getElementById('novCities').innerHTML=items.map(([label,amount])=>`<dt>${label}</dt><dd>${rub(amount)}</dd>`).join('');
+ document.getElementById('allLabel').textContent='Всего с 17.11 по '+ddmm(D.dataDate);
+ document.getElementById('allTotal').textContent=rub(D.stages.reduce((total,s)=>total+stageCalc(s).totF,0));
+}
 function stageCalc(s){
  const len=days(s.from,s.end); const started=D.dataDate>=s.from;
  const passed=started?Math.min(len,days(s.from,D.dataDate)):0; const left=len-passed;
  const c={}; let totF=0,totL=0,totO=0,yest=0;
  for(const city of D.cities){
   let f=0,fl=0,fo=0,y=0;
-  for(const [d,v] of Object.entries(D.fact)){ if(d<s.from||d>s.end) continue; const [a,b]=v[city]||[0,0]; f+=a+b; fl+=a; fo+=b; if(d===D.dataDate){y=a+b;} }
+  for(const [d,v] of Object.entries(D.fact)){ if(d<s.from||d>s.end||d>D.dataDate) continue; const [a,b]=v[city]; f+=a+b; fl+=a; fo+=b; if(d===(D.dataDate<s.end?D.dataDate:s.end)){y=a+b;} }
   const plan=s.plan[city], due=plan*passed/len;
   c[city]={plan,f,fl,fo,y,due,dayPlan:plan/len,need:left>0?Math.max(0,plan-f)/left:0,ratio:due?f/due:null};
   totF+=f;totL+=fl;totO+=fo;yest+=y;
@@ -172,21 +211,23 @@ function stageCalc(s){
  return {len,passed,left,started,c,plan,totF,totL,totO,yest,due,dayPlan:plan/len,need:left>0?Math.max(0,plan-totF)/left:0};
 }
 const cls=r=>r==null?'':r>=1?'ok':r>=0.7?'warn':'bad';
+const cityPages={'Омск':'omsk-roz-2026-11-24','Тюмень':'tyumen-roz','Сочи':'sochi-roz','Санкт-Петербург':'spb-roz','Екатеринбург':'ekb-roz'};
 const lbl=r=>r==null?'не начат':r>=1?'по плану':r>=0.7?'отстаёт':'сильно отстаёт';
 function render(){
  const s=D.stages[cur], R=stageCalc(s);
  document.getElementById('sub').textContent=`Данные за ${ddmm(D.dataDate)} · обновлено ${D.updated} · этап ${s.name.slice(-1)}: ${ddmm(s.from)}–${ddmm(s.end)}, ${R.started?`прошло ${R.passed} из ${R.len} дн.`:'ещё не начался'}`;
- document.getElementById('tabs').innerHTML=D.stages.map((x,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">${x.name} · ${x.to}<small>план ${mln(sum(x.plan))}</small></button>`).join('');
+ document.getElementById('tabs').innerHTML=D.stages.map((x,i)=>i===0?'':`<button class="${i===cur?'on':''}" aria-pressed="${i===cur}" data-i="${i}">${ddmm(x.from)}–${ddmm(x.end)}<small>план ${rub(sum(x.plan))}</small></button>`).join('');
+ document.getElementById('workSnapshot').hidden=cur!==currentStage;
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
- document.getElementById('heroK').textContent=`Собрано по сети за ${s.name.toLowerCase()} — план ${rub(R.plan)}`;
- document.getElementById('heroBig').innerHTML=`${rub(R.totF)} <small>${pct(R.totF/R.plan)} плана</small>`;
+ document.getElementById('heroK').textContent=`Собрано по сети · ${ddmm(s.from)}–${ddmm(s.end)} · план ${rub(R.plan)}`;
+ document.getElementById('heroBig').innerHTML=R.started?`${rub(R.totF)} <small>${pct(R.totF/R.plan)} плана</small>`:'—';
  document.getElementById('heroBar').style.width=Math.min(100,R.totF/R.plan*100)+'%';
  document.getElementById('heroMark').style.left=`calc(${Math.min(100,R.due/R.plan*100)}% - 1px)`;
- document.getElementById('heroL1').textContent=R.started?`к ${ddmm(D.dataDate)} по плану: ${rub(R.due)}`:'этап не начался';
+ document.getElementById('heroL1').textContent=R.started?`к ${ddmm(D.dataDate<s.end?D.dataDate:s.end)} по плану: ${rub(R.due)}`:'этап не начался';
  document.getElementById('heroL2').textContent=`цель ${ddmm(s.end)}: ${rub(R.plan)}`;
  const gap=R.totF-R.due;
  document.getElementById('heroKv').innerHTML=R.started?`
-  <span>За ${ddmm(D.dataDate)} собрали</span><strong>${rub(R.yest)}</strong>
+  <span>За ${ddmm(D.dataDate<s.end?D.dataDate:s.end)} собрали</span><strong>${rub(R.yest)}</strong>
   <span>План на день</span><strong>${rub(R.dayPlan)}</strong>
   <span>${gap<0?'Отставание от плана':'Опережение плана'}</span><strong class="${gap<0?'neg':'pos'}">${gap<0?'−':'+'}${rub(Math.abs(gap))}</strong>
   <span>${R.left?'Чтобы успеть, нужно в день':'Статус этапа'}</span><strong>${R.left?rub(R.need):'Завершён'}</strong>
@@ -194,11 +235,12 @@ function render(){
   <span>План этапа</span><strong>${rub(R.plan)}</strong><span>План на день</span><strong>${rub(R.dayPlan)}</strong><span>Дней в этапе</span><strong>${R.len}</strong>`;
  document.getElementById('cities').innerHTML=D.cities.map(city=>{const x=R.c[city];const r=R.started?x.ratio:null;return `
   <div class="card ${cls(r)}"><h3>${city==='Санкт-Петербург'?'СПб':city==='Екатеринбург'?'Екб':city}<span class="pill">${lbl(r)}</span></h3>
-  <div class="fact">${rub(x.f)}</div><div class="of">из ${rub(x.plan)} · ${pct(x.f/x.plan)}</div>
+  <div class="fact">${R.started?rub(x.f):'—'}</div><div class="of">из ${rub(x.plan)}${R.started?' · '+pct(x.f/x.plan):''}</div>
   <div class="bar sm"><i style="width:${Math.min(100,x.f/x.plan*100)}%"></i><b style="left:calc(${Math.min(100,x.due/x.plan*100)}% - 1px)"></b></div>
-  <div class="row"><span>За ${ddmm(D.dataDate)}</span><strong>${rub(x.y)}</strong></div>
+  ${R.started?`<div class="row"><span>За ${ddmm(D.dataDate<s.end?D.dataDate:s.end)}</span><strong>${rub(x.y)}</strong></div>`:''}
   <div class="row"><span>План дня</span><strong>${rub(x.dayPlan)}</strong></div>
-  <div class="row"><span>${R.started && !R.left?'Итог относительно плана':'Нужно в день'}</span><strong class="${R.started&&x.need>x.dayPlan?'neg':''}">${R.started && !R.left?(x.f>=x.plan?'+':'−')+rub(Math.abs(x.f-x.plan)):rub(R.started?x.need:x.dayPlan)}</strong></div></div>`}).join('');
+  <div class="row"><span>${R.started && !R.left?'Итог относительно плана':'Нужно в день'}</span><strong class="${R.started&&x.need>x.dayPlan?'neg':''}">${R.started && !R.left?(x.f>=x.plan?'+':'−')+rub(Math.abs(x.f-x.plan)):rub(R.started?x.need:x.dayPlan)}</strong></div>
+  ${cur===currentStage?`<a class="roz-link" href="https://npetrik611-prog.github.io/prk-debt-dashboard/${cityPages[city]}.html">Задание РОЗа</a>`:''}</div>`}).join('');
  // split
  const shL=R.totF?R.totL/R.totF:0, shO=R.totF?R.totO/R.totF:0;
  document.getElementById('split').innerHTML=R.totF?`<div class="sbar"><i style="width:${shL*100}%;background:var(--acc)"></i><i style="width:${shO*100}%;background:#8C8494"></i></div>
@@ -232,20 +274,20 @@ function funnel(){
   const sub=(D.mgr[c]||[]).map(m=>`<tr class="mg" data-c="${c}" hidden><td style="padding-left:22px;color:var(--muted)">${m[0]}</td><td class="n">${m[1]}</td><td></td><td class="n">${m[2]} <span style="color:var(--muted)">(${pct(m[2]/m[1])})</span></td><td></td><td class="n">${rub(m[3])}</td><td class="n" style="color:var(--ok)">${rub(m[4])}</td><td class="n">${pct(m[4]/m[3])}</td><td class="n ${m[5]?'neg':''}">${m[5]}</td><td></td></tr>`).join('');
   return `<tr class="ct" data-c="${c}" style="cursor:pointer"><td><strong>▸ ${c}</strong></td><td class="n">${w.list}</td><td class="n">${pct(w.assigned/w.list)}</td><td class="n">${done} <span style="color:var(--muted)">(${pct(done/w.list)})</span></td><td class="n">${reached}</td><td class="n">${promisedN} · ${rub(w.promised)}</td><td class="n" style="color:var(--ok)">${w.st[4]+w.st[3]} · ${rub(w.paid)}</td><td class="n">${pct(w.paid/w.promised)}</td><td class="n ${w.late?'neg':''}">${w.late}</td>
   <td><div class="stack">${w.st.map((v,i)=>`<i title="${D.stNames[i]}: ${v}" style="width:${v/tot*100}%;background:${D.stColors[i]}"></i>`).join('')}</div></td></tr>${sub}`}).join('');
- document.getElementById('funnel').innerHTML=`<tr><th>Город</th><th class="n">В списке</th><th class="n">Распределено</th><th class="n">Обработано</th><th class="n">Дозвонились</th><th class="n">Обещали оплатить</th><th class="n">Оплатили (АШК)</th><th class="n">Обещания → деньги</th><th class="n">Просрочено обещаний</th><th>Статусы</th></tr>${rows}`;
+ document.getElementById('funnel').innerHTML=`<tr><th>Город</th><th class="n">В списке</th><th class="n">Распределено</th><th class="n">Обработано</th><th class="n">Дозвонились</th><th class="n">Обещали оплатить</th><th class="n">Оплатили за этап (АШК)</th><th class="n">Обещания → деньги</th><th class="n">Просрочено обещаний</th><th>Статусы</th></tr>${rows}`;
  document.querySelectorAll('#funnel tr.ct').forEach(tr=>tr.onclick=()=>{const open=tr.classList.toggle('open');tr.querySelector('strong').textContent=(open?'▾ ':'▸ ')+tr.dataset.c;document.querySelectorAll(`#funnel tr.mg[data-c="${tr.dataset.c}"]`).forEach(r=>r.hidden=!open)});
  document.getElementById('skeys').innerHTML='<span style="width:100%">На общей ссылке показаны итоги по городам без персональных данных.</span>'+D.stNames.map((n,i)=>`<span><i style="background:${D.stColors[i]}"></i>${n}</span>`).join('');
 }
-// Работа менеджеров: таблица должников на 01.12.2026. st — число учеников по статусам в порядке stNames.
-const W={"Омск":{"debt":11856728.76,"st":[6,344,53,0,3,58,3,14,134,43],"assigned":658,"mgr":[],"list":658,"mark":"Подтверждённые оплаты по правилу проекта с 17.11","paid":87975},"Тюмень":{"debt":7022187,"st":[115,149,88,12,11,43,0,5,0,0],"assigned":423,"mgr":[],"list":423,"mark":"Подтверждённые оплаты по правилу проекта с 17.11","paid":236663},"Сочи":{"debt":6875401,"st":[9,89,37,10,17,100,5,10,0,0],"assigned":277,"mgr":[],"list":277,"mark":"Подтверждённые оплаты по правилу проекта с 17.11","paid":78450},"Санкт-Петербург":{"debt":4069800,"st":[0,2,23,13,15,16,0,68,0,0],"assigned":0,"mgr":[],"list":137,"mark":"Подтверждённые оплаты по правилу проекта с 17.11","paid":313250},"Екатеринбург":{"debt":1609934,"st":[1,19,13,3,5,6,1,14,0,0],"assigned":61,"mgr":[],"list":62,"mark":"Подтверждённые оплаты по правилу проекта с 17.11","paid":72900}};
+// Работа менеджеров: таблица должников на 02.12.2026. st — число учеников по статусам в порядке stNames.
+const W={"Омск":{"debt":11856728.76,"st":[5,345,54,0,3,58,3,14,134,42],"assigned":658,"mgr":[],"list":658,"mark":"","paid":0,"change":"+1 с 01.12"},"Тюмень":{"debt":7022187,"st":[71,170,101,12,18,46,0,5,0,0],"assigned":423,"mgr":[],"list":423,"mark":"","paid":21900,"change":"+44 с 01.12"},"Сочи":{"debt":6875401,"st":[7,89,38,10,17,101,5,10,0,0],"assigned":277,"mgr":[],"list":277,"mark":"","paid":10700,"change":"+2 с 01.12"},"Санкт-Петербург":{"debt":4069800,"st":[0,2,23,13,15,16,0,68,0,0],"assigned":0,"mgr":[],"list":137,"mark":"","paid":39300,"change":"без изменений с 01.12"},"Екатеринбург":{"debt":1609934,"st":[1,18,13,3,6,6,1,14,0,0],"assigned":61,"mgr":[],"list":62,"mark":"","paid":0,"change":"без изменений с 01.12"}};
 
 // Ученики без долга (Омск, Екб): в факт идёт любая оплата с 17.11, если с 17.10 по 16.11 оплат не было. [менеджер, учеников, обработано, оплатили р.]
-const N=[{"done":482,"note":"ученики без долга, назначенные менеджерам","c":"Омск","mgr":[],"list":848,"paid":108200},{"done":107,"note":"лист «Екатеринбург — доп. группы»","c":"Екатеринбург","mgr":[],"list":118,"paid":59450}];
+const N=[{"done":584,"note":"ученики без долга, назначенные менеджерам","c":"Омск","mgr":[],"list":1087,"paid":14450,"change":"+102 с 01.12"},{"done":107,"note":"лист «Екатеринбург — доп. группы»","c":"Екатеринбург","mgr":[],"list":118,"paid":0,"change":"без изменений с 01.12"}];
 
 function noDebt(){
- let h=`<tr><th>Город / менеджер</th><th class="n">Учеников</th><th class="n">Обработано</th><th class="n">Оплатили (АШК)</th></tr>`;
+ let h=`<tr><th>Город / менеджер</th><th class="n">Учеников</th><th class="n">Обработано</th><th class="n">Оплатили за этап (АШК)</th></tr>`;
  for(const x of N){
-  h+=`<tr><td><strong>${x.c}</strong> ${mut(x.note)}</td><td class="n">${x.list}</td><td class="n">${x.done} ${mut('('+pct(x.done/x.list)+')')}</td><td class="n" style="color:var(--ok)">${rub(x.paid)}</td></tr>`;
+  h+=`<tr><td><strong>${x.c}</strong> ${mut(x.note)}</td><td class="n">${x.list}</td><td class="n">${x.done} ${mut('('+pct(x.done/x.list)+')')}<br>${mut(x.change)}</td><td class="n" style="color:var(--ok)">${rub(x.paid)}</td></tr>`;
   for(const [m,l,d,p] of x.mgr) h+=`<tr><td style="padding-left:22px;color:var(--muted)">${m}</td><td class="n">${l}</td><td class="n">${d} ${mut('('+(l?pct(d/l):'прошлые оплаты')+')')}</td><td class="n">${p?rub(p):mut('—')}</td></tr>`;
  }
  document.getElementById('nodebt').innerHTML=h;
@@ -255,9 +297,9 @@ function stack(st){const t=st.reduce((a,b)=>a+b,0);return `<div class="stack">${
 function nums(st){const tot=st.reduce((a,b)=>a+b,0),done=tot-st[0],reached=st[2]+st[3]+st[4]+st[5]+st[6]+st[7],prom=st[2]+st[3]+st[4];return {tot,done,reached,prom}}
 const mut=t=>`<span style="color:var(--muted)">${t}</span>`;
 function funnelReal(){
- let h=`<tr><th>Город / менеджер</th><th class="n">Учеников с долгом</th><th class="n">Долг</th><th class="n">Распределено</th><th class="n">Обработано</th><th class="n">Дозвонились</th><th class="n">Обещали / оплатили</th><th class="n">Оплатили (АШК)</th><th>Статусы</th></tr>`;
+ let h=`<tr><th>Город / менеджер</th><th class="n">Учеников с долгом</th><th class="n">Долг</th><th class="n">Распределено</th><th class="n">Обработано</th><th class="n">Дозвонились</th><th class="n">Обещали / оплатили</th><th class="n">Оплатили за этап (АШК)</th><th>Статусы</th></tr>`;
  for(const c of D.cities){const w=W[c],n=nums(w.st);
-  h+=`<tr class="ct" data-c="${c}" style="${w.mgr.length?'cursor:pointer':''}"><td><strong>${w.mgr.length?'▸ ':''}${c}</strong></td><td class="n">${w.list}</td><td class="n">${mlnS(w.debt)}</td><td class="n">${w.assigned?`${w.assigned} ${mut('('+pct(w.assigned/w.list)+')')}`:mut(n.done?'менеджеры не указаны':'не начато')}</td><td class="n">${n.done?`${n.done} ${mut('('+pct(n.done/w.list)+')')}`:'0'}</td><td class="n">${n.reached}</td><td class="n">${n.prom}</td><td class="n" style="color:var(--ok)">${rub(w.paid)}${w.mark?`<span style="display:block;white-space:normal;max-width:150px;margin-left:auto;color:var(--muted);font-size:10px;line-height:1.3">${w.mark}</span>`:''}</td><td>${stack(w.st)}</td></tr>`;
+  h+=`<tr class="ct" data-c="${c}" style="${w.mgr.length?'cursor:pointer':''}"><td><strong>${w.mgr.length?'▸ ':''}${c}</strong></td><td class="n">${w.list}</td><td class="n">${mlnS(w.debt)}</td><td class="n">${w.assigned?`${w.assigned} ${mut('('+pct(w.assigned/w.list)+')')}`:mut(n.done?'менеджеры не указаны':'не начато')}</td><td class="n">${n.done?`${n.done} ${mut('('+pct(n.done/w.list)+')')}`:'0'}<br>${mut(w.change)}</td><td class="n">${n.reached}</td><td class="n">${n.prom}</td><td class="n" style="color:var(--ok)">${rub(w.paid)}${w.mark?`<span style="display:block;white-space:normal;max-width:150px;margin-left:auto;color:var(--muted);font-size:10px;line-height:1.3">${w.mark}</span>`:''}</td><td>${stack(w.st)}</td></tr>`;
   for(const [m,debt,st] of w.mgr){const k=nums(st);
    h+=`<tr class="mg" data-c="${c}" hidden><td style="padding-left:22px;color:var(--muted)">${m}</td><td class="n">${k.tot}</td><td class="n">${mlnS(debt)}</td><td></td><td class="n">${k.done} ${mut('('+pct(k.done/k.tot)+')')}</td><td class="n">${k.reached}</td><td class="n">${k.prom}</td><td></td><td>${stack(st)}</td></tr>`;}
  }
@@ -265,6 +307,6 @@ function funnelReal(){
  document.querySelectorAll('#funnel tr.ct').forEach(tr=>{if(!W[tr.dataset.c].mgr.length)return;tr.onclick=()=>{const open=tr.classList.toggle('open');tr.querySelector('strong').textContent=(open?'▾ ':'▸ ')+tr.dataset.c;document.querySelectorAll(`#funnel tr.mg[data-c="${tr.dataset.c}"]`).forEach(r=>r.hidden=!open)}});
  document.getElementById('skeys').innerHTML='<span style="width:100%">«Дозвонились» — ученик ответил: обещал, отказался, пауза или передан РОЗ. Ученики без долга — в отдельной таблице ниже.</span>'+D.stNames.map((n,i)=>`<span><i style="background:${D.stColors[i]}"></i>${n}</span>`).join('');
 }
-render(); funnelReal(); noDebt();
+historySummary(); render(); funnelReal(); noDebt();
 </script>
 </body></html>
