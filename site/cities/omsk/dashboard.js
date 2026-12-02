@@ -206,14 +206,14 @@ function cityCard(k) {
   c.append(el("span","date",dateLabel(r))); c.onclick = () => showReport(k);
   return c;
 }
-function overview(root,m) {
+function overview(root) {
   root.append(head("Сводка"));
   const r = selectedExams(getRecord("norm"));
   const normPanel = panel("Норма занятий",examTiles(r,"norm"),examPeriod(r) + " · среднее количество выкатанных занятий (основное вождение и допзанятия)");
   const open = el("button","periodbtn","Открыть отчёт ↗"); open.onclick = () => showReport("norm");
   normPanel.querySelector("h3").append(open); root.append(normPanel);
   const cards = el("div","cards"); cards.append(...["time","cancel","check"].map(cityCard)); root.append(cards);
-  root.append(passOverview(m));
+  root.append(passOverview());
 }
 function sourceLink(k) {
   const spec = reports[k], link = el("a","link",k === "exams" ? "Открыть городской отчёт по экзаменам ↗" : "Открыть исходный отчёт ↗");
@@ -436,22 +436,20 @@ function passCount(r) {
   return has(r?.reportedPercent) ? "В отчёте указан только процент" : "Нет данных";
 }
 function selectExam(kind) {choose({month:sel,period:"month",tab:"exams",exam:kind})}
-function passPeriod(month) {
-  const dates = Object.values(db[month]?.firstAttempts || {}).flatMap(cat => Object.values(cat).map(r => r.asOf)).filter(Boolean);
+function passPeriod(month, categories = city.categories) {
+  const attempts = db[month]?.firstAttempts;
+  const dates = categories.flatMap(cat => Object.values(attempts?.[cat] || {}).map(r => r.asOf)).filter(Boolean);
   const end = dates.sort()[0];
   return end && offset(end,1).slice(0,7) === month ? monthName(month) + " · данные по " + short(end) : monthName(month);
 }
-function passOverview(m) {
-  const kinds = Object.keys(examNames);
-  const onlyB = !kinds.some(k => passResult(sel,"all",k)) && kinds.some(k => m.firstAttempts?.B?.[k]);
-  const category = onlyB ? "B" : "all";
+function passOverview() {
   const tiles = el("div","pass-tiles");
-  for (const kind of kinds) {
-    const r = passResult(sel,category,kind);
+  for (const kind of Object.keys(examNames)) {
+    const r = passResult(sel,"B",kind);
     const b = tile(examNames[kind],percentLabel(r),passCount(r),"","exams");
     b.onclick = () => selectExam(kind); tiles.append(b);
   }
-  const caption = [passPeriod(sel),onlyB || city.categories.length === 1 ? "категория B" : "все категории"].join(" · ");
+  const caption = passPeriod(sel,["B"]) + " · категория B";
   const section = panel("Сдали с первой попытки",tiles,caption);
   const link = el("button","periodbtn","Динамика по категориям ↗");
   link.onclick = () => selectExam(exam); section.querySelector("h3").append(link);
@@ -526,7 +524,7 @@ function passDetail(root) {
 }
 function paint() {
   const root = $("content"); root.replaceChildren(); root.setAttribute("aria-busy","false");
-  if (tab === "overview") overview(root,db[sel] || empty()); else detail(root,tab);
+  if (tab === "overview") overview(root); else detail(root,tab);
 }
 function fromURL() {choose(Object.fromEntries(new URLSearchParams(location.hash.slice(1))),false)}
 $("city").replaceChildren(...Object.entries(cities).map(([key,item]) => opt(key,item.name)));
