@@ -1231,6 +1231,18 @@
     }
   },
   "2026-11": {
+    "drivingDurations": {
+      "drive": 77.0,
+      "driveDays": 14626,
+      "driveN": 190,
+      "end": "2026-11-30",
+      "rDrive": 0.0,
+      "rDriveDays": 0,
+      "rDriveN": 1,
+      "training": 113.8,
+      "trainingDays": 21618,
+      "trainingN": 190
+    },
     "examMonth": {
       "attempts": 149,
       "drivenGibddLessons": 18.3,
