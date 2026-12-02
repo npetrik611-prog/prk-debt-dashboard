@@ -172,6 +172,78 @@
         "n": 75
       }
     },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-01-31",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-01-31",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-01-31",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-01-31",
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-01-31",
+          "passed": 15,
+          "reportedPercent": 8,
+          "total": 182
+        },
+        "internalTheory": {
+          "asOf": "2026-01-31",
+          "passed": 140,
+          "reportedPercent": 63,
+          "total": 223
+        },
+        "statePractice": {
+          "asOf": "2026-01-31",
+          "passed": 17,
+          "reportedPercent": 15,
+          "total": 101
+        },
+        "stateTheory": {
+          "asOf": "2026-01-31",
+          "passed": 121,
+          "reportedPercent": 72,
+          "total": 152
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-01-31",
+          "passed": 15,
+          "total": 26
+        },
+        "internalTheory": {
+          "asOf": "2026-01-31",
+          "passed": 12,
+          "total": 21
+        },
+        "statePractice": {
+          "asOf": "2026-01-31",
+          "passed": 12,
+          "total": 35
+        },
+        "stateTheory": {
+          "asOf": "2026-01-31",
+          "passed": 23,
+          "total": 29
+        }
+      }
+    },
     "weeks": {}
   },
   "2026-02": {
@@ -189,6 +261,78 @@
         "exit": 47315,
         "exitTotal": 3927179,
         "n": 83
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-02-28",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-02-28",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-02-28",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-02-28",
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-02-28",
+          "passed": 25,
+          "reportedPercent": 9,
+          "total": 288
+        },
+        "internalTheory": {
+          "asOf": "2026-02-28",
+          "passed": 203,
+          "reportedPercent": 62,
+          "total": 330
+        },
+        "statePractice": {
+          "asOf": "2026-02-28",
+          "passed": 28,
+          "reportedPercent": 18,
+          "total": 161
+        },
+        "stateTheory": {
+          "asOf": "2026-02-28",
+          "passed": 157,
+          "reportedPercent": 75,
+          "total": 187
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-02-28",
+          "passed": 15,
+          "total": 32
+        },
+        "internalTheory": {
+          "asOf": "2026-02-28",
+          "passed": 29,
+          "total": 38
+        },
+        "statePractice": {
+          "asOf": "2026-02-28",
+          "passed": 7,
+          "total": 32
+        },
+        "stateTheory": {
+          "asOf": "2026-02-28",
+          "passed": 21,
+          "total": 28
+        }
       }
     },
     "weeks": {}
@@ -210,6 +354,78 @@
         "n": 110
       }
     },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-03-31",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-03-31",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-03-31",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-03-31",
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-03-31",
+          "passed": 26,
+          "reportedPercent": 9,
+          "total": 268
+        },
+        "internalTheory": {
+          "asOf": "2026-03-31",
+          "passed": 162,
+          "reportedPercent": 59,
+          "total": 274
+        },
+        "statePractice": {
+          "asOf": "2026-03-31",
+          "passed": 29,
+          "reportedPercent": 18,
+          "total": 165
+        },
+        "stateTheory": {
+          "asOf": "2026-03-31",
+          "passed": 153,
+          "reportedPercent": 75,
+          "total": 189
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-03-31",
+          "passed": 17,
+          "total": 34
+        },
+        "internalTheory": {
+          "asOf": "2026-03-31",
+          "passed": 31,
+          "total": 50
+        },
+        "statePractice": {
+          "asOf": "2026-03-31",
+          "passed": 3,
+          "total": 16
+        },
+        "stateTheory": {
+          "asOf": "2026-03-31",
+          "passed": 34,
+          "total": 35
+        }
+      }
+    },
     "weeks": {}
   },
   "2026-04": {
@@ -227,6 +443,78 @@
         "exit": 53543,
         "exitTotal": 5300795,
         "n": 99
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-04-30",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-04-30",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-04-30",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-04-30",
+          "passed": 14,
+          "total": 20
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-04-30",
+          "passed": 36,
+          "reportedPercent": 13,
+          "total": 264
+        },
+        "internalTheory": {
+          "asOf": "2026-04-30",
+          "passed": 154,
+          "reportedPercent": 63,
+          "total": 246
+        },
+        "statePractice": {
+          "asOf": "2026-04-30",
+          "passed": 24,
+          "reportedPercent": 16,
+          "total": 143
+        },
+        "stateTheory": {
+          "asOf": "2026-04-30",
+          "passed": 140,
+          "reportedPercent": 74,
+          "total": 168
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-04-30",
+          "passed": 31,
+          "total": 52
+        },
+        "internalTheory": {
+          "asOf": "2026-04-30",
+          "passed": 38,
+          "total": 57
+        },
+        "statePractice": {
+          "asOf": "2026-04-30",
+          "passed": 10,
+          "total": 33
+        },
+        "stateTheory": {
+          "asOf": "2026-04-30",
+          "passed": 10,
+          "total": 10
+        }
       }
     },
     "weeks": {}
@@ -248,6 +536,78 @@
         "n": 122
       }
     },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-05-31",
+          "passed": 57,
+          "total": 68
+        },
+        "internalTheory": {
+          "asOf": "2026-05-31",
+          "passed": 57,
+          "total": 92
+        },
+        "statePractice": {
+          "asOf": "2026-05-31",
+          "passed": 21,
+          "total": 34
+        },
+        "stateTheory": {
+          "asOf": "2026-05-31",
+          "passed": 10,
+          "total": 11
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-05-31",
+          "passed": 27,
+          "reportedPercent": 12,
+          "total": 223
+        },
+        "internalTheory": {
+          "asOf": "2026-05-31",
+          "passed": 131,
+          "reportedPercent": 57,
+          "total": 230
+        },
+        "statePractice": {
+          "asOf": "2026-05-31",
+          "passed": 30,
+          "reportedPercent": 15,
+          "total": 187
+        },
+        "stateTheory": {
+          "asOf": "2026-05-31",
+          "passed": 118,
+          "reportedPercent": 73,
+          "total": 146
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-05-31",
+          "passed": 11,
+          "total": 39
+        },
+        "internalTheory": {
+          "asOf": "2026-05-31",
+          "passed": 29,
+          "total": 38
+        },
+        "statePractice": {
+          "asOf": "2026-05-31",
+          "passed": 2,
+          "total": 7
+        },
+        "stateTheory": {
+          "asOf": "2026-05-31",
+          "passed": 19,
+          "total": 19
+        }
+      }
+    },
     "weeks": {}
   },
   "2026-06": {
@@ -265,6 +625,78 @@
         "exit": 54018,
         "exitTotal": 5185750.7,
         "n": 96
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-06-30",
+          "passed": 92,
+          "total": 100
+        },
+        "internalTheory": {
+          "asOf": "2026-06-30",
+          "passed": 69,
+          "total": 106
+        },
+        "statePractice": {
+          "asOf": "2026-06-30",
+          "passed": 56,
+          "total": 67
+        },
+        "stateTheory": {
+          "asOf": "2026-06-30",
+          "passed": 90,
+          "total": 101
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-06-30",
+          "passed": 25,
+          "reportedPercent": 13,
+          "total": 195
+        },
+        "internalTheory": {
+          "asOf": "2026-06-30",
+          "passed": 127,
+          "reportedPercent": 58,
+          "total": 219
+        },
+        "statePractice": {
+          "asOf": "2026-06-30",
+          "passed": 29,
+          "reportedPercent": 20,
+          "total": 141
+        },
+        "stateTheory": {
+          "asOf": "2026-06-30",
+          "passed": 148,
+          "reportedPercent": 72,
+          "total": 188
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-06-30",
+          "passed": 18,
+          "total": 43
+        },
+        "internalTheory": {
+          "asOf": "2026-06-30",
+          "passed": 36,
+          "total": 52
+        },
+        "statePractice": {
+          "asOf": "2026-06-30",
+          "passed": 13,
+          "total": 34
+        },
+        "stateTheory": {
+          "asOf": "2026-06-30",
+          "passed": 27,
+          "total": 30
+        }
       }
     },
     "weeks": {}
@@ -286,6 +718,78 @@
         "n": 99
       }
     },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-07-31",
+          "passed": 93,
+          "total": 106
+        },
+        "internalTheory": {
+          "asOf": "2026-07-31",
+          "passed": 83,
+          "total": 131
+        },
+        "statePractice": {
+          "asOf": "2026-07-31",
+          "passed": 86,
+          "total": 110
+        },
+        "stateTheory": {
+          "asOf": "2026-07-31",
+          "passed": 71,
+          "total": 76
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-07-31",
+          "passed": 26,
+          "reportedPercent": 14,
+          "total": 188
+        },
+        "internalTheory": {
+          "asOf": "2026-07-31",
+          "passed": 125,
+          "reportedPercent": 59,
+          "total": 212
+        },
+        "statePractice": {
+          "asOf": "2026-07-31",
+          "passed": 21,
+          "reportedPercent": 15,
+          "total": 132
+        },
+        "stateTheory": {
+          "asOf": "2026-07-31",
+          "passed": 99,
+          "reportedPercent": 83,
+          "total": 116
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-07-31",
+          "passed": 43,
+          "total": 51
+        },
+        "internalTheory": {
+          "asOf": "2026-07-31",
+          "passed": 40,
+          "total": 57
+        },
+        "statePractice": {
+          "asOf": "2026-07-31",
+          "passed": 5,
+          "total": 28
+        },
+        "stateTheory": {
+          "asOf": "2026-07-31",
+          "passed": 38,
+          "total": 49
+        }
+      }
+    },
     "weeks": {}
   },
   "2026-08": {
@@ -303,6 +807,78 @@
         "exit": 58472,
         "exitTotal": 7659880,
         "n": 131
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-08-31",
+          "passed": 81,
+          "total": 93
+        },
+        "internalTheory": {
+          "asOf": "2026-08-31",
+          "passed": 57,
+          "total": 102
+        },
+        "statePractice": {
+          "asOf": "2026-08-31",
+          "passed": 51,
+          "total": 74
+        },
+        "stateTheory": {
+          "asOf": "2026-08-31",
+          "passed": 51,
+          "total": 63
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-08-31",
+          "passed": 30,
+          "reportedPercent": 16,
+          "total": 190
+        },
+        "internalTheory": {
+          "asOf": "2026-08-31",
+          "passed": 112,
+          "reportedPercent": 60,
+          "total": 186
+        },
+        "statePractice": {
+          "asOf": "2026-08-31",
+          "passed": 40,
+          "reportedPercent": 23,
+          "total": 173
+        },
+        "stateTheory": {
+          "asOf": "2026-08-31",
+          "passed": 116,
+          "reportedPercent": 71,
+          "total": 150
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-08-31",
+          "passed": 25,
+          "total": 48
+        },
+        "internalTheory": {
+          "asOf": "2026-08-31",
+          "passed": 36,
+          "total": 46
+        },
+        "statePractice": {
+          "asOf": "2026-08-31",
+          "passed": 12,
+          "total": 30
+        },
+        "stateTheory": {
+          "asOf": "2026-08-31",
+          "passed": 27,
+          "total": 34
+        }
       }
     },
     "weeks": {}
@@ -335,6 +911,78 @@
         "rn": 0,
         "training": 102.6,
         "trainingN": 210
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-09-30",
+          "passed": 72,
+          "total": 85
+        },
+        "internalTheory": {
+          "asOf": "2026-09-30",
+          "passed": 75,
+          "total": 99
+        },
+        "statePractice": {
+          "asOf": "2026-09-30",
+          "passed": 68,
+          "total": 82
+        },
+        "stateTheory": {
+          "asOf": "2026-09-30",
+          "passed": 77,
+          "total": 97
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-09-30",
+          "passed": 17,
+          "reportedPercent": 11,
+          "total": 155
+        },
+        "internalTheory": {
+          "asOf": "2026-09-30",
+          "passed": 115,
+          "reportedPercent": 65,
+          "total": 176
+        },
+        "statePractice": {
+          "asOf": "2026-09-30",
+          "passed": 36,
+          "reportedPercent": 24,
+          "total": 142
+        },
+        "stateTheory": {
+          "asOf": "2026-09-30",
+          "passed": 110,
+          "reportedPercent": 71,
+          "total": 144
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-09-30",
+          "passed": 27,
+          "total": 44
+        },
+        "internalTheory": {
+          "asOf": "2026-09-30",
+          "passed": 31,
+          "total": 49
+        },
+        "statePractice": {
+          "asOf": "2026-09-30",
+          "passed": 8,
+          "total": 31
+        },
+        "stateTheory": {
+          "asOf": "2026-09-30",
+          "passed": 32,
+          "total": 37
+        }
       }
     },
     "weeks": {}
@@ -372,6 +1020,78 @@
         "waitingEligible": 99,
         "waitingOverdue": 33,
         "waitingUnverified": 10
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-10-31",
+          "passed": 21,
+          "total": 23
+        },
+        "internalTheory": {
+          "asOf": "2026-10-31",
+          "passed": 3,
+          "total": 5
+        },
+        "statePractice": {
+          "asOf": "2026-10-31",
+          "passed": 20,
+          "total": 40
+        },
+        "stateTheory": {
+          "asOf": "2026-10-31",
+          "passed": 19,
+          "total": 22
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-10-31",
+          "passed": 11,
+          "reportedPercent": 7,
+          "total": 148
+        },
+        "internalTheory": {
+          "asOf": "2026-10-31",
+          "passed": 103,
+          "reportedPercent": 61,
+          "total": 168
+        },
+        "statePractice": {
+          "asOf": "2026-10-31",
+          "passed": 32,
+          "reportedPercent": 21,
+          "total": 154
+        },
+        "stateTheory": {
+          "asOf": "2026-10-31",
+          "passed": 158,
+          "reportedPercent": 73,
+          "total": 197
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-10-31",
+          "passed": 21,
+          "total": 31
+        },
+        "internalTheory": {
+          "asOf": "2026-10-31",
+          "passed": 22,
+          "total": 30
+        },
+        "statePractice": {
+          "asOf": "2026-10-31",
+          "passed": 8,
+          "total": 29
+        },
+        "stateTheory": {
+          "asOf": "2026-10-31",
+          "passed": 15,
+          "total": 18
+        }
       }
     },
     "weeks": {
@@ -542,6 +1262,74 @@
         "exitTotal": 5956965,
         "n": 98,
         "target": 59300
+      }
+    },
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-11-30",
+          "passed": 2,
+          "total": 2
+        },
+        "internalTheory": {
+          "asOf": "2026-11-30",
+          "passed": 2,
+          "total": 2
+        },
+        "statePractice": {
+          "asOf": "2026-11-30",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-11-30",
+          "passed": 0,
+          "total": 0
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-11-30",
+          "passed": 24,
+          "total": 155
+        },
+        "internalTheory": {
+          "asOf": "2026-11-30",
+          "passed": 112,
+          "total": 179
+        },
+        "statePractice": {
+          "asOf": "2026-11-30",
+          "passed": 27,
+          "total": 130
+        },
+        "stateTheory": {
+          "asOf": "2026-11-30",
+          "passed": 99,
+          "total": 119
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-11-30",
+          "passed": 23,
+          "total": 38
+        },
+        "internalTheory": {
+          "asOf": "2026-11-30",
+          "passed": 30,
+          "total": 46
+        },
+        "statePractice": {
+          "asOf": "2026-11-30",
+          "passed": 4,
+          "total": 34
+        },
+        "stateTheory": {
+          "asOf": "2026-11-30",
+          "passed": 37,
+          "total": 44
+        }
       }
     },
     "weeks": {
@@ -777,5 +1565,77 @@
         }
       }
     }
+  },
+  "2026-12": {
+    "finals": {},
+    "firstAttempts": {
+      "A": {
+        "internalPractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        }
+      },
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-12-01",
+          "passed": 29,
+          "total": 35
+        }
+      },
+      "CDE": {
+        "internalPractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-12-01",
+          "passed": 7,
+          "total": 11
+        }
+      }
+    },
+    "weeks": {}
   }
 }

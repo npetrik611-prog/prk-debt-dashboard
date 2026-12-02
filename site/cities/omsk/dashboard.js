@@ -4,14 +4,17 @@ const reports = {
   norm: {title:"Норма занятий", metric:"lessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
   time: {title:"Сроки для директора", metric:"days", label:"До первого назначения мастера · основные тарифы", unit:" дн.", id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
   cancel: {title:"Расторжение договоров", metric:"share", label:"Выплаты по расторжениям от выручки", unit:"%", id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
-  check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" ₽", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1}
+  check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" ₽", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
+  exams: {title:"Сдача экзаменов", id:"1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s", gid:1630812630}
 };
-const keys = Object.keys(reports);
+const keys = ["norm","time","cancel","check"];
+const examNames = {internalTheory:"Внутренняя теория",internalPractice:"Внутренняя практика",stateTheory:"Теория ГИБДД",statePractice:"Практика ГИБДД"};
+const examCategories = {all:"Все категории",B:"B",A:"A",CDE:"C / D / E"};
 const $ = id => document.getElementById(id);
 const fmt = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:2});
 const monthFmt = new Intl.DateTimeFormat("ru-RU", {month:"long",year:"numeric",timeZone:"UTC"});
 const current = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Omsk",year:"numeric",month:"2-digit"}).format(new Date());
-let db = {}, sel = "", period = "", tab = "overview";
+let db = {}, sel = "", period = "", tab = "overview", exam = "internalTheory";
 const empty = () => ({finals:{},weeks:{}});
 const has = v => typeof v === "number" && Number.isFinite(v);
 const format = (v, unit = "") => has(v) ? fmt.format(v) + unit : "Нет данных";
@@ -77,20 +80,26 @@ function showReport(k) {choose({month:sel,period,tab:k})}
 function choose(next,write = true) {
   const months = Object.keys(db).sort().reverse();
   if (!months.length) throw Error("Архив пуст");
-  sel = next.month === current || Object.hasOwn(db,next.month) ? next.month : months[0];
+  const latest = months.find(m => Object.keys(db[m].finals).length || Object.keys(db[m].weeks).length || Object.keys(db[m].partial || {}).length);
+  sel = next.month === current || Object.hasOwn(db,next.month) ? next.month : (next.tab === "exams" ? months.find(m => db[m].firstAttempts) : latest) || months[0];
   const m = db[sel] || empty();
   period = next.period && Object.hasOwn(m.weeks,next.period) ? next.period : "month";
   tab = Object.hasOwn(reports,next.tab) ? next.tab : "overview";
+  if (tab === "exams") period = "month";
+  if (Object.hasOwn(examNames,next.exam)) exam = next.exam;
   if (write) {
-    const hash = new URLSearchParams({month:sel,period,tab}).toString();
+    const params = new URLSearchParams({month:sel,period,tab});
+    if (tab === "exams") params.set("exam",exam);
+    const hash = params.toString();
     if (location.hash !== "#" + hash) history.pushState(null,"","#" + hash);
   }
   $("month").replaceChildren(...Array.from(new Set([current,...months])).sort().reverse().map(v => opt(v,monthName(v))));
   $("month").value = sel;
   $("period").replaceChildren(opt("month",keys.every(k => m.finals[k]) ? "Итог месяца" : "Обзор месяца"),...Object.keys(m.weeks).sort().reverse().map(d => opt(d,periodLabel(d,m.weeks[d]))));
   $("period").value = period;
+  $("period").disabled = tab === "exams";
   $("subtitle").textContent = period === "month" ? monthName(sel) : monthName(sel) + " · " + periodLabel(period,m.weeks[period]);
-  $("tabs").replaceChildren(...["overview",...keys].map(k => {
+  $("tabs").replaceChildren(...["overview",...Object.keys(reports)].map(k => {
     const b = el("button","",k === "overview" ? "Сводка" : reports[k].title);
     if (k === tab) b.setAttribute("aria-current","page");
     b.onclick = () => showReport(k);
@@ -188,6 +197,7 @@ function overview(root,m) {
   const open = el("button","periodbtn","Открыть отчёт ↗"); open.onclick = () => showReport("norm");
   normPanel.querySelector("h3").append(open); root.append(normPanel);
   const cards = el("div","cards"); cards.append(...["time","cancel","check"].map(cityCard)); root.append(cards);
+  root.append(passOverview(m));
   const dates = Object.keys(m.weeks).sort().reverse();
   if (!dates.length) return;
   const rows = dates.map(d => {
@@ -204,7 +214,7 @@ function overview(root,m) {
   root.append(panel("Недели месяца",table(["Период выпуска","К внутренней практике","Назначение мастера","Расторжения","Чек на выходе"],rows)));
 }
 function sourceLink(k) {
-  const spec = reports[k], link = el("a","link","Открыть исходный отчёт ↗");
+  const spec = reports[k], link = el("a","link",k === "exams" ? "Открыть сводку экзаменов Омска в Google ↗" : "Открыть исходный отчёт ↗");
   link.href = "https://docs.google.com/spreadsheets/d/" + spec.id + "/edit#gid=" + spec.gid;
   link.target = "_blank"; link.rel = "noopener noreferrer";
   return link;
@@ -212,6 +222,7 @@ function sourceLink(k) {
 function detail(root,k) {
   const r = getRecord(k);
   root.append(head(reports[k].title));
+  if (k === "exams") passDetail(root);
   if (k === "norm") normDetail(root,r);
   if (k === "time") timeDetail(root,r);
   if (k === "cancel") cancelDetail(root,r);
@@ -407,6 +418,114 @@ function checkDetail(root,r) {
   addYear(String(year) + (count === 12 ? "" : " · по " + monthName(sel).split(" ")[0].toLowerCase()),months);
   if (year >= 2027) addYear(String(year-1),yearMonths(year-1,12));
   root.append(panel("Средний чек за год",table(["Период","Учеников","На входе","На выходе","Охват"],summaries),"Каждый ученик имеет одинаковый вес. Учитываем данные с января по выбранный месяц."));
+}
+function passResult(month,category,kind) {
+  const block = db[month]?.firstAttempts;
+  if (category !== "all") return block?.[category]?.[kind];
+  const parts = ["B","A","CDE"].map(cat => block?.[cat]?.[kind]);
+  if (!parts.every(r => has(r?.passed) && has(r?.total) && r.asOf === parts[0].asOf)) return null;
+  return {passed:parts.reduce((sum,r) => sum+r.passed,0),total:parts.reduce((sum,r) => sum+r.total,0),asOf:parts[0].asOf};
+}
+function passRate(r) {
+  if (!r) return null;
+  if (has(r.total)) return r.total ? 100*r.passed/r.total : null;
+  return r.reportedPercent ?? null;
+}
+function percentLabel(r) {
+  const rate = passRate(r);
+  return has(rate) ? format(Math.round(rate*10)/10,"%") : "—";
+}
+function passCount(r) {
+  if (has(r?.total)) return r.total ? "Сдали " + r.passed + " из " + r.total + " чел." : "0 из 0 чел. · никто не сдавал";
+  return has(r?.reportedPercent) ? "В отчёте указан только процент" : "Нет данных";
+}
+function selectExam(kind) {choose({month:sel,period:"month",tab:"exams",exam:kind})}
+function passPeriod(month) {
+  const dates = Object.values(db[month]?.firstAttempts || {}).flatMap(cat => Object.values(cat).map(r => r.asOf)).filter(Boolean);
+  const end = dates.sort()[0];
+  return end && offset(end,1).slice(0,7) === month ? monthName(month) + " · данные по " + short(end) : monthName(month);
+}
+function passOverview(m) {
+  const kinds = Object.keys(examNames);
+  const onlyB = !kinds.some(k => passResult(sel,"all",k)) && kinds.some(k => m.firstAttempts?.B?.[k]);
+  const category = onlyB ? "B" : "all";
+  const tiles = el("div","pass-tiles");
+  for (const kind of kinds) {
+    const r = passResult(sel,category,kind);
+    const b = tile(examNames[kind],percentLabel(r),passCount(r),"","exams");
+    b.onclick = () => selectExam(kind); tiles.append(b);
+  }
+  const caption = [passPeriod(sel),onlyB ? "категория B" : "все категории"].join(" · ");
+  const section = panel("Сдали с первой попытки",tiles,caption);
+  const link = el("button","periodbtn","Динамика по категориям ↗");
+  link.onclick = () => selectExam(exam); section.querySelector("h3").append(link);
+  return section;
+}
+function passCell(r,category) {
+  const cell = el("div","pass-cell");
+  const name = category === "all" ? examCategories.all : "Кат. " + examCategories[category];
+  cell.append(el("small","mobile-cat",name));
+  cell.append(el("strong","",percentLabel(r)),el("small","explain",passCount(r)));
+  if (has(r?.reportedPercent) && has(r.total) && (r.total === 0 || Math.round(passRate(r)) !== Math.round(r.reportedPercent))) {
+    cell.append(el("small","explain","В архивной сводке " + format(r.reportedPercent,"%")));
+  }
+  return cell;
+}
+function passTrend(months) {
+  const wrap = el("div","pass-trend"), legend = el("div","pass-legend");
+  const cats = ["B","A","CDE"];
+  const svg = (name,attrs) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg",name);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    return node;
+  };
+  const graph = svg("svg",{viewBox:"0 0 640 190",role:"img","aria-label":examNames[exam] + ", процент сдачи по категориям. Точные значения в таблице ниже."});
+  const x = i => months.length === 1 ? 330 : 50+565*i/(months.length-1);
+  const y = pct => 152-1.35*pct;
+  function label(txt,ax,ay,anchor) {
+    const n = svg("text",{x:ax,y:ay,"text-anchor":anchor}); n.textContent = txt; graph.append(n);
+  }
+  for (const pct of [0,25,50,75,100]) {
+    graph.append(svg("line",{x1:46,x2:619,y1:y(pct),y2:y(pct),class:"gridline"})); label(pct+"%",39,y(pct)+4,"end");
+  }
+  months.forEach((m,i) => label(monthName(m).slice(0,3).toLowerCase(),x(i),180,"middle"));
+  for (const cat of cats) {
+    const rates = months.map(m => passRate(passResult(m,cat,exam)));
+    if (!rates.some(has)) continue;
+    legend.append(el("span","cat-"+cat,"Категория " + examCategories[cat]));
+    let path = "", connected = false;
+    rates.forEach((v,i) => {
+      if (!has(v)) {connected = false; return}
+      path += (connected ? " L" : " M") + x(i) + " " + y(v); connected = true;
+    });
+    graph.append(svg("path",{d:path,fill:"none",class:"line cat-"+cat}));
+    rates.forEach((v,i) => {
+      if (!has(v)) return;
+      const r = passResult(months[i],cat,exam);
+      const dot = svg("circle",{cx:x(i),cy:y(v),r:3.6,class:"dot cat-"+cat});
+      const tip = svg("title",{}); tip.textContent = [monthName(months[i]),examCategories[cat],percentLabel(r),passCount(r)].join(" · ");
+      dot.append(tip); graph.append(dot);
+    });
+  }
+  if (legend.children.length) wrap.append(legend,graph);
+  return wrap;
+}
+function passDetail(root) {
+  const controls = el("div","exam-controls"), label = el("label","","Вид экзамена");
+  const select = el("select"); select.id = "exam-kind"; label.htmlFor = select.id;
+  for (const [key,name] of Object.entries(examNames)) select.append(opt(key,name));
+  select.value = exam; select.onchange = () => selectExam(select.value);
+  controls.append(label,select);
+  const months = yearMonths(Number(sel.slice(0,4)),Number(sel.slice(5,7)));
+  const content = el("div"); content.append(controls,passTrend(months));
+  const rows = months.slice().reverse().map(month => [
+    passPeriod(month),...Object.keys(examCategories).map(cat => passCell(passResult(month,cat,exam),cat))
+  ]);
+  content.append(table(["Месяц","Все категории","Категория B","Категория A","C / D / E"],rows));
+  const report = panel("Динамика сдачи с первой попытки",content,"По каждому договору проверяем первую попытку в журнале АШК. В расчёт входят результаты «Сдал» и «Не сдал». Если первая попытка открыта, ученик появится после внесения результата. Итог по категориям рассчитан по числу учеников.");
+  report.classList.add("exam-report");
+  report.append(el("p","note","Если в один день в журнале есть разные результаты без номера попытки, берём первую запись по её номеру в АШК. При расхождении с архивной Google-сводкой её процент указан под расчётом."));
+  root.append(report);
 }
 function paint() {
   const root = $("content"); root.replaceChildren(); root.setAttribute("aria-busy","false");

@@ -351,12 +351,77 @@ def release_norm_exams(db, end, values):
     db.setdefault(month_key, {"weeks": {}, "finals": {}})["examMonth"] = fields
 
 
+EXAM_TYPES = {"internalTheory", "internalPractice", "stateTheory", "statePractice"}
+EXAM_CATEGORIES = {"B", "A", "CDE"}
+
+
+def read_first_attempts(db, rows):
+    """Import one city-level result per exam and category, keeping the archived percentage."""
+    if isinstance(rows, dict):
+        if (rows.get("status") != "verified" or rows.get("city") != "Омск"
+                or rows.get("readBack") is not True or len(rows.get("counts", [])) != 12):
+            raise ValueError("Нужен проверенный месячный результат Омска по четырём экзаменам и трём категориям")
+        month_key = rows["month"]
+        end = last(month_key)
+        if end >= TODAY:
+            raise ValueError("Для незакрытого месяца нужна явная дата среза")
+        exam_keys = {"внутренняя теория":"internalTheory", "внутренняя практика":"internalPractice",
+                     "теория гибдд":"stateTheory", "практика гибдд":"statePractice"}
+        def standard_row(item):
+            category = item["category"].upper().replace("КАТЕГОРИИ", "").replace("КАТЕГОРИЯ", "")
+            category = category.translate(str.maketrans("АВСДЕ", "ABCDE")).replace(" ", "").replace("/", "")
+            kind = item["exam"].strip()
+            return dict(month=month_key, asOf=str(end), category=category, exam=exam_keys.get(kind.lower(),kind),
+                        passed=item["passed"], total=item["total"])
+        rows = [standard_row(item) for item in rows["counts"]]
+    seen = set()
+    for row in rows:
+        category, exam, month_key = row["category"], row["exam"], row["month"]
+        if category not in EXAM_CATEGORIES or exam not in EXAM_TYPES:
+            raise ValueError("Неизвестный вид экзамена или категория")
+        cutoff = date.fromisoformat(row["asOf"])
+        if cutoff > TODAY or cutoff.isoformat()[:7] != month_key:
+            raise ValueError("Дата среза должна относиться к месяцу экзамена")
+        key = (month_key, category, exam)
+        if key in seen:
+            raise ValueError("Две строки одного экзамена в одном выпуске")
+        seen.add(key)
+        archive = db.setdefault(month_key, {"weeks": {}, "finals": {}})
+        entry = archive.setdefault("firstAttempts", {}).setdefault(category, {}).setdefault(exam, {})
+        if "reportedPercent" in row:
+            rate = number(row["reportedPercent"])
+            if rate is None or not 0 <= rate <= 100:
+                raise ValueError("Архивный процент должен быть от 0 до 100")
+            entry["reportedPercent"] = rate
+        if "passed" in row or "total" in row:
+            passed, total = number(row["passed"]), number(row["total"])
+            if type(passed) is not int or type(total) is not int or not 0 <= passed <= total:
+                raise ValueError("Проверить числитель и знаменатель сдачи")
+            if entry.get("asOf", "") <= str(cutoff):
+                entry.update(asOf=str(cutoff), passed=passed, total=total)
+        elif "reportedPercent" not in row:
+            raise ValueError("У экзамена отсутствуют и числа, и архивный процент")
+
+
 def release(db, rows):
     # Explicit, aggregate-only releases cover sources without dated weekly rows
     # and calendar-month figures that cannot be derived from rolling averages.
     for r in rows:
         key = r["report"]
         vals = r["values"]
+        if key == "firstAttempts":
+            end = r["end"]
+            if r.get("start"):
+                raise ValueError("Первая попытка относится к календарному месяцу")
+            by_exam = {}
+            for field, value in vals.items():
+                cat, exam, metric = field.split(".")
+                if metric not in ("passed", "total"):
+                    raise ValueError("Для первой попытки нужны только passed и total")
+                item = by_exam.setdefault((cat, exam), dict(category=cat, exam=exam, month=end[:7], asOf=end))
+                item[metric] = value
+            read_first_attempts(db, by_exam.values())
+            continue
         if key == "normExams":
             if r.get("start"):
                 raise ValueError("Для календарного месяца поле «С» оставляют пустым")
@@ -383,9 +448,12 @@ def release(db, rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--release", type=Path)
+    parser.add_argument("--first-attempts", type=Path, help="Сводные результаты первых попыток Омска в JSON")
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     db = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
+    if args.first_attempts:
+        read_first_attempts(db, json.loads(args.first_attempts.read_text("utf-8-sig")))
     if args.release:
         release(db,json.loads(args.release.read_text("utf-8-sig")))
     if args.live:
@@ -405,8 +473,8 @@ def main():
                 rec = batch.setdefault((key,start,end),dict(report=key,start=start,end=end,values={}))
                 rec["values"][field] = value
             release(db,batch.values())
-    if not (args.live or args.release):
-        parser.error("Нужен --live или --release")
+    if not (args.live or args.release or args.first_attempts):
+        parser.error("Нужен --live, --release или --first-attempts")
     payload = json.dumps(db,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)+"\n"
     if not OUT.exists() or OUT.read_text("utf-8") != payload:
         tmp = OUT.with_suffix(".tmp")
