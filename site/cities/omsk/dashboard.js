@@ -280,10 +280,12 @@ function sheetRowLinks(k,groups) {
 }
 function queueSheetHint(record,day) {
   const note = el("div","explain");
-  const full = db[day.slice(0,7)]?.queueLists?.[day];
-  if (full?.total === record.waitingEligible && full.overdue === record.waitingOverdue && /^K\d+:L\d+$/.test(full.range)) {
-    note.append("На " + short(day) + " у них есть медсправка, нет долга, первого мастера ещё не назначили. ",
-      sheetLink("time","Все " + full.total + " ФИО в «СРОКАХ для Директора» → «" + city.name + "»",full.range));
+  if (cityKey === "tyumen") {
+    note.append("На " + short(day) + " эти ученики готовы к вождению и ждут первого мастера. Источник — АШК.");
+    if (has(record.waitingOverdue)) {
+      note.append(" Из них " + record.waitingOverdue + " в списке ",
+        sheetLink("time","«Мастер должен быть, но не назначен» на листе «Тюмень»"),".");
+    }
     return note;
   }
   note.append("Очередь по данным АШК на " + short(day) + ". Единого сигнала со всеми этими учениками в городских таблицах нет.");

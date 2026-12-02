@@ -1148,13 +1148,6 @@
         }
       }
     },
-    "queueLists": {
-      "2026-11-29": {
-        "overdue": 23,
-        "range": "K24:L83",
-        "total": 58
-      }
-    },
     "updatedOn": {
       "cancel": "2026-12-02",
       "check": "2026-12-02",

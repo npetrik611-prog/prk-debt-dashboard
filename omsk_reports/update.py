@@ -567,36 +567,6 @@ def read_live_exams(db, city_key):
             read_first_attempts(db, exam_grid_rows(grid,int(match[1]),city), city_key)
 
 
-def queue_ranges(db, rows):
-    """Use only dated, complete rosters. Publish coordinates and counts, never names."""
-    by_month = {}
-    for i, row in enumerate(rows):
-        title = row[0] if row else ""
-        if not title.startswith("Готовы к вождению и ждут назначения мастера · "):
-            continue
-        match = re.fullmatch(r".+ · (\d{2}\.\d{2}\.\d{4}) · (\d+) чел\.", title)
-        if not match or rows[i+1:i+2] != [["ФИО ученика","Срок назначения прошёл"]]:
-            raise ValueError("Проверить заголовок поимённой очереди")
-        day, n = str(iso(match[1])), int(match[2])
-        people = rows[i+2:i+2+n]
-        if len(people) != n or any(len(r) != 2 or not r[0].strip() or r[1] not in ("Да","Нет") for r in people):
-            raise ValueError("Поимённая очередь неполна")
-        month_lists = by_month.setdefault(day[:7], {})
-        if day in month_lists:
-            raise ValueError("Две очереди на одну дату")
-        month_lists[day] = dict(range=f"K{i+24}:L{i+25+n}", total=n, overdue=sum(r[1]=="Да" for r in people))
-    for month_key, bucket in db.items():
-        if month_key in by_month:
-            for record in [bucket.get("finals",{}), *bucket.get("weeks",{}).values()]:
-                queue = record.get("time",{})
-                roster = by_month[month_key].get(queue.get("waitingAsOf"))
-                if roster and (roster["total"],roster["overdue"]) != (queue["waitingEligible"],queue["waitingOverdue"]):
-                    raise ValueError("Поимённая очередь в таблице расходится с цифрой в дашборде")
-            bucket["queueLists"] = by_month[month_key]
-        else:
-            bucket.pop("queueLists", None)
-
-
 def report_content(data, key):
     if key == "exams":
         return data.get("firstAttempts") or {}
@@ -604,7 +574,7 @@ def report_content(data, key):
     for group in ("finals","partial"):
         if key in data.get(group,{}):
             items[group] = data[group][key]
-    for field in {"time":("drivingDurations","queueLists"),"norm":("examMonth",)}.get(key,()):
+    for field in {"time":("drivingDurations",),"norm":("examMonth",)}.get(key,()):
         if field in data:
             items[field] = data[field]
     return items
@@ -654,8 +624,6 @@ def main():
                 rec = batch.setdefault((key,start,end),dict(report=key,start=start,end=end,values={}))
                 rec["values"][field] = value
             release(db,batch.values())
-        if args.city == "tyumen":
-            queue_ranges(db,getrows("time",city,"K24:L"))
     if not (args.live or args.release or args.first_attempts):
         parser.error("Нужен --live, --release или --first-attempts")
     stamp_changes(db,previous,TODAY)
