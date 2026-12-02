@@ -8,6 +8,7 @@ import re
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ IDS = {
     "check": "1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8",
 }
 FIELDS = {
-    "norm": "listed studying noMaster removed absent expiring early ruliIdle extra beforeG long done lessons passed bought reached onTime attempts gibdd gibddLessons target targetFirst lessonsN gibddLessonsN drivenLessons drivenGibddLessons drivenReached ruliCount ruliDays ruliPace",
+    "norm": "listed studying noMaster removed absent expiring early ruliIdle extra beforeG long done lessons passed bought reached onTime attempts gibdd gibddLessons target targetFirst lessonsN gibddLessonsN drivenLessons drivenGibddLessons drivenReached drivenReachedN ruliCount ruliDays ruliPace",
     "time": "n days rn rd waiting waitingEligible waitingOverdue waitingUnverified driveN drive trainingN training rDriveN rDrive",
     "cancel": "revenue paid share",
     "check": "n entry exit entryTotal exitTotal target",
@@ -93,6 +94,10 @@ def put(db, report, end, values, start=None, **extra):
     values = {key: number(value) for key, value in values.items()}
     if report == "check":
         check_values(row, values)
+    if report == "norm" and set(values) & {"drivenReachedN", "gibddLessonsN", "drivenReached", "target"}:
+        if "drivenReachedN" not in values and any(k in values and values[k] != row.get(k) for k in ("gibddLessonsN","drivenReached","target")):
+            row.pop("drivenReachedN", None)
+        validate_driven_count({**row, **values})
     row.update(values)
     row["end"] = str(end)
     if start:
@@ -316,6 +321,35 @@ def read_finance(db, cancel, check):
             finance_period(db, "check", end, vals, dict(zip(headers, r)))
 
 
+def validate_driven_count(row):
+    if "drivenReachedN" not in row:
+        return
+    n, total = row["drivenReachedN"], row.get("gibddLessonsN")
+    if type(n) is not int or type(total) is not int or not 0 <= n <= total:
+        raise ValueError("Проверить числитель и знаменатель выкатанной нормы")
+    if total and row.get("drivenReached") is not None and abs(100*n/total-row["drivenReached"]) > 0.500001:
+        raise ValueError("Доля выкатавших норму расходится с числом учеников")
+
+
+def release_durations(db, end, values):
+    m = str(end)[:7]
+    if end != last(m) or end >= TODAY:
+        raise ValueError("Сроки вождения и обучения требуют завершённого календарного месяца")
+    metrics = ("drive", "training", "rDrive")
+    if set(values) != {key+suffix for key in metrics for suffix in ("N","Days")}:
+        raise ValueError("Для каждого срока нужны число учеников и сумма дней")
+    result = {"end": str(end)}
+    for key in metrics:
+        n, days = number(values[key+"N"]), number(values[key+"Days"])
+        if type(n) is not int or type(days) is not int or n < 0 or days < 0 or (n == 0 and days):
+            raise ValueError("Некорректное число учеников или сумма дней")
+        result[key+"N"], result[key+"Days"] = n, days
+        result[key] = float((Decimal(days)/n).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)) if n else None
+    if result["trainingN"] > result["driveN"]:
+        raise ValueError("Для срока обучения нужна дата запуска группы в выборке срока вождения")
+    db.setdefault(m, {"weeks": {}, "finals": {}})["drivingDurations"] = result
+
+
 def release_norm_exams(db, end, values):
     month_key = str(end)[:7]
     if end != last(month_key) or end >= TODAY:
@@ -324,7 +358,7 @@ def release_norm_exams(db, end, values):
     thresholds = {"targetFirst", "target"}
     means = {"lessons", "drivenLessons", "gibddLessons", "drivenGibddLessons"}
     shares = {"passed", "reached", "drivenReached", "bought"}
-    if not values or set(values) - (counts | thresholds | means | shares):
+    if not values or set(values) - (counts | thresholds | means | shares | {"drivenReachedN"}):
         raise ValueError("Неизвестный показатель экзаменов")
     fields = {k: number(v) for k,v in values.items()}
     if any(v is not None and (v < 0 or (k in shares and v > 100)) for k,v in fields.items()):
@@ -340,8 +374,12 @@ def release_norm_exams(db, end, values):
             or any(not fields.get(k) for k in thresholds)
             or fields["lessonsN"] > fields["attempts"] or fields["gibddLessonsN"] > fields["gibdd"]):
         raise ValueError("Проверить числа учеников и городские нормы")
-    for denominator, metrics in (("attempts", ("passed",)), ("lessonsN", ("lessons", "drivenLessons")),
-                                 ("gibddLessonsN", ("gibddLessons", "drivenGibddLessons", "reached", "drivenReached"))):
+    if "drivenReachedN" not in fields and "drivenReachedN" in previous and all(
+            previous.get(k) == fields.get(k) for k in ("gibddLessonsN", "target", "drivenReached")):
+        fields["drivenReachedN"] = previous["drivenReachedN"]
+    validate_driven_count(fields)
+    for denominator, metrics in (("attempts", ("passed",)), ("lessonsN", ("drivenLessons",)),
+                                 ("gibddLessonsN", ("drivenGibddLessons", "drivenReached"))):
         if any((fields.get(k) is None) != (fields[denominator] == 0) for k in metrics):
             raise ValueError("Показатель и число учеников в расчёте расходятся")
     if fields.get("bought") is None and all(previous.get(k)==fields.get(k) for k in counts | means | shares-{"bought"}):
@@ -421,6 +459,11 @@ def release(db, rows):
                 item = by_exam.setdefault((cat, exam), dict(category=cat, exam=exam, month=end[:7], asOf=end))
                 item[metric] = value
             read_first_attempts(db, by_exam.values())
+            continue
+        if key == "drivingDurations":
+            if r.get("start"):
+                raise ValueError("Сроки вождения и обучения передаются за календарный месяц")
+            release_durations(db, date.fromisoformat(r["end"]), vals)
             continue
         if key == "normExams":
             if r.get("start"):

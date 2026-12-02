@@ -19,7 +19,7 @@ button.tile:hover{border-color:#ad790f}
 .metricrow:last-child{border:0}.metricrow dt{font-size:14px;font-weight:600}.metricrow dd{margin:0;text-align:right;font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .panel + .metrics{background:white;border:1px solid var(--line);border-radius:9px;margin-top:10px}
 .detail-grid{align-items:start}
-.good{background:#e8f2ea;border-color:#c5ddca}.above{background:#f8eae6;border-color:#e7cbc2}
+.good{background:#e8f2ea;border-color:#c5ddca}.above,.below{background:#f8eae6;border-color:#e7cbc2}
 .chartname{font-size:13px;font-weight:650}.chartname small{font-size:11px}
 .cancel-month{display:grid;grid-template-columns:145px minmax(50px,1fr) 90px;align-items:center;gap:14px;padding:10px 0}
 .bartrack,.moneytrack{background:#efefeb;border-radius:4px;position:relative}

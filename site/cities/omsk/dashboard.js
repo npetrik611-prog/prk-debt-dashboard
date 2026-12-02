@@ -1,7 +1,7 @@
 "use strict";
 
 const reports = {
-  norm: {title:"Норма занятий", metric:"lessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
+  norm: {title:"Норма занятий", metric:"drivenLessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
   time: {title:"Сроки для директора", metric:"days", label:"До первого назначения мастера · основные тарифы", unit:" дн.", id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
   cancel: {title:"Расторжение договоров", metric:"share", label:"Выплаты по расторжениям от выручки", unit:"%", id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
   check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" ₽", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
@@ -160,20 +160,25 @@ function tile(title,value,sub,tone,k) {
 }
 function examTiles(r,k) {
   const wrap = el("div","tilegrid");
-  for (const [title,value,goal,n,driven,examCount] of [
-    ["До первой попытки внутренней практики", r?.lessons,r?.targetFirst,r?.lessonsN,r?.drivenLessons,r?.attempts],
-    ["К сдаче практики ГИБДД",r?.gibddLessons,r?.target,r?.gibddLessonsN,r?.drivenGibddLessons,r?.gibdd]
+  for (const [title,value,goal,n,examCount] of [
+    ["До первой попытки внутренней практики",r?.drivenLessons,r?.targetFirst,r?.lessonsN,r?.attempts],
+    ["К сдаче практики ГИБДД",r?.drivenGibddLessons,r?.target,r?.gibddLessonsN,r?.gibdd]
   ]) {
     const cohort = has(n) ? sample(n) : has(examCount) ? "На экзамене " + format(examCount," чел.") : "";
     const notes = [cohort,has(goal) ? "норма " + format(goal," зан.") : ""].filter(Boolean).join(" · ");
-    const item = tile(title,format(value," зан."),notes,has(value) && has(goal) && value >= goal ? "good" : "",k);
-    if (has(driven)) item.append(el("small","driven","Фактически прошли в среднем " + format(driven," зан.")));
-    wrap.append(item);
+    let tone = "", verdict = "";
+    if (has(value) && has(goal)) {
+      tone = value < goal ? "below" : "good";
+      verdict = value < goal ? "ниже нормы" : "норма выполнена";
+    }
+    wrap.append(tile(title,format(value," зан."),[notes,verdict].filter(Boolean).join(" · "),tone,k));
   }
-  const note = has(r?.target) ? "Купили итоговую норму — от " + format(r.target," зан.") + " к сдаче практики ГИБДД" : "Доля сдавших практику ГИБДД, достигших нормы";
-  const reached = tile("Дошли до итоговой нормы",format(r?.reached,"%"),note,"",k);
-  if (has(r?.drivenReached)) reached.append(el("small","driven","Фактически прошли норму " + format(r.drivenReached,"%")));
-  wrap.append(reached);
+  const count = r?.drivenReachedN, total = r?.gibddLessonsN;
+  const exact = has(count) && total > 0;
+  const share = exact ? Math.round(1000 * count / total) / 10 : r?.drivenReached;
+  const cohort = exact ? count + " из " + total + " чел. " : "";
+  const note = has(r?.target) ? cohort + "выкатали не меньше " + format(r.target," зан.") + " к сдаче практики ГИБДД" : "Доля сдавших практику ГИБДД, которые выкатали норму";
+  wrap.append(tile("Дошли до итоговой нормы",format(share,"%"),note,"",k));
   return wrap;
 }
 function cityCard(k) {
@@ -193,7 +198,7 @@ function cityCard(k) {
 function overview(root,m) {
   root.append(head("Сводка"));
   const r = selectedExams(getRecord("norm"));
-  const normPanel = panel("Норма занятий",examTiles(r,"norm"),examPeriod(r) + " · среднее количество купленных занятий");
+  const normPanel = panel("Норма занятий",examTiles(r,"norm"),examPeriod(r) + " · среднее количество выкатанных занятий (основное вождение и допзанятия)");
   const open = el("button","periodbtn","Открыть отчёт ↗"); open.onclick = () => showReport("norm");
   normPanel.querySelector("h3").append(open); root.append(normPanel);
   const cards = el("div","cards"); cards.append(...["time","cancel","check"].map(cityCard)); root.append(cards);
@@ -205,7 +210,7 @@ function overview(root,m) {
     b.onclick = () => choose({month:sel,period:d,tab:"overview"});
     return [b,...keys.map(k => {
       const rec = week[k], value = format(rec?.[reports[k].metric],reports[k].unit);
-      if (k === "norm" && has(rec?.lessons)) return value + " · " + examPeriod(rec);
+      if (k === "norm" && has(rec?.drivenLessons)) return value + " · " + examPeriod(rec);
       if (rec?.basis === "mtd") return value + " с 01." + d.slice(5,7);
       if (rec?.start && short(rec.start) !== periodLabel(d,week).slice(0,5)) return value + " (" + dateLabel(rec) + ")";
       return value;
@@ -229,14 +234,6 @@ function detail(root,k) {
   if (k === "check") checkDetail(root,r);
   root.append(sourceLink(k));
 }
-function latestTimeMonth() {
-  const cutoff = period === "month" ? sel + "-31" : period;
-  for (const month of Object.keys(db).sort().reverse()) {
-    const r = db[month].finals.time;
-    if (r && r.end <= cutoff && (has(r.drive) || has(r.training))) return r;
-  }
-  return null;
-}
 function waitingRecord() {
   const data = db[sel];
   if (!data) return null;
@@ -255,7 +252,7 @@ function waitingRow() {
 }
 function normDetail(root,r) {
   const exams = selectedExams(r);
-  root.append(panel("Занятия и экзамены",examTiles(exams),examPeriod(exams) + ". Нормы Омска сравниваются с количеством купленных занятий. В отчёт входят договоры на обучение с 1 января 2025 года."));
+  root.append(panel("Занятия и экзамены",examTiles(exams),examPeriod(exams) + ". Считаем фактическое время основного и дополнительного вождения. Одно стандартное занятие в Омске — 120 минут. В отчёт входят договоры на обучение с 1 января 2025 года."));
   if (!exams) return;
   const examRows = [
     ["Сдали внутреннюю практику с первой попытки",format(exams.passed,"%"),"Доля учеников, впервые вышедших на внутреннюю практику за указанный период."],
@@ -295,7 +292,9 @@ function normDetail(root,r) {
   root.append(grid);
 }
 function timeDetail(root,r) {
-  const month = latestTimeMonth(), grid = el("div","detail-grid");
+  const data = db[sel], official = data?.finals.time;
+  const month = has(official?.driveN) && has(official?.trainingN) && has(official?.rDriveN) ? official : data?.drivingDurations;
+  const grid = el("div","detail-grid");
   grid.append(panel("Назначение мастера",metricList([
     ["Получили первое назначение · основные тарифы",format(r?.n," чел.")],
     ["Средний срок первого назначения",format(r?.days," дн."),sample(r?.n)],
@@ -303,12 +302,11 @@ function timeDetail(root,r) {
     ["Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),sample(r?.rn)],
     waitingRow()
   ]),dateLabel(r)));
-  const date = month?.end.slice(0,7);
-  const caption = month ? (date !== sel ? "Последний доступный итог · " : "Итог месяца · ") + monthName(date) : "За этот период месячный расчёт ещё не поступил.";
+  const caption = month ? "Итог за календарный месяц · " + monthName(sel) + (month === data?.drivingDurations ? " · по данным АШК" : "") : monthName(sel) + " · месячный расчёт пока отсутствует.";
   grid.append(panel("Срок вождения и срок обучения",metricList([
     ["Средний срок вождения · основные тарифы",format(month?.drive," дн."),[sample(month?.driveN),"от первого до последнего занятия основного вождения"].filter(Boolean).join(" · ")],
     ["Средний срок обучения · основные тарифы",format(month?.training," дн."),[sample(month?.trainingN),"от запуска группы до последнего занятия основного вождения"].filter(Boolean).join(" · ")],
-    ["Средний срок вождения · РУЛИ",format(month?.rDrive," дн."),[sample(month?.rDriveN),"от первого занятия до последнего перед первой попыткой внутренней теории"].filter(Boolean).join(" · ")]
+    ["Средний срок вождения · РУЛИ",format(month?.rDrive," дн."),[sample(month?.rDriveN),"от первого занятия до последнего перед первой попыткой внутренней теории",month?.rDrive === 0 && month.rDriveN ? "первое и последнее вождение в один день" : ""].filter(Boolean).join(" · ")]
   ]),caption + (month ? ". По основным тарифам в расчёт входят ученики, полностью выкатавшие часы тарифа, без долга и записи вперёд." : "")));
   root.append(grid);
 }
