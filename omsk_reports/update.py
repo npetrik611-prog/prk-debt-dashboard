@@ -19,10 +19,10 @@ IDS = {
     "check": "1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8",
 }
 FIELDS = {
-    "norm": "listed studying noMaster removed absent expiring early ruliIdle extra beforeG long done lessons passed bought reached onTime attempts gibdd gibddLessons target ruliCount ruliDays ruliPace",
-    "time": "n days rn rd waiting driveN drive trainingN training rDriveN rDrive",
+    "norm": "listed studying noMaster removed absent expiring early ruliIdle extra beforeG long done lessons passed bought reached onTime attempts gibdd gibddLessons target targetFirst lessonsN gibddLessonsN drivenLessons drivenGibddLessons drivenReached ruliCount ruliDays ruliPace",
+    "time": "n days rn rd waiting waitingEligible waitingOverdue waitingUnverified driveN drive trainingN training rDriveN rDrive",
     "cancel": "revenue paid share",
-    "check": "n entry exit target",
+    "check": "n entry exit entryTotal exitTotal target",
 }
 MONTHS = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
 TODAY = datetime.now(timezone(timedelta(hours=6))).date()
@@ -59,6 +59,23 @@ def iso(s):
     return datetime.strptime(s, "%d.%m.%Y").date()
 
 
+def check_values(row, values):
+    n = values["n"]
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Проверить количество учеников в расчёте чека")
+    if any(row.get(k) != values.get(k) for k in ("n", "entry", "exit")):
+        row.pop("entryTotal", None)
+        row.pop("exitTotal", None)
+    if n == 0:
+        values.update(entry=None, exit=None, entryTotal=0, exitTotal=0)
+    for metric in ("entry", "exit"):
+        total = values.get(metric + "Total")
+        if n and (values.get(metric) is None or values[metric] < 0):
+            raise ValueError("Проверить средний чек")
+        if n and total is not None and (total < 0 or abs(total / n - values[metric]) > 0.50001):
+            raise ValueError("Средний чек расходится с суммой по ученикам")
+
+
 def put(db, report, end, values, start=None, **extra):
     if end > TODAY or (start and (start > end or (end - start).days > 6)):
         raise ValueError("Некорректный период выпуска")
@@ -73,17 +90,26 @@ def put(db, report, end, values, start=None, **extra):
         raise ValueError("Неизвестный показатель")
     # Keep additional details from a verified issue when importing its smaller history row.
     row = bucket.setdefault(report, {})
-    row.update({key: number(value) for key, value in values.items()})
+    values = {key: number(value) for key, value in values.items()}
+    if report == "check":
+        check_values(row, values)
+    row.update(values)
     row["end"] = str(end)
     if start:
         row["start"] = str(start)
     row.update(extra)
+    if not start and report in d.get("partial", {}):
+        del d["partial"][report]
+        if not d["partial"]:
+            del d["partial"]
     if set(d["finals"]) == set(IDS):
+        for issue in d["weeks"].values():
+            retain_waiting(d["finals"]["time"], issue.get("time", {}), last(k))
         d["weeks"] = {}
 
 
 def getrows(key, sheet, area, spreadsheet_id=None):
-    rng = urllib.parse.quote("'" + sheet + "'!" + area, safe="")
+    rng = urllib.parse.quote("'" + sheet + "'" + ("!" + area if area else ""), safe="")
     url = f"https://sheets.googleapis.com/v4/spreadsheets/{spreadsheet_id or IDS[key]}/values/{rng}"
     req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["SHEETS_ACCESS_TOKEN"]})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -109,10 +135,14 @@ def read_norm(db, rows):
         vals = dict(zip(keys, r[2:15]))
         if rel == date(2026, 10, 26):
             vals.pop("lessons")  # This issue reports a median.
-        put(db, "norm", end, vals, end-6*DAY, issued=str(rel))
+        # Weekly director signals are a snapshot. The exam figures use four
+        # weeks, ending a week earlier to allow seven days for follow-up sales.
+        exam_end = end if rel == date(2026, 10, 26) else end - 7*DAY
+        put(db, "norm", end, vals, end-6*DAY, issued=str(rel),
+            examStart=str(exam_end-27*DAY), examEnd=str(exam_end))
 
 
-def norm_summary(db, rows):
+def norm_summary(db, rows, standards=None):
     asof = re.search(r"на (\d\d\.\d\d\.\d{4})", rows[1][0])
     if not asof:
         raise ValueError("В сводке нет даты")
@@ -122,8 +152,19 @@ def norm_summary(db, rows):
     if "norm" not in week:
         return
     norm = week["norm"]
+    if standards is not None:
+        title, city = standards
+        if (title[:3] != ["Нормы, занятий", "К первой попытке внутреннего экзамена", "Итоговая (к ГИБДД)"]
+                or city[0] != "Омск" or len(city) < 3):
+            raise ValueError("Проверить городские нормы на листе «Как читать»")
+        norm["targetFirst"] = number(city[1])
     header = None
     for r in rows:
+        if r and r[0].startswith("Как идёт норма"):
+            dates = re.search(r"(\d\d\.\d\d)\s*[–—-]\s*(\d\d\.\d\d)", r[0])
+            if not dates or (dates[1], dates[2]) != tuple(
+                    date.fromisoformat(norm[k]).strftime("%d.%m") for k in ("examStart", "examEnd")):
+                raise ValueError("Период экзаменов расходится с «Динамикой»")
         if r and r[0] == "Город":
             header = r
         elif header and r and r[0] == "Омск":
@@ -135,12 +176,41 @@ def norm_summary(db, rows):
             elif header[1].startswith("Первых попыток") and len(r) >= 9:
                 for i,key in [(1,"attempts"),(5,"gibdd"),(6,"gibddLessons"),(7,"target")]:
                     norm[key] = number(r[i])
+                if standards is not None and norm["target"] != number(city[2]):
+                    raise ValueError("Итоговая норма в «Сводке» и «Как читать» различается")
             elif header[1].startswith("Учеников РУЛИ") and len(r) >= 5:
                 for i,key in [(1,"ruliCount"),(3,"ruliDays"),(4,"ruliPace")]:
                     norm[key] = number(r[i])
     cutoff = re.search(r"(?:получены из АШК|выгрузка от) (\d\d\.\d\d\.\d{4})", rows[1][0])
     if cutoff:
         norm["asOf"] = str(iso(cutoff[1]))
+
+
+WAITING_COUNTS = ("waitingEligible", "waitingOverdue", "waitingUnverified")
+
+
+def retain_waiting(row, snapshot, end):
+    as_of = snapshot.get("waitingAsOf")
+    if as_of and row.get("waitingAsOf", "") <= as_of <= str(end):
+        row.update({name: snapshot[name] for name in (*WAITING_COUNTS, "waitingAsOf")})
+
+
+def waiting_release(db, r):
+    vals = r["values"]
+    start, end = date.fromisoformat(r["start"]), date.fromisoformat(r["end"])
+    as_of = date.fromisoformat(vals["waitingAsOf"])
+    if end > TODAY or as_of > TODAY or start > end or (end - start).days > 6 or as_of < start:
+        raise ValueError("Проверить даты выборки ожидающих мастера")
+    counts = {name: number(vals[name]) for name in WAITING_COUNTS}
+    if any(not isinstance(n, int) or n < 0 for n in counts.values()) or counts["waitingOverdue"] > counts["waitingEligible"]:
+        raise ValueError("Проверить число ожидающих мастера")
+    m = str(end)[:7]
+    archive = db.setdefault(m, {"finals": {}, "weeks": {}})
+    previous = archive["weeks"].get(str(end), {}).get("time", {}).get("waitingAsOf", "")
+    if len(archive["finals"]) != len(IDS) and previous <= str(as_of):
+        put(db, "time", end, counts, start, waitingAsOf=str(as_of))
+    if "time" in archive["finals"]:
+        retain_waiting(archive["finals"]["time"], {**counts, "waitingAsOf": str(as_of)}, last(m))
 
 
 def read_time(db, rows):
@@ -174,13 +244,54 @@ def read_time(db, rows):
             put(db, "time", end, vals, start)
 
 
+def finance_period(db, report, end, values, fields):
+    month_key = str(end)[:7]
+    data = db.get(month_key, {})
+    cutoff = iso(fields["данные по"]) if fields.get("данные по") else None
+    status = str(fields.get("статус периода", "")).strip().lower()
+    if cutoff and (cutoff > TODAY or cutoff.replace(day=1) != end.replace(day=1)):
+        raise ValueError("Проверить дату среза отчёта")
+    previous = data.get("partial", {}).get(report)
+    closed = status in ("итог месяца", "закрыт")
+    if closed and cutoff and cutoff != end:
+        raise ValueError("Дата итога не соответствует концу месяца")
+    if closed and end < TODAY:
+        put(db, report, end, values)
+        return
+    if not cutoff and end < TODAY:
+        if status and not closed:
+            return
+        known = report in data.get("finals", {})
+        # A check row is normally filled after close. A previously observed
+        # partial with unchanged figures needs explicit confirmation of closing.
+        completed_check = report == "check" and (
+            not previous or any(previous.get(k) != v for k, v in values.items()))
+        if known or completed_check:
+            put(db, report, end, values)
+        return
+    if month_key > str(TODAY)[:7] or report in data.get("finals", {}):
+        return
+    # A dated cumulative issue and a weekly check for the same Sunday can
+    # coexist. Never replace a real week with cumulative figures.
+    if not cutoff and previous and all(previous.get(k) == v for k, v in values.items()):
+        return
+    through = cutoff or TODAY
+    if previous and through.isoformat() < previous["end"]:
+        return
+    if report == "check":
+        check_values({}, values)
+    data = db.setdefault(month_key, {"weeks": {}, "finals": {}})
+    data.setdefault("partial", {})[report] = dict(
+        values, start=str(end.replace(day=1)), end=str(through), basis="mtd", observed=not bool(cutoff))
+    if report == "cancel" and cutoff and (through.weekday() == 6 or through == end):
+        start = max(end.replace(day=1), through - through.weekday()*DAY)
+        put(db, report, through, values, start, basis="mtd")
+
+
 def read_finance(db, cancel, check):
     if cancel[1][0:2] != ["Месяц","Город"] or not cancel[1][2].startswith("Выручка") or not cancel[1][3].startswith("Расторжения"):
         raise ValueError("Изменились заголовки расторжений")
     headers = [str(x).strip().lower() for x in cancel[1]]
-    def field(row, name):
-        i = headers.index(name) if name in headers else len(row)
-        return str(row[i]).strip() if i < len(row) else ""
     for r in cancel[2:]:
         if len(r) < 5 or r[1] != "Омск" or not month(r[0]):
             continue
@@ -188,32 +299,56 @@ def read_finance(db, cancel, check):
         rev, paid, share = map(number,r[2:5])
         if None in [rev,paid,share] or rev <= 0:
             continue
-        if abs(100*paid/rev-share) > .016:
+        if paid < 0 or abs(100*paid/rev-share) > .016:
             raise ValueError("Доля расторжений расходится с суммами")
         values = dict(revenue=rev,paid=paid,share=share)
-        cutoff = field(r,"данные по")
-        status = field(r,"статус периода").casefold()
-        known = "cancel" in db.get(str(end)[:7],{}).get("finals",{})
-        if cutoff:
-            through = iso(cutoff)
-            if through > TODAY or str(through)[:7] != str(end)[:7]:
-                raise ValueError("Проверить дату выплат")
-            if status in ("итог месяца","закрыт") and through == end:
-                put(db,"cancel",end,values)
-            elif through.weekday() == 6 or through == end:
-                put(db,"cancel",through,values,through - through.weekday()*DAY,basis="mtd")
-        elif known and end < TODAY:
-            put(db,"cancel",end,values)
+        finance_period(db, "cancel", end, values, dict(zip(headers, r)))
     hi = next(i for i,r in enumerate(check) if r[:2] == ["Период","Учеников в расчёте"])
     if not check[hi][2].startswith("Чек на входе") or not check[hi][3].startswith("Чек на выходе"):
         raise ValueError("Изменились заголовки среднего чека")
+    headers = [str(x).strip().lower() for x in check[hi]]
     for r in check[hi+1:]:
-        if not r or not month(r[0]) or len(r)<4:
+        if not r or not month(r[0]) or len(r) < 2:
             continue
         end = last(month(r[0]))
-        vals = dict(zip(("n","entry","exit","target"), [*r[1:4], r[5] if len(r)>5 else None]))
-        if end < TODAY and all(number(vals[k]) is not None for k in ("n","entry","exit")):
-            put(db,"check",end,vals)
+        vals = dict(zip(("n", "entry", "exit"), map(number, r[1:4])))
+        if vals.get("n") == 0 or all(vals.get(k) is not None for k in ("n", "entry", "exit")):
+            finance_period(db, "check", end, vals, dict(zip(headers, r)))
+
+
+def release_norm_exams(db, end, values):
+    month_key = str(end)[:7]
+    if end != last(month_key) or end >= TODAY:
+        raise ValueError("Нужен завершённый календарный месяц экзаменов")
+    counts = {"attempts", "lessonsN", "gibdd", "gibddLessonsN"}
+    thresholds = {"targetFirst", "target"}
+    means = {"lessons", "drivenLessons", "gibddLessons", "drivenGibddLessons"}
+    shares = {"passed", "reached", "drivenReached", "bought"}
+    if not values or set(values) - (counts | thresholds | means | shares):
+        raise ValueError("Неизвестный показатель экзаменов")
+    fields = {k: number(v) for k,v in values.items()}
+    if any(v is not None and (v < 0 or (k in shares and v > 100)) for k,v in fields.items()):
+        raise ValueError("Проверить значения экзаменационных показателей")
+    if fields.get("bought") is not None and TODAY <= end + 7*DAY:
+        raise ValueError("Окно покупки допа после последней даты месяца ещё открыто")
+    previous = db.get(month_key, {}).get("examMonth", {})
+    if set(fields) == {"bought"} and previous:
+        if fields["bought"] is not None:
+            previous["bought"] = fields["bought"]
+        return
+    if (any(not isinstance(fields.get(k), int) for k in counts)
+            or any(not fields.get(k) for k in thresholds)
+            or fields["lessonsN"] > fields["attempts"] or fields["gibddLessonsN"] > fields["gibdd"]):
+        raise ValueError("Проверить числа учеников и городские нормы")
+    for denominator, metrics in (("attempts", ("passed",)), ("lessonsN", ("lessons", "drivenLessons")),
+                                 ("gibddLessonsN", ("gibddLessons", "drivenGibddLessons", "reached", "drivenReached"))):
+        if any((fields.get(k) is None) != (fields[denominator] == 0) for k in metrics):
+            raise ValueError("Показатель и число учеников в расчёте расходятся")
+    if fields.get("bought") is None and all(previous.get(k)==fields.get(k) for k in counts | means | shares-{"bought"}):
+        if previous.get("bought") is not None:
+            fields["bought"] = previous["bought"]
+    fields.update(examStart=month_key+"-01", examEnd=str(end))
+    db.setdefault(month_key, {"weeks": {}, "finals": {}})["examMonth"] = fields
 
 
 def release(db, rows):
@@ -222,6 +357,16 @@ def release(db, rows):
     for r in rows:
         key = r["report"]
         vals = r["values"]
+        if key == "normExams":
+            if r.get("start"):
+                raise ValueError("Для календарного месяца поле «С» оставляют пустым")
+            release_norm_exams(db, date.fromisoformat(r["end"]), vals)
+            continue
+        if key == "time" and (set(WAITING_COUNTS) | {"waitingAsOf"}) & vals.keys():
+            if set(vals) != set(WAITING_COUNTS) | {"waitingAsOf"}:
+                raise ValueError("Срез ожидания мастера должен содержать дату и три числа")
+            waiting_release(db, r)
+            continue
         required = {"norm":{"listed"}, "time":{"n","rn"}, "cancel":{"revenue","paid","share"}, "check":{"n","entry","exit"}}[key]
         if key == "check" and number(vals.get("n")) == 0:
             required = {"n"}
@@ -245,9 +390,10 @@ def main():
         release(db,json.loads(args.release.read_text("utf-8-sig")))
     if args.live:
         read_norm(db, getrows("norm","Динамика","A4:O6000"))
-        norm_summary(db,getrows("norm","Сводка","A1:M29"))
+        norm_summary(db,getrows("norm","Сводка","A1:M29"),
+                     getrows("norm","Как читать","A15:C16"))
         read_time(db,getrows("time","Омск","A1:ZZ22"))
-        read_finance(db,getrows("cancel","По месяцам","A1:H2000"),getrows("check","Омск","A1:H600"))
+        read_finance(db,getrows("cancel","По месяцам",None),getrows("check","Омск",None))
         # Optional release sheet contains only approved aggregate rows with explicit
         # dates. The four source reports are authoritative for their standard views.
         if os.environ.get("OMSK_RELEASE_SHEET"):

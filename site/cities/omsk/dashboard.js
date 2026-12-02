@@ -1,168 +1,421 @@
 "use strict";
+
 const reports = {
-  norm: {title:"Норма занятий", metric:"listed", label:"учеников в списке директора", unit:"", direction:-1, id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
-  time: {title:"Сроки для директора", metric:"days", label:"до первого назначения мастера · основные тарифы", unit:" дн.", direction:-1, id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
-  cancel: {title:"Расторжения для РОЗа", metric:"share", label:"выплачено от выручки", unit:"%", direction:-1, id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
-  check: {title:"Средний чек на выходе", metric:"exit", label:"на день сдачи практики ГИБДД", unit:" р.", direction:1, id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1}
+  norm: {title:"Норма занятий", metric:"lessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
+  time: {title:"Сроки для директора", metric:"days", label:"До первого назначения мастера · основные тарифы", unit:" дн.", id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
+  cancel: {title:"Расторжение договоров", metric:"share", label:"Выплаты по расторжениям от выручки", unit:"%", id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
+  check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" ₽", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1}
 };
-const keys=Object.keys(reports);
-const $=id=>document.getElementById(id);
-const fmt=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
-const monthFmt=new Intl.DateTimeFormat("ru-RU",{month:"long",year:"numeric",timeZone:"UTC"});
-const today=new Date(new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Omsk",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())+"T00:00:00Z");
-const current=today.toISOString().slice(0,7);
-let db={},sel="",period="",tab="overview";
-const empty=()=>({finals:{},weeks:{}});
-const has=v=>typeof v==="number"&&Number.isFinite(v);
-const format=(v,u="")=>has(v)?fmt.format(v)+u:"Нет данных";
-const short=s=>s.slice(8,10)+"."+s.slice(5,7);
-const monthName=m=>{const s=monthFmt.format(new Date(m+"-15T00:00:00Z")).replace(/\s*г\.$/,"");return s[0].toUpperCase()+s.slice(1)};
-const dateObj=s=>new Date(s+"T00:00:00Z");
-function offset(s,days){const d=dateObj(s);d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
-function prevMonth(m){return offset(m+"-01",-1).slice(0,7)}
-function periodLabel(end,week){
-  const starts=Object.values(week).map(r=>r.start).filter(Boolean).sort();
-  const start=starts[0]||end;
-  return start===end?short(end):short(start)+"–"+short(end);
+const keys = Object.keys(reports);
+const $ = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:2});
+const monthFmt = new Intl.DateTimeFormat("ru-RU", {month:"long",year:"numeric",timeZone:"UTC"});
+const current = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Omsk",year:"numeric",month:"2-digit"}).format(new Date());
+let db = {}, sel = "", period = "", tab = "overview";
+const empty = () => ({finals:{},weeks:{}});
+const has = v => typeof v === "number" && Number.isFinite(v);
+const format = (v, unit = "") => has(v) ? fmt.format(v) + unit : "Нет данных";
+const short = s => s.slice(8,10) + "." + s.slice(5,7);
+const monthName = m => {const s = monthFmt.format(new Date(m + "-15T00:00:00Z")).replace(/\s*г\.$/, ""); return s[0].toUpperCase() + s.slice(1)};
+function offset(s, days) {
+  const d = new Date(s + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0,10);
 }
-function getRecord(k,p=period){
-  const m=db[sel]||empty();
-  if(p!=="month") return m.weeks[p]?.[k]||null;
-  if(m.finals[k]) return m.finals[k];
-  for(const d of Object.keys(m.weeks).sort().reverse()) if(m.weeks[d][k]) return m.weeks[d][k];
+const prevMonth = m => offset(m + "-01", -1).slice(0,7);
+const span = (start,end) => start === end ? short(end) : short(start) + "–" + short(end);
+function periodLabel(end,week) {
+  const starts = Object.values(week).map(r => r.start).filter(Boolean).sort();
+  return span(starts[0] || end,end);
+}
+function getRecord(k,p = period,m = sel) {
+  const data = db[m] || empty();
+  if (p !== "month") return data.weeks[p]?.[k] || null;
+  if (data.finals[k]) return data.finals[k];
+  if (k === "cancel" || k === "check") return monthFinance(k,m);
+  for (const end of Object.keys(data.weeks).sort().reverse()) {
+    if (data.weeks[end][k]) return data.weeks[end][k];
+  }
   return null;
 }
-function dateLabel(r){
-  if(!r)return "За период нет данных";
-  if(!r.start)return "Итог месяца · по "+short(r.end);
-  if(r.basis==="mtd")return "С начала месяца по "+short(r.end);
-  return (r.start===r.end?short(r.end):short(r.start)+"–"+short(r.end))+(r.asOf?" · срез "+short(r.asOf):"");
+function dateLabel(r) {
+  if (!r) return "За период нет данных";
+  if (!r.start) return "Итог месяца · по " + short(r.end);
+  if (r.observed) return "С начала месяца · данные в таблице на " + short(r.end);
+  if (r.basis === "mtd") return "С начала месяца по " + short(r.end);
+  return span(r.start,r.end);
 }
-function previous(k,r){
-  if(!r)return null;
-  if(!r.start)return db[prevMonth(r.end.slice(0,7))]?.finals[k];
-  const end=offset(r.end,-7), prev=db[end.slice(0,7)]?.weeks[end]?.[k];
-  return prev&&prev.start===offset(r.start,-7)&&prev.basis===r.basis?prev:null;
+function selectedExams(r) {
+  const month = db[sel]?.examMonth;
+  if (period !== "month" || !month) return r;
+  return r && !r.start ? {...month,...r} : month;
 }
-function delta(k,r){
-  const spec=reports[k],p=previous(k,r),a=r?.[spec.metric],b=p?.[spec.metric];
-  if(!has(a)||!has(b))return null;
-  const n=Math.round((a-b)*100)/100;
-  const u=k==="cancel"?" п. п.":k==="norm"?" чел.":spec.unit;
-  const label=(n?(n>0?"+":"−")+fmt.format(Math.abs(n))+u:"Без изменений")+(r.start?" к прошлой неделе":" к прошлому месяцу");
-  return {label,style:n===0?"":(n*spec.direction>0?"up":"down")};
+function examPeriod(r) {
+  return r?.examStart && r?.examEnd ? "Экзамены " + span(r.examStart,r.examEnd) : dateLabel(r);
 }
-function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
-function opt(value,label){const n=el("option","",label);n.value=value;return n}
-function choose(next,write=true){
-  const months=Object.keys(db).sort().reverse();
-  if(!months.length)throw Error("Архив пуст");
-  sel=next.month===current||Object.hasOwn(db,next.month)?next.month:months[0];
-  const m=db[sel]||empty();
-  period=next.period&&Object.hasOwn(m.weeks,next.period)?next.period:"month";
-  tab=Object.hasOwn(reports,next.tab)?next.tab:"overview";
-  if(write){
-    const hash=new URLSearchParams({month:sel,period,tab}).toString();
-    if(location.hash!=="#"+hash)history.pushState(null,"","#"+hash);
+function previous(k,r) {
+  if (!r) return null;
+  if (!r.start) return db[prevMonth(r.end.slice(0,7))]?.finals[k];
+  const end = offset(r.end,-7), prev = db[end.slice(0,7)]?.weeks[end]?.[k];
+  return prev && prev.start === offset(r.start,-7) && prev.basis === r.basis ? prev : null;
+}
+function changeLabel(k,r) {
+  const spec = reports[k], a = r?.[spec.metric], b = previous(k,r)?.[spec.metric];
+  if (!has(a) || !has(b) || r.basis === "mtd") return "";
+  const n = Math.round((a-b)*100)/100;
+  const u = k === "cancel" ? " п. п." : spec.unit;
+  return (n ? (n > 0 ? "+" : "−") + fmt.format(Math.abs(n)) + u : "Без изменений") + (r.start ? " к прошлой неделе" : " к прошлому месяцу");
+}
+function el(tag,cls,txt) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined) n.textContent = txt;
+  return n;
+}
+function opt(value,label) {const n = el("option","",label); n.value = value; return n}
+function showReport(k) {choose({month:sel,period,tab:k})}
+function choose(next,write = true) {
+  const months = Object.keys(db).sort().reverse();
+  if (!months.length) throw Error("Архив пуст");
+  sel = next.month === current || Object.hasOwn(db,next.month) ? next.month : months[0];
+  const m = db[sel] || empty();
+  period = next.period && Object.hasOwn(m.weeks,next.period) ? next.period : "month";
+  tab = Object.hasOwn(reports,next.tab) ? next.tab : "overview";
+  if (write) {
+    const hash = new URLSearchParams({month:sel,period,tab}).toString();
+    if (location.hash !== "#" + hash) history.pushState(null,"","#" + hash);
   }
-  $("month").replaceChildren(...Array.from(new Set([current,...months])).sort().reverse().map(v=>opt(v,monthName(v))));
-  $("month").value=sel;
-  const closed=keys.every(k=>m.finals[k]);
-  $("period").replaceChildren(opt("month",closed?"Итог месяца":"Обзор месяца"),...Object.keys(m.weeks).sort().reverse().map(d=>opt(d,periodLabel(d,m.weeks[d]))));
-  $("period").value=period;
-  $("subtitle").textContent=monthName(sel)+" · "+(closed?"месяц закрыт":Object.keys(m.finals).length?"месячных итогов "+Object.keys(m.finals).length+" из 4":Object.keys(m.weeks).length?"недельные выпуски":"ожидаем первый выпуск");
-  const nav=$("tabs");
-  nav.replaceChildren(...["overview",...keys].map(k=>{
-    const b=el("button","",k==="overview"?"Сводка":reports[k].title);
-    if(k===tab)b.setAttribute("aria-current","page");
-    b.onclick=()=>choose({month:sel,period,tab:k});return b;
+  $("month").replaceChildren(...Array.from(new Set([current,...months])).sort().reverse().map(v => opt(v,monthName(v))));
+  $("month").value = sel;
+  $("period").replaceChildren(opt("month",keys.every(k => m.finals[k]) ? "Итог месяца" : "Обзор месяца"),...Object.keys(m.weeks).sort().reverse().map(d => opt(d,periodLabel(d,m.weeks[d]))));
+  $("period").value = period;
+  $("subtitle").textContent = period === "month" ? monthName(sel) : monthName(sel) + " · " + periodLabel(period,m.weeks[period]);
+  $("tabs").replaceChildren(...["overview",...keys].map(k => {
+    const b = el("button","",k === "overview" ? "Сводка" : reports[k].title);
+    if (k === tab) b.setAttribute("aria-current","page");
+    b.onclick = () => showReport(k);
+    return b;
   }));
   paint();
 }
-function head(title,aside){
-  const h=el("div","sectionhead");h.append(el("h2","",title));if(aside)h.append(el("p","",aside));return h;
+function head(title,aside) {
+  const h = el("div","sectionhead"); h.append(el("h2","",title));
+  if (aside) h.append(el("p","",aside));
+  return h;
 }
-function card(k){
-  const spec=reports[k],r=getRecord(k);
-  const c=el("button","card"),top=el("span","cardhead",spec.title);
-  top.append(el("span","go","↗"));
-  const value=r?.[spec.metric];
-  c.append(top,el("span","value"+(has(value)?"":" missing"),format(value,spec.unit)),el("span","what",spec.label));
-  const change=delta(k,r);
-  if(change)c.append(el("span","delta "+change.style,change.label));
-  c.append(el("span","date",dateLabel(r)));
-  c.onclick=()=>choose({month:sel,period,tab:k});
+function table(headers,rows) {
+  const wrap = el("div","tablewrap"), t = el("table"), thead = el("thead"), tr = el("tr");
+  for (const h of headers) {const th = el("th","",h); th.scope = "col"; tr.append(th)}
+  thead.append(tr); t.append(thead);
+  const body = el("tbody");
+  for (const row of rows) {
+    const line = el("tr");
+    row.forEach((v,i) => {
+      const cell = el(i ? "td" : "th",i ? "num" : "");
+      if (!i) cell.scope = "row";
+      if (v instanceof Node) cell.append(v); else cell.textContent = v;
+      line.append(cell);
+    });
+    body.append(line);
+  }
+  t.append(body); wrap.append(t);
+  return wrap;
+}
+function panel(title,content,caption) {
+  const p = el("section","panel"); p.append(el("h3","",title));
+  if (caption) p.append(el("p","caption",caption));
+  p.append(content);
+  return p;
+}
+function metricList(rows) {
+  const list = el("dl","metrics");
+  for (const [label,value,hint,tone] of rows) {
+    const row = el("div","metricrow " + (tone || ""));
+    const title = el("dt","",label);
+    if (hint) title.append(el("small","explain",hint));
+    row.append(title,el("dd","",value)); list.append(row);
+  }
+  return list;
+}
+function cancelTone(r) {
+  if (!has(r?.paid) || !(r?.revenue > 0)) return "";
+  return r.paid <= 0.02 * r.revenue ? "good" : "above";
+}
+function sample(n) {return has(n) ? "В расчёте " + format(n," чел.") : ""}
+function tile(title,value,sub,tone,k) {
+  const b = el(k ? "button" : "div","tile " + (tone || ""));
+  b.append(el("span","tiletitle",title),el("strong","tilevalue",value));
+  if (sub) b.append(el("small","",sub));
+  if (k) b.onclick = () => showReport(k);
+  return b;
+}
+function examTiles(r,k) {
+  const wrap = el("div","tilegrid");
+  for (const [title,value,goal,n,driven,examCount] of [
+    ["До первой попытки внутренней практики", r?.lessons,r?.targetFirst,r?.lessonsN,r?.drivenLessons,r?.attempts],
+    ["К сдаче практики ГИБДД",r?.gibddLessons,r?.target,r?.gibddLessonsN,r?.drivenGibddLessons,r?.gibdd]
+  ]) {
+    const cohort = has(n) ? sample(n) : has(examCount) ? "На экзамене " + format(examCount," чел.") : "";
+    const notes = [cohort,has(goal) ? "норма " + format(goal," зан.") : ""].filter(Boolean).join(" · ");
+    const item = tile(title,format(value," зан."),notes,has(value) && has(goal) && value >= goal ? "good" : "",k);
+    if (has(driven)) item.append(el("small","driven","Фактически прошли в среднем " + format(driven," зан.")));
+    wrap.append(item);
+  }
+  const note = has(r?.target) ? "Купили итоговую норму — от " + format(r.target," зан.") + " к сдаче практики ГИБДД" : "Доля сдавших практику ГИБДД, достигших нормы";
+  const reached = tile("Дошли до итоговой нормы",format(r?.reached,"%"),note,"",k);
+  if (has(r?.drivenReached)) reached.append(el("small","driven","Фактически прошли норму " + format(r.drivenReached,"%")));
+  wrap.append(reached);
+  return wrap;
+}
+function cityCard(k) {
+  const spec = reports[k], r = getRecord(k);
+  const c = el("button","card " + (k === "cancel" ? cancelTone(r) : ""));
+  const top = el("span","cardhead",spec.title); top.append(el("span","go","↗"));
+  const v = r?.[spec.metric], info = [spec.label];
+  if (k === "cancel") info.push("норма до 2% включительно");
+  if (k === "time" && has(r?.n)) info.push(sample(r.n));
+  if (k === "check" && has(r?.n)) info.push(sample(r.n));
+  c.append(top,el("span","value" + (has(v) ? "" : " missing"),format(v,spec.unit)),el("span","what",info.join(" · ")));
+  const change = changeLabel(k,r);
+  if (change) c.append(el("span","delta",change));
+  c.append(el("span","date",dateLabel(r))); c.onclick = () => showReport(k);
   return c;
 }
-function table(headers,rows){
-  const wrap=el("div","tablewrap"),t=el("table"),thead=el("thead"),tr=el("tr");
-  for(const h of headers){const th=el("th","",h);th.scope="col";tr.append(th)}
-  thead.append(tr);t.append(thead);const body=el("tbody");
-  for(const row of rows){const line=el("tr");row.forEach((v,i)=>{
-    const cell=el(i?"td":"th",i?"num":"");if(!i)cell.scope="row";
-    if(v instanceof Node)cell.append(v);else cell.textContent=v;
-    line.append(cell);
-  });body.append(line)}
-  t.append(body);wrap.append(t);return wrap;
-}
-function panel(title,content,caption){
-  const p=el("section","panel");p.append(el("h3","",title));if(caption)p.append(el("p","caption",caption));p.append(content);return p;
-}
-function overview(root,m){
-  root.append(head("Сводка",period==="month"?monthName(sel):periodLabel(period,m.weeks[period])));
-  if(period==="month"&&Object.keys(m.weeks).length)root.append(el("p","caption","Если итог месяца ещё готовится, карточка показывает последнюю неделю с данными."));
-  const cards=el("div","cards");cards.append(...keys.map(card));root.append(cards);
-  const dates=Object.keys(m.weeks).sort().reverse();
-  if(!dates.length)return;
-  const rows=dates.map(d=>{
-    const b=el("button","periodbtn",periodLabel(d,m.weeks[d]));b.onclick=()=>choose({month:sel,period:d,tab:"overview"});
-    return [b,...keys.map(k=>{
-      const rec=m.weeks[d][k], value=format(rec?.[reports[k].metric],reports[k].unit);
-      if(rec?.basis==="mtd")return value+" с 01."+d.slice(5,7);
-      if(rec?.start && short(rec.start)!==periodLabel(d,m.weeks[d]).slice(0,5))return value+" ("+dateLabel(rec)+")";
+function overview(root,m) {
+  root.append(head("Сводка"));
+  const r = selectedExams(getRecord("norm"));
+  const normPanel = panel("Норма занятий",examTiles(r,"norm"),examPeriod(r) + " · среднее количество купленных занятий");
+  const open = el("button","periodbtn","Открыть отчёт ↗"); open.onclick = () => showReport("norm");
+  normPanel.querySelector("h3").append(open); root.append(normPanel);
+  const cards = el("div","cards"); cards.append(...["time","cancel","check"].map(cityCard)); root.append(cards);
+  const dates = Object.keys(m.weeks).sort().reverse();
+  if (!dates.length) return;
+  const rows = dates.map(d => {
+    const week = m.weeks[d], b = el("button","periodbtn",periodLabel(d,week));
+    b.onclick = () => choose({month:sel,period:d,tab:"overview"});
+    return [b,...keys.map(k => {
+      const rec = week[k], value = format(rec?.[reports[k].metric],reports[k].unit);
+      if (k === "norm" && has(rec?.lessons)) return value + " · " + examPeriod(rec);
+      if (rec?.basis === "mtd") return value + " с 01." + d.slice(5,7);
+      if (rec?.start && short(rec.start) !== periodLabel(d,week).slice(0,5)) return value + " (" + dateLabel(rec) + ")";
       return value;
     })];
   });
-  root.append(panel("Недели месяца",table(["Период","В списке директора, чел.","Назначение мастера","Расторжения","Чек на выходе"],rows)));
+  root.append(panel("Недели месяца",table(["Период выпуска","К внутренней практике","Назначение мастера","Расторжения","Чек на выходе"],rows)));
 }
-function detail(root,k){
-  const r=getRecord(k),spec=reports[k];
-  root.append(head(spec.title,dateLabel(r)));
-  if(!r){
-    root.append(el("p","empty","За выбранный период подтверждённых данных пока нет."));
-  }else{
-    const grid=el("div","detail-grid");
-    const box=(title,fields,caption)=>{
-      const rows=fields.filter(([f])=>Object.hasOwn(r,f)).map(([f,title,unit])=>[title,format(r[f],unit||"")]);
-      if(rows.length)grid.append(panel(title,table(["Показатель","Значение"],rows),caption));
-    };
-    if(k==="norm"){
-      box("Список директора",[["listed","Учеников в работе"],["studying","Учатся"],["noMaster","Нет мастера"],["removed","Мастер снят"],["absent","Перерыв в занятиях 14–30 дней"],["expiring","Тариф заканчивается"],["early","Допущены раньше нормы"],["ruliIdle","РУЛИ — нет занятий"],["extra","Не сдал, нет допзанятия"],["beforeG","Не хватает занятий перед ГИБДД"],["done","Норму выкатали, вне списка"],["long","Без занятий 31 день и больше, вне списка"]]);
-      box("Занятия и экзамены",[["attempts","Первых попыток внутренней практики"],["lessons","Среднее число занятий к первой попытке"],["passed","Сдали с первой попытки","%"],["bought","После несдачи купили допзанятие за 7 дней","%"],["gibdd","Сдали практику ГИБДД"],["gibddLessons","Среднее число занятий к ГИБДД"],["target","Итоговая норма занятий"],["reached","Дошли до итоговой нормы","%"]],r.start?"За четыре недели по правилам исходного отчёта.":"За календарный месяц.");
-      box("Тариф РУЛИ",[["ruliCount","Учеников"],["onTime","Мастера назначили на следующий день","%"],["ruliDays","Средний срок назначения"," дн."],["ruliPace","Выполняют темп занятий"]]);
-    } else if(k==="time"){
-      box("Назначение мастера",[["n","Первые назначения, основные тарифы"],["days","Средний срок, основные тарифы"," дн."],["rn","Первые назначения, РУЛИ"],["rd","Средний срок, РУЛИ"," дн."],["waiting","Ждут назначения мастера"]]);
-      box("Вождение и обучение",[["driveN","В расчёте срока вождения, основные тарифы"],["drive","Средний срок вождения"," дн."],["trainingN","В расчёте срока обучения, основные тарифы"],["training","Средний срок обучения"," дн."],["rDriveN","В расчёте срока вождения РУЛИ"],["rDrive","Средний срок вождения РУЛИ"," дн."]]);
-      if(r.start)root.append(el("p","meta","Недельный отчёт показывает первые назначения. Сроки вождения и обучения появляются в итогах месяца."));
-    } else if(k==="cancel"){
-      box("Расторжения и выручка",[["paid","Фактически выплачено по расторжениям"," р."],["revenue","Выручка за тот же период"," р."],["share","Доля расторжений в выручке","%"]],"Норма — до 2% выручки включительно.");
-    } else {
-      box("Практика ГИБДД · категория B",[["n","Учеников в расчёте"],["entry","Средний чек на входе"," р."],["exit","Средний чек на выходе"," р."],["target","Ориентир"," р."]],"На выходе учитываем оплаты по договору за вычетом возвратов по день первой успешной сдачи включительно.");
-    }
-    root.append(grid);
-    if(k==="check" && r.n===0)root.append(el("p","note","За этот период в расчёте нет учеников. Средний чек не рассчитывается."));
-    const change=delta(k,r);if(change)root.append(el("p","note",spec.label[0].toUpperCase()+spec.label.slice(1)+" · "+change.label));
+function sourceLink(k) {
+  const spec = reports[k], link = el("a","link","Открыть исходный отчёт ↗");
+  link.href = "https://docs.google.com/spreadsheets/d/" + spec.id + "/edit#gid=" + spec.gid;
+  link.target = "_blank"; link.rel = "noopener noreferrer";
+  return link;
+}
+function detail(root,k) {
+  const r = getRecord(k);
+  root.append(head(reports[k].title));
+  if (k === "norm") normDetail(root,r);
+  if (k === "time") timeDetail(root,r);
+  if (k === "cancel") cancelDetail(root,r);
+  if (k === "check") checkDetail(root,r);
+  root.append(sourceLink(k));
+}
+function latestTimeMonth() {
+  const cutoff = period === "month" ? sel + "-31" : period;
+  for (const month of Object.keys(db).sort().reverse()) {
+    const r = db[month].finals.time;
+    if (r && r.end <= cutoff && (has(r.drive) || has(r.training))) return r;
   }
-  const link=el("a","link","Открыть исходный отчёт ↗");link.href="https://docs.google.com/spreadsheets/d/"+spec.id+"/edit#gid="+spec.gid;link.target="_blank";link.rel="noopener noreferrer";root.append(link);
+  return null;
 }
-function paint(){
-  const root=$("content");root.replaceChildren();root.setAttribute("aria-busy","false");
-  if(tab==="overview")overview(root,db[sel]||empty());else detail(root,tab);
+function waitingRecord() {
+  const data = db[sel];
+  if (!data) return null;
+  const rows = period === "month"
+    ? [data.finals.time,...Object.keys(data.weeks).sort().reverse().map(d => data.weeks[d].time)]
+    : [data.weeks[period]?.time];
+  return rows.find(r => has(r?.waitingEligible)) || null;
 }
-function fromURL(){choose(Object.fromEntries(new URLSearchParams(location.hash.slice(1))),false)}
-$("month").onchange=e=>choose({month:e.target.value,tab,period:"month"});
-$("period").onchange=e=>choose({month:sel,tab,period:e.target.value});
+function waitingRow() {
+  const r = waitingRecord();
+  const day = r?.waitingAsOf || r?.asOf || r?.end;
+  const unverified = r?.waitingUnverified > 0 ? " Ещё у " + format(r.waitingUnverified," чел.") + " нужно подтвердить ШК." : "";
+  const overdue = has(r?.waitingOverdue) ? " Из них " + format(r.waitingOverdue," чел.") + " в списке просроченного назначения." : "";
+  return ["Готовы к вождению и ждут назначения мастера",format(r?.waitingEligible," чел."),
+    "ШК есть, долга по договору нет. Договор действующий, обучение без приостановки, ученик готов к вождению. Предварительные договоры исключены. Мастера, занятий и записи вперёд нет." + overdue + (day ? " Срез на " + short(day) + "." : "") + unverified];
+}
+function normDetail(root,r) {
+  const exams = selectedExams(r);
+  root.append(panel("Занятия и экзамены",examTiles(exams),examPeriod(exams) + ". Нормы Омска сравниваются с количеством купленных занятий. В отчёт входят договоры на обучение с 1 января 2025 года."));
+  if (!exams) return;
+  const examRows = [
+    ["Сдали внутреннюю практику с первой попытки",format(exams.passed,"%"),"Доля учеников, впервые вышедших на внутреннюю практику за указанный период."],
+    ["После несдачи купили допзанятие за 7 дней",format(exams.bought ?? r?.bought,"%"),has(exams.bought) ? "Доля среди тех, кто не сдал внутреннюю практику с первой попытки." : (has(r?.bought) ? "Последний проверенный период · " + examPeriod(r) + ". " : "") + "Итог месяца появится после проверки покупок за семь дней после последних несдач."]
+  ];
+  root.append(metricList(examRows));
+  if (exams !== r && r?.start) {
+    const details = el("details","panel");
+    details.append(el("summary","","Последний недельный выпуск · " + examPeriod(r)),examTiles(r));
+    details.append(metricList([
+      ["Сдали внутреннюю практику с первой попытки",format(r.passed,"%")],
+      ["После несдачи купили допзанятие за 7 дней",format(r.bought,"%"),"Среди не сдавших внутреннюю практику с первой попытки."]
+    ]));
+    root.append(details);
+  }
+  if (!r) return;
+  const target1 = has(r.targetFirst) ? format(r.targetFirst," зан.") : "нормы к внутренней практике";
+  const target2 = has(r.target) ? format(r.target," зан.") : "итоговой нормы";
+  const rows = [
+    waitingRow(),
+    ["Перерыв в вождении 14–30 дней",format(r.absent," чел."),"Мастер назначен. До первой попытки внутренней практики ученик перестал ездить и следующего занятия в расписании нет."],
+    ["Допущены к внутреннему экзамену раньше нормы",format(r.early," чел."),"В АШК есть допуск или попытка внутренней теории. Ученик ещё не выходил на внутреннюю практику и набрал меньше " + target1 + "."],
+    ["РУЛИ · отстают по занятиям или нет следующей записи",format(r.ruliIdle," чел."),"Ученик отстаёт от графика вождения по тарифу РУЛИ или у него нет записи на следующее занятие."],
+    ["После несдачи не купили допзанятие",format(r.extra," чел."),"С последней несдачи внутренней практики прошло 7–14 дней. Допзанятие после неё не куплено."],
+    ["Не хватает занятий перед ГИБДД",format(r.beforeG," чел."),"За последние 14 дней сдали внутреннюю практику. Выкатанных и оставшихся занятий вместе меньше " + target2 + ", после экзамена доп не куплен."],
+    ["Выполнили норму своего этапа",format(r.done," чел."),"При проверке списка эти ученики уже достигли нормы. Отдельная задача директору по ним снята.",has(r.done) ? "good" : ""]
+  ];
+  const grid = el("div","detail-grid");
+  const signalsDate = r.asOf || r.end;
+  grid.append(panel("Что требует внимания директора",metricList(rows),"Срез на " + short(signalsDate) + ". В списке нормы у ученика есть повод для действия и недобор до нормы его этапа. Указана основная причина. Ожидание мастера берём из отчёта по срокам."));
+  grid.append(panel("Тариф РУЛИ",metricList([
+    ["Учеников РУЛИ",format(r.ruliCount," чел.")],
+    ["Мастера назначили на следующий день",format(r.onTime,"%"),"Доля учеников РУЛИ по исходному отчёту."],
+    ["Средний срок назначения мастера",format(r.ruliDays," дн.")],
+    ["Занимаются в темпе тарифа",format(r.ruliPace," чел."),"В среднем не меньше одного занятия в неделю с начала вождения, перерыв меньше 14 дней и есть следующая запись."]
+  ])));
+  root.append(grid);
+}
+function timeDetail(root,r) {
+  const month = latestTimeMonth(), grid = el("div","detail-grid");
+  grid.append(panel("Назначение мастера",metricList([
+    ["Получили первое назначение · основные тарифы",format(r?.n," чел.")],
+    ["Средний срок первого назначения",format(r?.days," дн."),sample(r?.n)],
+    ["Получили первое назначение · РУЛИ",format(r?.rn," чел.")],
+    ["Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),sample(r?.rn)],
+    waitingRow()
+  ]),dateLabel(r)));
+  const date = month?.end.slice(0,7);
+  const caption = month ? (date !== sel ? "Последний доступный итог · " : "Итог месяца · ") + monthName(date) : "За этот период месячный расчёт ещё не поступил.";
+  grid.append(panel("Срок вождения и срок обучения",metricList([
+    ["Средний срок вождения · основные тарифы",format(month?.drive," дн."),[sample(month?.driveN),"от первого до последнего занятия основного вождения"].filter(Boolean).join(" · ")],
+    ["Средний срок обучения · основные тарифы",format(month?.training," дн."),[sample(month?.trainingN),"от запуска группы до последнего занятия основного вождения"].filter(Boolean).join(" · ")],
+    ["Средний срок вождения · РУЛИ",format(month?.rDrive," дн."),[sample(month?.rDriveN),"от первого занятия до последнего перед первой попыткой внутренней теории"].filter(Boolean).join(" · ")]
+  ]),caption + (month ? ". По основным тарифам в расчёт входят ученики, полностью выкатавшие часы тарифа, без долга и записи вперёд." : "")));
+  root.append(grid);
+}
+function monthFinance(k,m) {
+  const data = db[m];
+  if (!data) return null;
+  if (data.finals[k]) return data.finals[k];
+  const cumulative = [data.partial?.[k],...Object.values(data.weeks).map(w => w[k])]
+    .filter(r => r?.basis === "mtd").sort((a,b) => b.end.localeCompare(a.end));
+  if (cumulative.length) return cumulative[0];
+  if (k !== "check") return null;
+  // Only consecutive, disjoint, verified weeks starting on the first can form a month-to-date check.
+  const weeks = Object.values(data.weeks).map(w => w.check).filter(Boolean).sort((a,b) => a.start.localeCompare(b.start));
+  let next = m + "-01", end, n = 0, entryTotal = 0, exitTotal = 0, approximate = false;
+  for (const r of weeks) {
+    if (r.start !== next || !has(r.n) || (r.n && (!has(r.entry) || !has(r.exit)))) break;
+    n += r.n;
+    if (r.n) {
+      entryTotal += r.entryTotal ?? r.entry*r.n; exitTotal += r.exitTotal ?? r.exit*r.n;
+      approximate ||= !has(r.entryTotal) || !has(r.exitTotal);
+    }
+    end = r.end; next = offset(end,1);
+  }
+  return end ? {start:m+"-01",end,basis:"mtd",n,entry:n ? Math.round(entryTotal/n) : null,exit:n ? Math.round(exitTotal/n) : null,entryTotal,exitTotal,approximate} : null;
+}
+function cutoffText(r) {
+  if (!r) return "Нет данных";
+  if (r.observed) return "Данные в таблице на " + short(r.end);
+  return r.start ? "По " + short(r.end) : "Полный месяц";
+}
+function cancelDetail(root,r) {
+  root.append(panel("Выплаты по расторгнутым договорам",metricList([
+    ["Доля от выручки",format(r?.share,"%"),(cancelTone(r) === "above" ? "Выше нормы. " : "") + "Норма — до 2% включительно.",cancelTone(r)],
+    ["Выплатили по расторжениям",format(r?.paid," ₽")],["Выручка за тот же период",format(r?.revenue," ₽")]
+  ]),dateLabel(r)));
+  const months = [prevMonth(prevMonth(sel)),prevMonth(sel),sel];
+  const results = months.map(m => monthFinance("cancel",m));
+  const maximum = Math.max(2.5,...results.map(r => (r?.share || 0)*1.12));
+  const chart = el("div","cancel-chart");
+  months.forEach((m,i) => {
+    const r = results[i], row = el("div","cancel-month"), label = el("div","chartname",monthName(m));
+    const status = cancelTone(r);
+    const desc = [cutoffText(r),status === "above" ? "выше нормы" : status === "good" ? "в норме" : ""].filter(Boolean).join(" · ");
+    label.append(el("small","explain",desc)); row.append(label);
+    const track = el("div","bartrack"); track.setAttribute("aria-hidden","true");
+    const goal = el("i","threshold"); goal.style.left = (200/maximum) + "%";
+    if (has(r?.share)) {
+      const bar = el("i","bar " + cancelTone(r)); bar.style.width = (100*r.share/maximum) + "%"; track.append(bar);
+    }
+    track.append(goal); row.append(track,el("strong","barvalue",format(r?.share,"%"))); chart.append(row);
+  });
+  root.append(panel("Доля расторжений за три месяца",chart,"Штрих на шкале — 2% выручки. Зелёный цвет означает, что доля в пределах нормы, красный — что она превышена."));
+}
+function yearMonths(year,lastMonth) {
+  return Array.from({length:lastMonth},(_,i) => year + "-" + String(i+1).padStart(2,"0"));
+}
+function yearCheck(months) {
+  let n = 0, incoming = 0, outgoing = 0, covered = 0, complete = 0, approximate = false;
+  for (const m of months) {
+    const r = monthFinance("check",m);
+    if (!r || !has(r.n) || (r.n && (!has(r.entry) || !has(r.exit)))) continue;
+    covered++; if (!r.start) complete++;
+    n += r.n;
+    if (r.n) {
+      incoming += r.entryTotal ?? r.n*r.entry; outgoing += r.exitTotal ?? r.n*r.exit;
+      approximate ||= !!r.approximate || !has(r.entryTotal) || !has(r.exitTotal);
+    }
+  }
+  return {n,covered,complete,approximate,entry:n ? Math.round(incoming/n) : null,exit:n ? Math.round(outgoing/n) : null};
+}
+function checkDetail(root,r) {
+  root.append(panel("Средний чек учеников категории B",metricList([
+    ["На входе",format(r?.entry," ₽"),"Стоимость основной услуги по договору."],
+    ["На выходе",format(r?.exit," ₽"),"Фактические оплаты за вычетом возвратов по день первой успешной сдачи практики ГИБДД включительно."],
+    ["Учеников в расчёте",format(r?.n," чел."),"Учитываются и договоры, заключённые до 2025 года."]
+  ]),dateLabel(r)));
+  const year = Number(sel.slice(0,4)), count = Number(sel.slice(5,7));
+  if (year < 2026) return;
+  const months = yearMonths(year,count);
+  const series = months.map(m => monthFinance("check",m));
+  const max = Math.max(1,...series.flatMap(r => [r?.entry || 0,r?.exit || 0]));
+  const chart = el("div","moneychart");
+  const legend = el("div","legend");
+  legend.append(el("span","incoming","На входе"),el("span","outgoing","На выходе"));
+  chart.append(legend);
+  months.forEach((m,i) => {
+    const r = series[i], row = el("div","moneyrow");
+    const label = el("div","chartname",monthName(m).split(" ")[0]);
+    if (r?.start) label.append(el("small","explain",cutoffText(r)));
+    row.append(label);
+    for (const [field,cls] of [["entry","incoming"],["exit","outgoing"]]) {
+      const cell = el("div","moneycell"), track = el("div","moneytrack");
+      const bar = el("i",cls); bar.style.width = (100*(r?.[field] || 0)/max) + "%";
+      track.setAttribute("aria-hidden","true"); track.append(bar);
+      cell.append(track,el("strong","",format(r?.[field]," ₽"))); cell.setAttribute("aria-label",(field === "entry" ? "На входе " : "На выходе ") + format(r?.[field]," ₽"));
+      row.append(cell);
+    }
+    chart.append(row);
+  });
+  root.append(panel("Чек по месяцам · " + year,chart));
+  const summaries = [];
+  function addYear(label,months) {
+    const v = yearCheck(months);
+    const coverage = v.covered ? "Месяцев с данными " + v.covered + " из " + months.length + (v.complete < v.covered ? ", включая неполный" : "") : "Нет данных";
+    summaries.push([label,format(v.covered ? v.n : null," чел."),format(v.entry," ₽"),format(v.exit," ₽"),coverage + (v.approximate ? " · по округлённым средним" : "")]);
+  }
+  addYear(String(year) + (count === 12 ? "" : " · по " + monthName(sel).split(" ")[0].toLowerCase()),months);
+  if (year >= 2027) addYear(String(year-1),yearMonths(year-1,12));
+  root.append(panel("Средний чек за год",table(["Период","Учеников","На входе","На выходе","Охват"],summaries),"Каждый ученик имеет одинаковый вес. Учитываем данные с января по выбранный месяц."));
+}
+function paint() {
+  const root = $("content"); root.replaceChildren(); root.setAttribute("aria-busy","false");
+  if (tab === "overview") overview(root,db[sel] || empty()); else detail(root,tab);
+}
+function fromURL() {choose(Object.fromEntries(new URLSearchParams(location.hash.slice(1))),false)}
+$("month").onchange = e => choose({month:e.target.value,tab,period:"month"});
+$("period").onchange = e => choose({month:sel,tab,period:e.target.value});
 window.addEventListener("hashchange",fromURL);
-fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{db=data;fromURL()}).catch(()=>{
-  $("content").setAttribute("aria-busy","false");$("content").textContent="Не удалось загрузить данные. Обнови страницу.";
+fetch("data.json",{cache:"no-cache"}).then(r => {if (!r.ok) throw Error(r.status); return r.json()}).then(data => {db = data; fromURL()}).catch(() => {
+  $("content").setAttribute("aria-busy","false"); $("content").textContent = "Не удалось загрузить данные. Обнови страницу.";
 });

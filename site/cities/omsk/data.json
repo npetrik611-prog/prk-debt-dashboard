@@ -4,7 +4,9 @@
       "check": {
         "end": "2025-01-31",
         "entry": 28029,
+        "entryTotal": 1962030,
         "exit": 38403,
+        "exitTotal": 2688200,
         "n": 70
       }
     },
@@ -15,7 +17,9 @@
       "check": {
         "end": "2025-02-28",
         "entry": 29324,
+        "entryTotal": 2345885,
         "exit": 41807,
+        "exitTotal": 3344560,
         "n": 80
       }
     },
@@ -26,7 +30,9 @@
       "check": {
         "end": "2025-03-31",
         "entry": 28135,
+        "entryTotal": 2729083,
         "exit": 39849,
+        "exitTotal": 3865391.18,
         "n": 97
       }
     },
@@ -37,7 +43,9 @@
       "check": {
         "end": "2025-04-30",
         "entry": 28433,
+        "entryTotal": 3127580,
         "exit": 43373,
+        "exitTotal": 4771044,
         "n": 110
       }
     },
@@ -48,7 +56,9 @@
       "check": {
         "end": "2025-05-31",
         "entry": 29269,
+        "entryTotal": 2604950,
         "exit": 40533,
+        "exitTotal": 3607410,
         "n": 89
       }
     },
@@ -59,7 +69,9 @@
       "check": {
         "end": "2025-06-30",
         "entry": 28818,
+        "entryTotal": 2939390,
         "exit": 41810,
+        "exitTotal": 4264610,
         "n": 102
       }
     },
@@ -70,7 +82,9 @@
       "check": {
         "end": "2025-07-31",
         "entry": 29348,
+        "entryTotal": 2670680,
         "exit": 41872,
+        "exitTotal": 3810343.98,
         "n": 91
       }
     },
@@ -81,7 +95,9 @@
       "check": {
         "end": "2025-08-31",
         "entry": 29164,
+        "entryTotal": 2974710,
         "exit": 41551,
+        "exitTotal": 4238190.7,
         "n": 102
       }
     },
@@ -92,7 +108,9 @@
       "check": {
         "end": "2025-09-30",
         "entry": 26701,
+        "entryTotal": 2830350,
         "exit": 39996,
+        "exitTotal": 4239620,
         "n": 106
       }
     },
@@ -103,7 +121,9 @@
       "check": {
         "end": "2025-10-31",
         "entry": 28814,
+        "entryTotal": 2564450,
         "exit": 45143,
+        "exitTotal": 4017684,
         "n": 89
       }
     },
@@ -114,7 +134,9 @@
       "check": {
         "end": "2025-11-30",
         "entry": 27893,
+        "entryTotal": 3542410,
         "exit": 43079,
+        "exitTotal": 5471026.68,
         "n": 127
       }
     },
@@ -125,7 +147,9 @@
       "check": {
         "end": "2025-12-31",
         "entry": 28832,
+        "entryTotal": 3402205,
         "exit": 45321,
+        "exitTotal": 5347928,
         "n": 118
       }
     },
@@ -133,10 +157,18 @@
   },
   "2026-01": {
     "finals": {
+      "cancel": {
+        "end": "2026-01-31",
+        "paid": 120565,
+        "revenue": 11744973.85,
+        "share": 1.03
+      },
       "check": {
         "end": "2026-01-31",
         "entry": 29772,
+        "entryTotal": 2232920,
         "exit": 45540,
+        "exitTotal": 3415520,
         "n": 75
       }
     },
@@ -144,10 +176,18 @@
   },
   "2026-02": {
     "finals": {
+      "cancel": {
+        "end": "2026-02-28",
+        "paid": 162050,
+        "revenue": 15328764,
+        "share": 1.06
+      },
       "check": {
         "end": "2026-02-28",
         "entry": 29322,
+        "entryTotal": 2433720,
         "exit": 47315,
+        "exitTotal": 3927179,
         "n": 83
       }
     },
@@ -155,10 +195,18 @@
   },
   "2026-03": {
     "finals": {
+      "cancel": {
+        "end": "2026-03-31",
+        "paid": 240700,
+        "revenue": 17204641,
+        "share": 1.4
+      },
       "check": {
         "end": "2026-03-31",
         "entry": 31734,
+        "entryTotal": 3490720,
         "exit": 49134,
+        "exitTotal": 5404732,
         "n": 110
       }
     },
@@ -166,10 +214,18 @@
   },
   "2026-04": {
     "finals": {
+      "cancel": {
+        "end": "2026-04-30",
+        "paid": 119100,
+        "revenue": 18154964,
+        "share": 0.66
+      },
       "check": {
         "end": "2026-04-30",
         "entry": 30290,
+        "entryTotal": 2998700,
         "exit": 53543,
+        "exitTotal": 5300795,
         "n": 99
       }
     },
@@ -177,10 +233,18 @@
   },
   "2026-05": {
     "finals": {
+      "cancel": {
+        "end": "2026-05-31",
+        "paid": 172540,
+        "revenue": 17766120,
+        "share": 0.97
+      },
       "check": {
         "end": "2026-05-31",
         "entry": 30661,
+        "entryTotal": 3740670,
         "exit": 51950,
+        "exitTotal": 6337950.7,
         "n": 122
       }
     },
@@ -188,10 +252,18 @@
   },
   "2026-06": {
     "finals": {
+      "cancel": {
+        "end": "2026-06-30",
+        "paid": 254140,
+        "revenue": 18799267,
+        "share": 1.35
+      },
       "check": {
         "end": "2026-06-30",
         "entry": 31743,
+        "entryTotal": 3047320,
         "exit": 54018,
+        "exitTotal": 5185750.7,
         "n": 96
       }
     },
@@ -199,10 +271,18 @@
   },
   "2026-07": {
     "finals": {
+      "cancel": {
+        "end": "2026-07-31",
+        "paid": 189718,
+        "revenue": 20446123.75,
+        "share": 0.93
+      },
       "check": {
         "end": "2026-07-31",
         "entry": 31807,
+        "entryTotal": 3148900,
         "exit": 53345,
+        "exitTotal": 5281120,
         "n": 99
       }
     },
@@ -210,10 +290,18 @@
   },
   "2026-08": {
     "finals": {
+      "cancel": {
+        "end": "2026-08-31",
+        "paid": 246075,
+        "revenue": 19509450.94,
+        "share": 1.26
+      },
       "check": {
         "end": "2026-08-31",
         "entry": 33156,
+        "entryTotal": 4343380,
         "exit": 58472,
+        "exitTotal": 7659880,
         "n": 131
       }
     },
@@ -221,10 +309,18 @@
   },
   "2026-09": {
     "finals": {
+      "cancel": {
+        "end": "2026-09-30",
+        "paid": 264925,
+        "revenue": 18810999,
+        "share": 1.41
+      },
       "check": {
         "end": "2026-09-30",
         "entry": 33702,
+        "entryTotal": 4145300,
         "exit": 56771,
+        "exitTotal": 6982852.5,
         "n": 123
       },
       "time": {
@@ -254,7 +350,9 @@
       "check": {
         "end": "2026-10-31",
         "entry": 32568,
+        "entryTotal": 3745353,
         "exit": 57754,
+        "exitTotal": 6641736.8,
         "n": 115,
         "target": null
       },
@@ -269,7 +367,11 @@
         "rd": null,
         "rn": 0,
         "training": 118.6,
-        "trainingN": 198
+        "trainingN": 198,
+        "waitingAsOf": "2026-10-26",
+        "waitingEligible": 99,
+        "waitingOverdue": 33,
+        "waitingUnverified": 10
       }
     },
     "weeks": {
@@ -277,7 +379,9 @@
         "check": {
           "end": "2026-10-04",
           "entry": 34169,
+          "entryTotal": 375858,
           "exit": 48273,
+          "exitTotal": 531008,
           "n": 11,
           "start": "2026-10-01",
           "target": null
@@ -295,7 +399,9 @@
         "check": {
           "end": "2026-10-11",
           "entry": 32185,
+          "entryTotal": 418400,
           "exit": 59869,
+          "exitTotal": 778300,
           "n": 13,
           "start": "2026-10-05",
           "target": null
@@ -313,7 +419,9 @@
         "check": {
           "end": "2026-10-18",
           "entry": 33135,
+          "entryTotal": 1259140,
           "exit": 59370,
+          "exitTotal": 2256048.8,
           "n": 38,
           "start": "2026-10-12",
           "target": null
@@ -331,19 +439,34 @@
         "check": {
           "end": "2026-10-25",
           "entry": 37666,
+          "entryTotal": 451990,
           "exit": 54508,
+          "exitTotal": 654090,
           "n": 12,
           "start": "2026-10-19",
           "target": null
         },
         "norm": {
           "absent": 43,
+          "attempts": 115,
           "beforeG": 33,
           "bought": 13,
+          "done": 13,
+          "drivenGibddLessons": 17.2,
+          "drivenLessons": 12.8,
+          "drivenReached": 44,
+          "early": 0,
           "end": "2026-10-25",
+          "examEnd": "2026-10-25",
+          "examStart": "2026-09-28",
           "expiring": 135,
           "extra": 35,
+          "gibdd": 62,
+          "gibddLessons": 17.2,
+          "gibddLessonsN": 62,
           "issued": "2026-10-26",
+          "lessons": 13.2,
+          "lessonsN": 115,
           "listed": 422,
           "long": 1046,
           "noMaster": 53,
@@ -351,7 +474,12 @@
           "passed": 9,
           "reached": 44,
           "removed": 123,
-          "start": "2026-10-19"
+          "ruliCount": 7,
+          "ruliIdle": 0,
+          "ruliPace": 0,
+          "start": "2026-10-19",
+          "target": 17,
+          "targetFirst": 15
         },
         "time": {
           "days": 16.5,
@@ -360,14 +488,20 @@
           "rd": null,
           "rn": 0,
           "start": "2026-10-19",
-          "waiting": 59
+          "waiting": 59,
+          "waitingAsOf": "2026-10-26",
+          "waitingEligible": 99,
+          "waitingOverdue": 33,
+          "waitingUnverified": 10
         }
       },
       "2026-10-31": {
         "check": {
           "end": "2026-10-31",
           "entry": 30243,
+          "entryTotal": 1239965,
           "exit": 59080,
+          "exitTotal": 2422290,
           "n": 41,
           "start": "2026-10-26",
           "target": null
@@ -376,6 +510,23 @@
     }
   },
   "2026-11": {
+    "examMonth": {
+      "attempts": 149,
+      "drivenGibddLessons": 18.3,
+      "drivenLessons": 12.5,
+      "drivenReached": 58,
+      "examEnd": "2026-11-30",
+      "examStart": "2026-11-01",
+      "gibdd": 80,
+      "gibddLessons": 18.2,
+      "gibddLessonsN": 80,
+      "lessons": 12.9,
+      "lessonsN": 149,
+      "passed": 15,
+      "reached": 55,
+      "target": 17,
+      "targetFirst": 15
+    },
     "finals": {
       "cancel": {
         "end": "2026-11-30",
@@ -386,7 +537,9 @@
       "check": {
         "end": "2026-11-30",
         "entry": 34089,
+        "entryTotal": 3340765,
         "exit": 60785,
+        "exitTotal": 5956965,
         "n": 98,
         "target": 59300
       }
@@ -396,7 +549,9 @@
         "check": {
           "end": "2026-11-01",
           "entry": null,
+          "entryTotal": 0,
           "exit": null,
+          "exitTotal": 0,
           "n": 0,
           "start": "2026-11-01",
           "target": 59300
@@ -407,14 +562,21 @@
           "beforeG": 30,
           "bought": 15,
           "done": 24,
+          "drivenGibddLessons": 17.8,
+          "drivenLessons": 12.8,
+          "drivenReached": 51,
           "early": 1,
           "end": "2026-11-01",
+          "examEnd": "2026-10-25",
+          "examStart": "2026-09-28",
           "expiring": 140,
           "extra": 28,
           "gibdd": 82,
           "gibddLessons": 17.8,
+          "gibddLessonsN": 82,
           "issued": "2026-11-02",
           "lessons": 13.2,
+          "lessonsN": 129,
           "listed": 416,
           "long": 1064,
           "noMaster": 44,
@@ -428,7 +590,8 @@
           "ruliPace": 0,
           "start": "2026-10-26",
           "studying": 4052,
-          "target": 17
+          "target": 17,
+          "targetFirst": 15
         },
         "time": {
           "days": 14.9,
@@ -437,7 +600,11 @@
           "rd": null,
           "rn": 0,
           "start": "2026-10-26",
-          "waiting": 80
+          "waiting": 80,
+          "waitingAsOf": "2026-11-02",
+          "waitingEligible": 96,
+          "waitingOverdue": 42,
+          "waitingUnverified": 9
         }
       },
       "2026-11-08": {
@@ -452,7 +619,9 @@
         "check": {
           "end": "2026-11-08",
           "entry": 37395,
+          "entryTotal": 785290,
           "exit": 58702,
+          "exitTotal": 1232740,
           "n": 21,
           "start": "2026-11-02",
           "target": 59300
@@ -462,7 +631,9 @@
         "check": {
           "end": "2026-11-15",
           "entry": 33292,
+          "entryTotal": 865590,
           "exit": 64011,
+          "exitTotal": 1664290,
           "n": 26,
           "start": "2026-11-09",
           "target": 59300
@@ -472,7 +643,9 @@
         "check": {
           "end": "2026-11-22",
           "entry": 36106,
+          "entryTotal": 938760,
           "exit": 62091,
+          "exitTotal": 1614360,
           "n": 26,
           "start": "2026-11-16",
           "target": 59300
@@ -483,14 +656,21 @@
           "beforeG": 40,
           "bought": 21,
           "done": 14,
+          "drivenGibddLessons": 18.0,
+          "drivenLessons": 12.4,
+          "drivenReached": 56,
           "early": 5,
           "end": "2026-11-22",
+          "examEnd": "2026-11-15",
+          "examStart": "2026-10-19",
           "expiring": 144,
           "extra": 7,
           "gibdd": 87,
           "gibddLessons": 17.9,
+          "gibddLessonsN": 87,
           "issued": "2026-11-23",
           "lessons": 12.6,
+          "lessonsN": 128,
           "listed": 432,
           "long": 1088,
           "noMaster": 61,
@@ -504,7 +684,8 @@
           "ruliPace": 1,
           "start": "2026-11-16",
           "studying": 4048,
-          "target": 17
+          "target": 17,
+          "targetFirst": 15
         },
         "time": {
           "days": 19.3,
@@ -513,14 +694,20 @@
           "rd": 21.6,
           "rn": 9,
           "start": "2026-11-16",
-          "waiting": 49
+          "waiting": 49,
+          "waitingAsOf": "2026-11-25",
+          "waitingEligible": 65,
+          "waitingOverdue": 28,
+          "waitingUnverified": 1
         }
       },
       "2026-11-29": {
         "check": {
           "end": "2026-11-29",
           "entry": 30045,
+          "entryTotal": 751125,
           "exit": 57823,
+          "exitTotal": 1445575,
           "n": 25,
           "start": "2026-11-23",
           "target": 59300
@@ -532,14 +719,21 @@
           "beforeG": 36,
           "bought": 23,
           "done": 21,
+          "drivenGibddLessons": 18.3,
+          "drivenLessons": 12.4,
+          "drivenReached": 58,
           "early": 4,
           "end": "2026-11-29",
+          "examEnd": "2026-11-22",
+          "examStart": "2026-10-26",
           "expiring": 146,
           "extra": 22,
           "gibdd": 97,
           "gibddLessons": 18.2,
+          "gibddLessonsN": 97,
           "issued": "2026-11-30",
           "lessons": 12.7,
+          "lessonsN": 132,
           "listed": 424,
           "long": 1122,
           "noMaster": 52,
@@ -553,7 +747,8 @@
           "ruliPace": 3,
           "start": "2026-11-23",
           "studying": 4056,
-          "target": 17
+          "target": 17,
+          "targetFirst": 15
         },
         "time": {
           "days": 23,
@@ -562,14 +757,20 @@
           "rd": 19,
           "rn": 1,
           "start": "2026-11-23",
-          "waiting": 47
+          "waiting": 47,
+          "waitingAsOf": "2026-11-29",
+          "waitingEligible": 73,
+          "waitingOverdue": 25,
+          "waitingUnverified": 1
         }
       },
       "2026-11-30": {
         "check": {
           "end": "2026-11-30",
           "entry": null,
+          "entryTotal": 0,
           "exit": null,
+          "exitTotal": 0,
           "n": 0,
           "start": "2026-11-30",
           "target": 59300
