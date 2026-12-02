@@ -1,6 +1,7 @@
 """Import aggregate figures from the four PRK reports. No student rows are published."""
 import argparse
 import calendar
+import copy
 import json
 import math
 import os
@@ -497,6 +498,126 @@ def release(db, rows, city_key="omsk"):
         put(db,key,date.fromisoformat(r["end"]),vals,start)
 
 
+def exam_grid_rows(grid, year, city):
+    """Read the city summary cells only. Exact counts live in the cell notes."""
+    data = [row.get("values", []) for row in grid]
+    def label(i, j):
+        return data[i][j].get("formattedValue", "") if j < len(data[i]) else ""
+    if not re.fullmatch(re.escape(city) + r"\s*/\s*" + str(year),label(0,0).strip()) or [label(2,j).lower() for j in range(1,13)] != MONTHS:
+        raise ValueError("Изменились город, год или заголовки месяцев в таблице экзаменов")
+    cutoff = re.search(r"по (\d{2}\.\d{2})(?:\.(\d{4}))? включительно", label(1,1))
+    through = iso(cutoff[1] + "." + (cutoff[2] or str(year))) if cutoff else None
+    names = {"Внутренняя теория":"internalTheory", "Внутренняя практика":"internalPractice",
+             "Теория ГИБДД":"stateTheory", "Практика ГИБДД":"statePractice"}
+    categories = {"Категория B":"B", "Категория A":"A", "Категории C / D / E":"CDE"}
+    category = None
+    for i in range(3, len(data)):
+        title = label(i, 0)
+        if title in categories:
+            category = categories[title]
+            continue
+        if not title:
+            continue
+        if not category or title not in names:
+            raise ValueError("Неизвестный блок в таблице экзаменов: " + title)
+        for j in range(1, 13):
+            display = label(i, j)
+            if display in ("", "—"):
+                continue
+            month_key = f"{year}-{j:02}"
+            end = last(month_key)
+            if through and through < end:
+                if through.month != j:
+                    raise ValueError("Показатель экзамена позже даты среза")
+                end = through
+            if end > TODAY:
+                raise ValueError("У текущего месяца в таблице экзаменов отсутствует дата среза")
+            note = data[i][j].get("note", "")
+            entry = dict(month=month_key, asOf=str(end), category=category, exam=names[title])
+            counts = re.search(r"Сдали\s+(\d+)\s+из\s+(\d+)", note)
+            if counts:
+                passed, total = map(int, counts.groups())
+                if not total or abs(100*passed/total - number(display)) > 0.50001:
+                    raise ValueError("Процент в таблице экзаменов расходится с числом учеников")
+                entry.update(passed=passed, total=total)
+                previous = re.search(r"прежней сводке\s*[—–-]\s*([\d.,]+)%", note)
+                if previous:
+                    entry["reportedPercent"] = number(previous[1])
+            else:
+                entry["reportedPercent"] = number(display)
+            yield entry
+
+
+def read_live_exams(db, city_key):
+    city = CITIES[city_key]
+    base = "https://sheets.googleapis.com/v4/spreadsheets/1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s"
+    def fetch(params):
+        req = urllib.request.Request(base + "?" + urllib.parse.urlencode(params),
+                                     headers={"Authorization":"Bearer " + os.environ["SHEETS_ACCESS_TOKEN"]})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp)
+    sheets = fetch({"fields":"sheets(properties(title))"})["sheets"]
+    for sheet in sheets:
+        title = sheet["properties"]["title"]
+        match = re.fullmatch(re.escape(city) + r" — экзамены (\d{4})", title)
+        if match:
+            result = fetch({"ranges":f"'{title}'!A:M", "includeGridData":"true",
+                            "fields":"sheets(data(rowData(values(formattedValue,note))))"})
+            grid = result["sheets"][0]["data"][0]["rowData"]
+            read_first_attempts(db, exam_grid_rows(grid,int(match[1]),city), city_key)
+
+
+def queue_ranges(db, rows):
+    """Use only dated, complete rosters. Publish coordinates and counts, never names."""
+    by_month = {}
+    for i, row in enumerate(rows):
+        title = row[0] if row else ""
+        if not title.startswith("Готовы к вождению и ждут назначения мастера · "):
+            continue
+        match = re.fullmatch(r".+ · (\d{2}\.\d{2}\.\d{4}) · (\d+) чел\.", title)
+        if not match or rows[i+1:i+2] != [["ФИО ученика","Срок назначения прошёл"]]:
+            raise ValueError("Проверить заголовок поимённой очереди")
+        day, n = str(iso(match[1])), int(match[2])
+        people = rows[i+2:i+2+n]
+        if len(people) != n or any(len(r) != 2 or not r[0].strip() or r[1] not in ("Да","Нет") for r in people):
+            raise ValueError("Поимённая очередь неполна")
+        month_lists = by_month.setdefault(day[:7], {})
+        if day in month_lists:
+            raise ValueError("Две очереди на одну дату")
+        month_lists[day] = dict(range=f"K{i+24}:L{i+25+n}", total=n, overdue=sum(r[1]=="Да" for r in people))
+    for month_key, bucket in db.items():
+        if month_key in by_month:
+            for record in [bucket.get("finals",{}), *bucket.get("weeks",{}).values()]:
+                queue = record.get("time",{})
+                roster = by_month[month_key].get(queue.get("waitingAsOf"))
+                if roster and (roster["total"],roster["overdue"]) != (queue["waitingEligible"],queue["waitingOverdue"]):
+                    raise ValueError("Поимённая очередь в таблице расходится с цифрой в дашборде")
+            bucket["queueLists"] = by_month[month_key]
+        else:
+            bucket.pop("queueLists", None)
+
+
+def report_content(data, key):
+    if key == "exams":
+        return data.get("firstAttempts") or {}
+    items = {date_key:w[key] for date_key,w in data.get("weeks",{}).items() if key in w}
+    for group in ("finals","partial"):
+        if key in data.get(group,{}):
+            items[group] = data[group][key]
+    for field in {"time":("drivingDurations","queueLists"),"norm":("examMonth",)}.get(key,()):
+        if field in data:
+            items[field] = data[field]
+    return items
+
+
+def stamp_changes(db, previous, day):
+    for month_key, bucket in db.items():
+        for key in (*IDS, "exams"):
+            current = report_content(bucket,key)
+            if current and current != report_content(previous.get(month_key,{}),key):
+                bucket.setdefault("updatedOn",{})[key] = str(day)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--release", type=Path)
@@ -507,11 +628,13 @@ def main():
     city = CITIES[args.city]
     out = archive_path(args.city)
     db = json.loads(out.read_text("utf-8")) if out.exists() else {}
+    previous = copy.deepcopy(db)
     if args.first_attempts:
         read_first_attempts(db, json.loads(args.first_attempts.read_text("utf-8-sig")), args.city)
     if args.release:
         release(db,json.loads(args.release.read_text("utf-8-sig")), args.city)
     if args.live:
+        read_live_exams(db,args.city)
         read_norm(db, getrows("norm","Динамика","A4:O6000"), city)
         norm_summary(db,getrows("norm","Сводка","A1:M29"),
                      getrows("norm","Как читать","A15:C20"), city)
@@ -531,8 +654,11 @@ def main():
                 rec = batch.setdefault((key,start,end),dict(report=key,start=start,end=end,values={}))
                 rec["values"][field] = value
             release(db,batch.values())
+        if args.city == "tyumen":
+            queue_ranges(db,getrows("time",city,"K24:L"))
     if not (args.live or args.release or args.first_attempts):
         parser.error("Нужен --live, --release или --first-attempts")
+    stamp_changes(db,previous,TODAY)
     payload = json.dumps(db,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)+"\n"
     if not out.exists() or out.read_text("utf-8") != payload:
         out.parent.mkdir(parents=True, exist_ok=True)

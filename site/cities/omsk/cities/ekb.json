@@ -10,6 +10,9 @@
         "n": 0
       }
     },
+    "updatedOn": {
+      "check": "2026-12-02"
+    },
     "weeks": {}
   },
   "2025-02": {
@@ -22,6 +25,9 @@
         "exitTotal": 0,
         "n": 0
       }
+    },
+    "updatedOn": {
+      "check": "2026-12-02"
     },
     "weeks": {}
   },
@@ -36,6 +42,9 @@
         "n": 0
       }
     },
+    "updatedOn": {
+      "check": "2026-12-02"
+    },
     "weeks": {}
   },
   "2025-04": {
@@ -48,6 +57,9 @@
         "exitTotal": 0,
         "n": 0
       }
+    },
+    "updatedOn": {
+      "check": "2026-12-02"
     },
     "weeks": {}
   },
@@ -62,6 +74,9 @@
         "n": 0
       }
     },
+    "updatedOn": {
+      "check": "2026-12-02"
+    },
     "weeks": {}
   },
   "2025-06": {
@@ -74,6 +89,9 @@
         "exitTotal": 0,
         "n": 0
       }
+    },
+    "updatedOn": {
+      "check": "2026-12-02"
     },
     "weeks": {}
   },
@@ -88,6 +106,9 @@
         "n": 0
       }
     },
+    "updatedOn": {
+      "check": "2026-12-02"
+    },
     "weeks": {}
   },
   "2025-08": {
@@ -100,6 +121,9 @@
         "exitTotal": 0,
         "n": 0
       }
+    },
+    "updatedOn": {
+      "check": "2026-12-02"
     },
     "weeks": {}
   },
@@ -114,6 +138,9 @@
         "n": 0
       }
     },
+    "updatedOn": {
+      "check": "2026-12-02"
+    },
     "weeks": {}
   },
   "2025-10": {
@@ -126,6 +153,9 @@
         "exitTotal": 0,
         "n": 0
       }
+    },
+    "updatedOn": {
+      "check": "2026-12-02"
     },
     "weeks": {}
   },
@@ -140,6 +170,9 @@
         "n": 0
       }
     },
+    "updatedOn": {
+      "check": "2026-12-02"
+    },
     "weeks": {}
   },
   "2025-12": {
@@ -152,6 +185,9 @@
         "exitTotal": 0,
         "n": 0
       }
+    },
+    "updatedOn": {
+      "check": "2026-12-02"
     },
     "weeks": {}
   },
@@ -175,18 +211,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 33
+          "asOf": "2026-01-31",
+          "passed": 1,
+          "reportedPercent": 33,
+          "total": 3
         },
         "internalTheory": {
-          "reportedPercent": 50
+          "asOf": "2026-01-31",
+          "passed": 2,
+          "reportedPercent": 50,
+          "total": 4
         },
         "statePractice": {
-          "reportedPercent": 25
+          "asOf": "2026-01-31",
+          "passed": 0,
+          "reportedPercent": 25,
+          "total": 7
         },
         "stateTheory": {
-          "reportedPercent": 100
+          "asOf": "2026-01-31",
+          "passed": 4,
+          "reportedPercent": 100,
+          "total": 5
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -210,18 +263,32 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 20
+          "asOf": "2026-02-28",
+          "passed": 1,
+          "reportedPercent": 20,
+          "total": 5
         },
         "internalTheory": {
-          "reportedPercent": 57
+          "asOf": "2026-02-28",
+          "passed": 4,
+          "reportedPercent": 57,
+          "total": 6
         },
         "statePractice": {
           "reportedPercent": 0
         },
         "stateTheory": {
-          "reportedPercent": 50
+          "asOf": "2026-02-28",
+          "passed": 0,
+          "reportedPercent": 50,
+          "total": 1
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -245,18 +312,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 60
+          "asOf": "2026-03-31",
+          "passed": 3,
+          "reportedPercent": 60,
+          "total": 5
         },
         "internalTheory": {
-          "reportedPercent": 71
+          "asOf": "2026-03-31",
+          "passed": 5,
+          "reportedPercent": 71,
+          "total": 7
         },
         "statePractice": {
-          "reportedPercent": 17
+          "asOf": "2026-03-31",
+          "passed": 1,
+          "reportedPercent": 17,
+          "total": 2
         },
         "stateTheory": {
-          "reportedPercent": 100
+          "asOf": "2026-03-31",
+          "passed": 3,
+          "reportedPercent": 100,
+          "total": 3
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -280,18 +364,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 17
+          "asOf": "2026-04-30",
+          "passed": 1,
+          "reportedPercent": 17,
+          "total": 6
         },
         "internalTheory": {
-          "reportedPercent": 50
+          "asOf": "2026-04-30",
+          "passed": 3,
+          "reportedPercent": 50,
+          "total": 6
         },
         "statePractice": {
-          "reportedPercent": 0
+          "asOf": "2026-04-30",
+          "passed": 0,
+          "reportedPercent": 0,
+          "total": 5
         },
         "stateTheory": {
-          "reportedPercent": 100
+          "asOf": "2026-04-30",
+          "passed": 2,
+          "reportedPercent": 100,
+          "total": 2
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -315,18 +416,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 86
+          "asOf": "2026-05-31",
+          "passed": 6,
+          "reportedPercent": 86,
+          "total": 7
         },
         "internalTheory": {
-          "reportedPercent": 50
+          "asOf": "2026-05-31",
+          "passed": 3,
+          "reportedPercent": 50,
+          "total": 6
         },
         "statePractice": {
-          "reportedPercent": 71
+          "asOf": "2026-05-31",
+          "passed": 2,
+          "reportedPercent": 71,
+          "total": 4
         },
         "stateTheory": {
-          "reportedPercent": 70
+          "asOf": "2026-05-31",
+          "passed": 5,
+          "reportedPercent": 70,
+          "total": 6
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -350,18 +468,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 56
+          "asOf": "2026-06-30",
+          "passed": 5,
+          "reportedPercent": 56,
+          "total": 9
         },
         "internalTheory": {
-          "reportedPercent": 70
+          "asOf": "2026-06-30",
+          "passed": 7,
+          "reportedPercent": 70,
+          "total": 10
         },
         "statePractice": {
-          "reportedPercent": 71
+          "asOf": "2026-06-30",
+          "passed": 4,
+          "reportedPercent": 71,
+          "total": 5
         },
         "stateTheory": {
-          "reportedPercent": 83
+          "asOf": "2026-06-30",
+          "passed": 5,
+          "reportedPercent": 83,
+          "total": 7
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -385,18 +520,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 7
+          "asOf": "2026-07-31",
+          "passed": 1,
+          "reportedPercent": 7,
+          "total": 14
         },
         "internalTheory": {
-          "reportedPercent": 71
+          "asOf": "2026-07-31",
+          "passed": 12,
+          "reportedPercent": 71,
+          "total": 17
         },
         "statePractice": {
-          "reportedPercent": 23
+          "asOf": "2026-07-31",
+          "passed": 1,
+          "reportedPercent": 23,
+          "total": 7
         },
         "stateTheory": {
-          "reportedPercent": 83
+          "asOf": "2026-07-31",
+          "passed": 4,
+          "reportedPercent": 83,
+          "total": 5
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -420,18 +572,35 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 25
+          "asOf": "2026-08-31",
+          "passed": 7,
+          "reportedPercent": 25,
+          "total": 29
         },
         "internalTheory": {
-          "reportedPercent": 67
+          "asOf": "2026-08-31",
+          "passed": 20,
+          "reportedPercent": 67,
+          "total": 30
         },
         "statePractice": {
-          "reportedPercent": 50
+          "asOf": "2026-08-31",
+          "passed": 1,
+          "reportedPercent": 50,
+          "total": 2
         },
         "stateTheory": {
-          "reportedPercent": 100
+          "asOf": "2026-08-31",
+          "passed": 2,
+          "reportedPercent": 100,
+          "total": 2
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02"
     },
     "weeks": {}
   },
@@ -468,18 +637,36 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 38
+          "asOf": "2026-09-30",
+          "passed": 10,
+          "reportedPercent": 38,
+          "total": 26
         },
         "internalTheory": {
-          "reportedPercent": 53
+          "asOf": "2026-09-30",
+          "passed": 19,
+          "reportedPercent": 53,
+          "total": 36
         },
         "statePractice": {
-          "reportedPercent": 20
+          "asOf": "2026-09-30",
+          "passed": 3,
+          "reportedPercent": 20,
+          "total": 15
         },
         "stateTheory": {
-          "reportedPercent": 76
+          "asOf": "2026-09-30",
+          "passed": 13,
+          "reportedPercent": 76,
+          "total": 17
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02",
+      "time": "2026-12-02"
     },
     "weeks": {}
   },
@@ -516,18 +703,37 @@
     "firstAttempts": {
       "B": {
         "internalPractice": {
-          "reportedPercent": 11
+          "asOf": "2026-10-31",
+          "passed": 4,
+          "reportedPercent": 11,
+          "total": 37
         },
         "internalTheory": {
-          "reportedPercent": 73
+          "asOf": "2026-10-31",
+          "passed": 23,
+          "reportedPercent": 73,
+          "total": 31
         },
         "statePractice": {
-          "reportedPercent": 0
+          "asOf": "2026-10-31",
+          "passed": 0,
+          "reportedPercent": 0,
+          "total": 12
         },
         "stateTheory": {
-          "reportedPercent": 81
+          "asOf": "2026-10-31",
+          "passed": 13,
+          "reportedPercent": 81,
+          "total": 16
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02",
+      "norm": "2026-12-02",
+      "time": "2026-12-02"
     },
     "weeks": {
       "2026-10-04": {
@@ -675,7 +881,7 @@
           "asOf": "2026-11-30",
           "passed": 4,
           "reportedPercent": 25,
-          "total": 16
+          "total": 20
         },
         "internalTheory": {
           "asOf": "2026-11-30",
@@ -687,7 +893,7 @@
           "asOf": "2026-11-30",
           "passed": 3,
           "reportedPercent": 43,
-          "total": 7
+          "total": 10
         },
         "stateTheory": {
           "asOf": "2026-11-30",
@@ -696,6 +902,13 @@
           "total": 10
         }
       }
+    },
+    "updatedOn": {
+      "cancel": "2026-12-02",
+      "check": "2026-12-02",
+      "exams": "2026-12-02",
+      "norm": "2026-12-02",
+      "time": "2026-12-02"
     },
     "weeks": {
       "2026-11-01": {
@@ -902,5 +1115,36 @@
         }
       }
     }
+  },
+  "2026-12": {
+    "finals": {},
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "internalTheory": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "statePractice": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        },
+        "stateTheory": {
+          "asOf": "2026-12-01",
+          "passed": 0,
+          "total": 0
+        }
+      }
+    },
+    "updatedOn": {
+      "exams": "2026-12-02"
+    },
+    "weeks": {}
   }
 }

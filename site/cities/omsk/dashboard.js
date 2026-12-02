@@ -110,6 +110,13 @@ function choose(next,write = true) {
   $("period").value = period;
   $("period").disabled = tab === "exams";
   $("subtitle").textContent = period === "month" ? monthName(sel) : monthName(sel) + " · " + periodLabel(period,m.weeks[period]);
+  const sectionDates = item => tab === "overview" ? Object.values(item.updatedOn || {}) : [item.updatedOn?.[tab]];
+  const monthDate = sectionDates(m).filter(Boolean).sort().pop();
+  const archiveDate = Object.values(db).flatMap(sectionDates).filter(Boolean).sort().pop();
+  const date = monthDate || archiveDate;
+  $("data-updated").textContent = date
+    ? (monthDate ? "Данные дашборда обновлены " : "Последнее обновление архива раздела ") + date.split("-").reverse().join(".")
+    : "Дата обновления пока не указана";
   $("tabs").replaceChildren(...["overview",...Object.keys(reports)].map(k => {
     const b = el("button","",k === "overview" ? "Сводка" : reports[k].title);
     if (k === tab) b.setAttribute("aria-current","page");
@@ -251,7 +258,6 @@ function waitingRecord() {
 const queueSheetRows = {
   "2026-11-29": {
     omsk:   {total:73, inEither:36, timeTotal:47, time:"55-57 59-60 62-63 65-66 68-71 77-80 82-83 87 89 91-92 97 100", normTotal:52, norm:"6-7 10 12 22-24 33 40 47-48 53"},
-    tyumen: {total:58, inEither:24, timeTotal:37, time:"40 42-44 46-49 52-53 56 58-62 64 67-70 72-73", normTotal:27, norm:"18 24-25 30"},
     spb:    {total:39, inEither:31, timeTotal:63, time:"47 49 53-56 58-60 62 64-67 69 72-74 76-77 80 82 84 90-95 100 104", normTotal:6, norm:""},
     sochi:  {total:7,  inEither:5, timeTotal:28, time:"53-54 67-68", normTotal:22, norm:"27"},
     ekb:    {total:14, inEither:13, timeTotal:66, time:"44 46 49 52 54 66 69 72-73 77 94", normTotal:30, norm:"11 14 18-19 24 27 30 32"}
@@ -274,6 +280,12 @@ function sheetRowLinks(k,groups) {
 }
 function queueSheetHint(record,day) {
   const note = el("div","explain");
+  const full = db[day.slice(0,7)]?.queueLists?.[day];
+  if (full?.total === record.waitingEligible && full.overdue === record.waitingOverdue && /^K\d+:L\d+$/.test(full.range)) {
+    note.append(sheetLink("time","Открыть весь список (" + full.total + " чел.)",full.range),
+      " · «СРОКИ для Директора», лист «" + city.name + "», на " + day.split("-").reverse().join(".") + ". В столбце «Срок назначения прошёл» отмечена просрочка.");
+    return note;
+  }
   note.append("Очередь по данным АШК на " + short(day) + ". Единого сигнала со всеми этими учениками в городских таблицах нет.");
   const info = el("details");
   info.append(el("summary","","Где посмотреть фамилии"));
