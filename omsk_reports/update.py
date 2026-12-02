@@ -13,6 +13,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/cities/omsk/data.json"
+CITIES = {"omsk": "Омск", "tyumen": "Тюмень", "spb": "Санкт-Петербург", "sochi": "Сочи", "ekb": "Екатеринбург"}
+CITY_CATEGORIES = {"omsk": {"B", "A", "CDE"}, "ekb": {"B"}}
+
+def archive_path(city):
+    return OUT if city == "omsk" else OUT.parent / "cities" / (city + ".json")
+
 IDS = {
     "norm": "1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A",
     "time": "1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY",
@@ -36,7 +42,7 @@ def last(m):
 
 
 def number(x):
-    if x is None or x in ("", "нет данных", "нет назначенных", "—"):
+    if x is None or x in ("", "нет данных", "нет назначенных", "нет РУЛИ", "—"):
         return None
     s = str(x).replace("\xa0", "").replace("\u202f", "").replace(" ", "").replace(",", ".")
     s = re.sub(r"(?:р\.?|₽|%)$", "", s)
@@ -121,14 +127,14 @@ def getrows(key, sheet, area, spreadsheet_id=None):
         return json.load(resp).get("values", [])
 
 
-def read_norm(db, rows):
+def read_norm(db, rows, city="Омск"):
     if not rows or rows[0][:3] != ["Дата отчёта", "Город", "В списке на неделю"]:
         raise ValueError("Изменились столбцы «Динамики»")
     expected = ["Нет мастера", "Мастер снят", "Пропал", "Тариф", "Не сдал", "Перед ГИБДД", "Давно", "На 1-й", "Сдали", "Из не", "Дошли", "РУЛИ"]
     if any(not str(a).startswith(b) for a,b in zip(rows[0][3:], expected)) or len(rows[0]) < 15:
         raise ValueError("Проверить состав показателей нормы")
     for r in rows[1:]:
-        if len(r) < 3 or r[1] != "Омск":
+        if len(r) < 3 or r[1] != city:
             continue
         rel = iso(r[0])
         if rel.weekday() != 0:
@@ -147,7 +153,7 @@ def read_norm(db, rows):
             examStart=str(exam_end-27*DAY), examEnd=str(exam_end))
 
 
-def norm_summary(db, rows, standards=None):
+def norm_summary(db, rows, standards=None, city_name="Омск"):
     asof = re.search(r"на (\d\d\.\d\d\.\d{4})", rows[1][0])
     if not asof:
         raise ValueError("В сводке нет даты")
@@ -158,9 +164,9 @@ def norm_summary(db, rows, standards=None):
         return
     norm = week["norm"]
     if standards is not None:
-        title, city = standards
+        title, city = standards[0], next((r for r in standards[1:] if r and r[0] == city_name), [])
         if (title[:3] != ["Нормы, занятий", "К первой попытке внутреннего экзамена", "Итоговая (к ГИБДД)"]
-                or city[0] != "Омск" or len(city) < 3):
+                or len(city) < 3):
             raise ValueError("Проверить городские нормы на листе «Как читать»")
         norm["targetFirst"] = number(city[1])
     header = None
@@ -172,7 +178,7 @@ def norm_summary(db, rows, standards=None):
                 raise ValueError("Период экзаменов расходится с «Динамикой»")
         if r and r[0] == "Город":
             header = r
-        elif header and r and r[0] == "Омск":
+        elif header and r and r[0] == city_name:
             if header[1:3] == ["Учатся", "В списке на неделю"]:
                 if number(r[2]) != norm["listed"]:
                     raise ValueError("Сводка и динамика относятся к разным выпускам")
@@ -293,12 +299,14 @@ def finance_period(db, report, end, values, fields):
         put(db, report, through, values, start, basis="mtd")
 
 
-def read_finance(db, cancel, check):
+def read_finance(db, cancel, check, city="Омск"):
+    if city not in check[0][0]:
+        raise ValueError("Город на листе среднего чека не совпал")
     if cancel[1][0:2] != ["Месяц","Город"] or not cancel[1][2].startswith("Выручка") or not cancel[1][3].startswith("Расторжения"):
         raise ValueError("Изменились заголовки расторжений")
     headers = [str(x).strip().lower() for x in cancel[1]]
     for r in cancel[2:]:
-        if len(r) < 5 or r[1] != "Омск" or not month(r[0]):
+        if len(r) < 5 or r[1] != city or not month(r[0]):
             continue
         end = last(month(r[0]))
         rev, paid, share = map(number,r[2:5])
@@ -393,12 +401,13 @@ EXAM_TYPES = {"internalTheory", "internalPractice", "stateTheory", "statePractic
 EXAM_CATEGORIES = {"B", "A", "CDE"}
 
 
-def read_first_attempts(db, rows):
+def read_first_attempts(db, rows, city_key="omsk"):
     """Import one city-level result per exam and category, keeping the archived percentage."""
     if isinstance(rows, dict):
-        if (rows.get("status") != "verified" or rows.get("city") != "Омск"
-                or rows.get("readBack") is not True or len(rows.get("counts", [])) != 12):
-            raise ValueError("Нужен проверенный месячный результат Омска по четырём экзаменам и трём категориям")
+        categories = CITY_CATEGORIES.get(city_key, {"B","A"})
+        if (rows.get("status") != "verified" or rows.get("city") != CITIES[city_key]
+                or rows.get("readBack") is not True or len(rows.get("counts", [])) != 4*len(categories)):
+            raise ValueError("Нужен проверенный месячный результат города по всем его экзаменам и категориям")
         month_key = rows["month"]
         end = last(month_key)
         if end >= TODAY:
@@ -415,7 +424,7 @@ def read_first_attempts(db, rows):
     seen = set()
     for row in rows:
         category, exam, month_key = row["category"], row["exam"], row["month"]
-        if category not in EXAM_CATEGORIES or exam not in EXAM_TYPES:
+        if category not in CITY_CATEGORIES.get(city_key, {"B","A"}) or exam not in EXAM_TYPES:
             raise ValueError("Неизвестный вид экзамена или категория")
         cutoff = date.fromisoformat(row["asOf"])
         if cutoff > TODAY or cutoff.isoformat()[:7] != month_key:
@@ -441,7 +450,7 @@ def read_first_attempts(db, rows):
             raise ValueError("У экзамена отсутствуют и числа, и архивный процент")
 
 
-def release(db, rows):
+def release(db, rows, city_key="omsk"):
     # Explicit, aggregate-only releases cover sources without dated weekly rows
     # and calendar-month figures that cannot be derived from rolling averages.
     for r in rows:
@@ -458,7 +467,7 @@ def release(db, rows):
                     raise ValueError("Для первой попытки нужны только passed и total")
                 item = by_exam.setdefault((cat, exam), dict(category=cat, exam=exam, month=end[:7], asOf=end))
                 item[metric] = value
-            read_first_attempts(db, by_exam.values())
+            read_first_attempts(db, by_exam.values(), city_key)
             continue
         if key == "drivingDurations":
             if r.get("start"):
@@ -493,21 +502,27 @@ def main():
     parser.add_argument("--release", type=Path)
     parser.add_argument("--first-attempts", type=Path, help="Сводные результаты первых попыток Омска в JSON")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--city", choices=CITIES, default="omsk")
     args = parser.parse_args()
-    db = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
+    city = CITIES[args.city]
+    out = archive_path(args.city)
+    db = json.loads(out.read_text("utf-8")) if out.exists() else {}
     if args.first_attempts:
-        read_first_attempts(db, json.loads(args.first_attempts.read_text("utf-8-sig")))
+        read_first_attempts(db, json.loads(args.first_attempts.read_text("utf-8-sig")), args.city)
     if args.release:
-        release(db,json.loads(args.release.read_text("utf-8-sig")))
+        release(db,json.loads(args.release.read_text("utf-8-sig")), args.city)
     if args.live:
-        read_norm(db, getrows("norm","Динамика","A4:O6000"))
+        read_norm(db, getrows("norm","Динамика","A4:O6000"), city)
         norm_summary(db,getrows("norm","Сводка","A1:M29"),
-                     getrows("norm","Как читать","A15:C16"))
-        read_time(db,getrows("time","Омск","A1:ZZ22"))
-        read_finance(db,getrows("cancel","По месяцам",None),getrows("check","Омск",None))
+                     getrows("norm","Как читать","A15:C20"), city)
+        time_rows = getrows("time",city,"A1:ZZ22")
+        if not time_rows or not time_rows[0][0].startswith(city + " —"):
+            raise ValueError("Город в таблице сроков не совпал")
+        read_time(db,time_rows)
+        read_finance(db,getrows("cancel","По месяцам",None),getrows("check",city,None), city)
         # Optional release sheet contains only approved aggregate rows with explicit
         # dates. The four source reports are authoritative for their standard views.
-        if os.environ.get("OMSK_RELEASE_SHEET"):
+        if args.city == "omsk" and os.environ.get("OMSK_RELEASE_SHEET"):
             rows = getrows("norm","Выпуски","A1:E10000",os.environ["OMSK_RELEASE_SHEET"])
             if not rows or rows[0] != ["Отчёт","С","По","Показатель","Значение"]:
                 raise ValueError("Неизвестный формат листа выпусков")
@@ -519,10 +534,11 @@ def main():
     if not (args.live or args.release or args.first_attempts):
         parser.error("Нужен --live, --release или --first-attempts")
     payload = json.dumps(db,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)+"\n"
-    if not OUT.exists() or OUT.read_text("utf-8") != payload:
-        tmp = OUT.with_suffix(".tmp")
+    if not out.exists() or out.read_text("utf-8") != payload:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".tmp")
         tmp.write_text(payload,encoding="utf-8")
-        tmp.replace(OUT)
+        tmp.replace(out)
 
 
 if __name__ == "__main__":

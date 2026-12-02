@@ -1,0 +1,906 @@
+{
+  "2025-01": {
+    "finals": {
+      "check": {
+        "end": "2025-01-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-02": {
+    "finals": {
+      "check": {
+        "end": "2025-02-28",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-03": {
+    "finals": {
+      "check": {
+        "end": "2025-03-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-04": {
+    "finals": {
+      "check": {
+        "end": "2025-04-30",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-05": {
+    "finals": {
+      "check": {
+        "end": "2025-05-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-06": {
+    "finals": {
+      "check": {
+        "end": "2025-06-30",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-07": {
+    "finals": {
+      "check": {
+        "end": "2025-07-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-08": {
+    "finals": {
+      "check": {
+        "end": "2025-08-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-09": {
+    "finals": {
+      "check": {
+        "end": "2025-09-30",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-10": {
+    "finals": {
+      "check": {
+        "end": "2025-10-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-11": {
+    "finals": {
+      "check": {
+        "end": "2025-11-30",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2025-12": {
+    "finals": {
+      "check": {
+        "end": "2025-12-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "weeks": {}
+  },
+  "2026-01": {
+    "finals": {
+      "cancel": {
+        "end": "2026-01-31",
+        "paid": 0,
+        "revenue": 847561,
+        "share": 0
+      },
+      "check": {
+        "end": "2026-01-31",
+        "entry": 54150,
+        "entryTotal": 216600,
+        "exit": 62238,
+        "exitTotal": 248950,
+        "n": 4
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 33
+        },
+        "internalTheory": {
+          "reportedPercent": 50
+        },
+        "statePractice": {
+          "reportedPercent": 25
+        },
+        "stateTheory": {
+          "reportedPercent": 100
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-02": {
+    "finals": {
+      "cancel": {
+        "end": "2026-02-28",
+        "paid": 0,
+        "revenue": 1339714,
+        "share": 0
+      },
+      "check": {
+        "end": "2026-02-28",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 20
+        },
+        "internalTheory": {
+          "reportedPercent": 57
+        },
+        "statePractice": {
+          "reportedPercent": 0
+        },
+        "stateTheory": {
+          "reportedPercent": 50
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-03": {
+    "finals": {
+      "cancel": {
+        "end": "2026-03-31",
+        "paid": 5000,
+        "revenue": 1590765,
+        "share": 0.31
+      },
+      "check": {
+        "end": "2026-03-31",
+        "entry": 33400,
+        "entryTotal": 66800,
+        "exit": 75425,
+        "exitTotal": 150850,
+        "n": 2
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 60
+        },
+        "internalTheory": {
+          "reportedPercent": 71
+        },
+        "statePractice": {
+          "reportedPercent": 17
+        },
+        "stateTheory": {
+          "reportedPercent": 100
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-04": {
+    "finals": {
+      "cancel": {
+        "end": "2026-04-30",
+        "paid": 27000,
+        "revenue": 1912081,
+        "share": 1.41
+      },
+      "check": {
+        "end": "2026-04-30",
+        "entry": 41900,
+        "entryTotal": 41900,
+        "exit": 98750,
+        "exitTotal": 98750,
+        "n": 1
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 17
+        },
+        "internalTheory": {
+          "reportedPercent": 50
+        },
+        "statePractice": {
+          "reportedPercent": 0
+        },
+        "stateTheory": {
+          "reportedPercent": 100
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-05": {
+    "finals": {
+      "cancel": {
+        "end": "2026-05-31",
+        "paid": 3000,
+        "revenue": 1696660,
+        "share": 0.18
+      },
+      "check": {
+        "end": "2026-05-31",
+        "entry": 31567,
+        "entryTotal": 94700,
+        "exit": 53400,
+        "exitTotal": 160200,
+        "n": 3
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 86
+        },
+        "internalTheory": {
+          "reportedPercent": 50
+        },
+        "statePractice": {
+          "reportedPercent": 71
+        },
+        "stateTheory": {
+          "reportedPercent": 70
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-06": {
+    "finals": {
+      "cancel": {
+        "end": "2026-06-30",
+        "paid": 37000,
+        "revenue": 2291849,
+        "share": 1.61
+      },
+      "check": {
+        "end": "2026-06-30",
+        "entry": 42067,
+        "entryTotal": 252400,
+        "exit": 58958,
+        "exitTotal": 353750,
+        "n": 6
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 56
+        },
+        "internalTheory": {
+          "reportedPercent": 70
+        },
+        "statePractice": {
+          "reportedPercent": 71
+        },
+        "stateTheory": {
+          "reportedPercent": 83
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-07": {
+    "finals": {
+      "cancel": {
+        "end": "2026-07-31",
+        "paid": 105662,
+        "revenue": 2707898,
+        "share": 3.9
+      },
+      "check": {
+        "end": "2026-07-31",
+        "entry": 35900,
+        "entryTotal": 35900,
+        "exit": 47400,
+        "exitTotal": 47400,
+        "n": 1
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 7
+        },
+        "internalTheory": {
+          "reportedPercent": 71
+        },
+        "statePractice": {
+          "reportedPercent": 23
+        },
+        "stateTheory": {
+          "reportedPercent": 83
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-08": {
+    "finals": {
+      "cancel": {
+        "end": "2026-08-31",
+        "paid": 76150,
+        "revenue": 2246125,
+        "share": 3.39
+      },
+      "check": {
+        "end": "2026-08-31",
+        "entry": 42400,
+        "entryTotal": 169600,
+        "exit": 54863,
+        "exitTotal": 219450,
+        "n": 4
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 25
+        },
+        "internalTheory": {
+          "reportedPercent": 67
+        },
+        "statePractice": {
+          "reportedPercent": 50
+        },
+        "stateTheory": {
+          "reportedPercent": 100
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-09": {
+    "finals": {
+      "cancel": {
+        "end": "2026-09-30",
+        "paid": 57350,
+        "revenue": 2815706,
+        "share": 2.04
+      },
+      "check": {
+        "end": "2026-09-30",
+        "entry": 53900,
+        "entryTotal": 161700,
+        "exit": 61833,
+        "exitTotal": 185500,
+        "n": 3
+      },
+      "time": {
+        "days": 29.8,
+        "drive": 120.5,
+        "driveN": 27,
+        "end": "2026-09-30",
+        "n": 31,
+        "rDrive": 10,
+        "rDriveN": 1,
+        "rd": 5.8,
+        "rn": 12,
+        "training": 161.8,
+        "trainingN": 27
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 38
+        },
+        "internalTheory": {
+          "reportedPercent": 53
+        },
+        "statePractice": {
+          "reportedPercent": 20
+        },
+        "stateTheory": {
+          "reportedPercent": 76
+        }
+      }
+    },
+    "weeks": {}
+  },
+  "2026-10": {
+    "finals": {
+      "cancel": {
+        "end": "2026-10-31",
+        "paid": 131800,
+        "revenue": 3945282.62,
+        "share": 3.34
+      },
+      "check": {
+        "end": "2026-10-31",
+        "entry": null,
+        "entryTotal": 0,
+        "exit": null,
+        "exitTotal": 0,
+        "n": 0
+      },
+      "time": {
+        "days": 30.4,
+        "drive": 116.5,
+        "driveN": 21,
+        "end": "2026-10-31",
+        "n": 49,
+        "rDrive": 21,
+        "rDriveN": 2,
+        "rd": 26.3,
+        "rn": 13,
+        "training": 147.7,
+        "trainingN": 21
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "reportedPercent": 11
+        },
+        "internalTheory": {
+          "reportedPercent": 73
+        },
+        "statePractice": {
+          "reportedPercent": 0
+        },
+        "stateTheory": {
+          "reportedPercent": 81
+        }
+      }
+    },
+    "weeks": {
+      "2026-10-04": {
+        "check": {
+          "end": "2026-10-04",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-10-01"
+        },
+        "time": {
+          "days": 66.6,
+          "end": "2026-10-04",
+          "n": 7,
+          "rd": 1,
+          "rn": 2,
+          "start": "2026-09-28"
+        }
+      },
+      "2026-10-11": {
+        "check": {
+          "end": "2026-10-11",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-10-05"
+        },
+        "time": {
+          "days": 10.3,
+          "end": "2026-10-11",
+          "n": 10,
+          "rd": 21,
+          "rn": 2,
+          "start": "2026-10-05"
+        }
+      },
+      "2026-10-18": {
+        "check": {
+          "end": "2026-10-18",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-10-12"
+        },
+        "time": {
+          "days": 10.1,
+          "end": "2026-10-18",
+          "n": 9,
+          "rd": 26.7,
+          "rn": 6,
+          "start": "2026-10-12"
+        }
+      },
+      "2026-10-25": {
+        "check": {
+          "end": "2026-10-25",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-10-19"
+        },
+        "norm": {
+          "absent": 19,
+          "attempts": 24,
+          "beforeG": 2,
+          "bought": 33,
+          "done": 2,
+          "drivenLessons": 20,
+          "early": 5,
+          "end": "2026-10-25",
+          "examEnd": "2026-10-25",
+          "examStart": "2026-09-28",
+          "expiring": 23,
+          "extra": 16,
+          "gibdd": 0,
+          "gibddLessonsN": 0,
+          "issued": "2026-10-26",
+          "lessons": 20.6,
+          "lessonsN": 24,
+          "listed": 95,
+          "long": 66,
+          "noMaster": 22,
+          "onTime": 12,
+          "passed": 8,
+          "reached": null,
+          "removed": 0,
+          "ruliCount": 50,
+          "ruliDays": 12.8,
+          "ruliIdle": 8,
+          "ruliPace": 2,
+          "start": "2026-10-19",
+          "target": 24,
+          "targetFirst": 22
+        },
+        "time": {
+          "days": 40.3,
+          "end": "2026-10-25",
+          "n": 11,
+          "rd": 38.7,
+          "rn": 3,
+          "start": "2026-10-19"
+        }
+      },
+      "2026-10-31": {
+        "check": {
+          "end": "2026-10-31",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-10-26"
+        }
+      }
+    }
+  },
+  "2026-11": {
+    "finals": {
+      "cancel": {
+        "end": "2026-11-30",
+        "paid": 178015,
+        "revenue": 3275535,
+        "share": 5.43
+      },
+      "check": {
+        "end": "2026-11-30",
+        "entry": 47400,
+        "entryTotal": 189600,
+        "exit": 63825,
+        "exitTotal": 255300,
+        "n": 4
+      }
+    },
+    "firstAttempts": {
+      "B": {
+        "internalPractice": {
+          "asOf": "2026-11-30",
+          "passed": 4,
+          "reportedPercent": 25,
+          "total": 16
+        },
+        "internalTheory": {
+          "asOf": "2026-11-30",
+          "passed": 22,
+          "reportedPercent": 73,
+          "total": 30
+        },
+        "statePractice": {
+          "asOf": "2026-11-30",
+          "passed": 3,
+          "reportedPercent": 43,
+          "total": 7
+        },
+        "stateTheory": {
+          "asOf": "2026-11-30",
+          "passed": 9,
+          "reportedPercent": 90,
+          "total": 10
+        }
+      }
+    },
+    "weeks": {
+      "2026-11-01": {
+        "check": {
+          "end": "2026-11-01",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-11-01"
+        },
+        "norm": {
+          "absent": 16,
+          "attempts": 27,
+          "beforeG": 11,
+          "bought": 28,
+          "done": 4,
+          "drivenLessons": 19.3,
+          "early": 2,
+          "end": "2026-11-01",
+          "examEnd": "2026-10-25",
+          "examStart": "2026-09-28",
+          "expiring": 19,
+          "extra": 0,
+          "gibdd": 0,
+          "gibddLessonsN": 0,
+          "issued": "2026-11-02",
+          "lessons": 19.9,
+          "lessonsN": 27,
+          "listed": 80,
+          "long": 67,
+          "noMaster": 21,
+          "onTime": 11,
+          "passed": 7,
+          "reached": null,
+          "removed": 2,
+          "ruliCount": 53,
+          "ruliDays": 12.7,
+          "ruliIdle": 9,
+          "ruliPace": 2,
+          "start": "2026-10-26",
+          "target": 24,
+          "targetFirst": 22
+        },
+        "time": {
+          "days": 50.1,
+          "end": "2026-11-01",
+          "n": 16,
+          "rd": 12,
+          "rn": 2,
+          "start": "2026-10-26"
+        }
+      },
+      "2026-11-08": {
+        "check": {
+          "end": "2026-11-08",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-11-02"
+        }
+      },
+      "2026-11-15": {
+        "check": {
+          "end": "2026-11-15",
+          "entry": 44233,
+          "entryTotal": 132700,
+          "exit": 60683,
+          "exitTotal": 182050,
+          "n": 3,
+          "start": "2026-11-09"
+        }
+      },
+      "2026-11-22": {
+        "check": {
+          "end": "2026-11-22",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-11-16"
+        },
+        "norm": {
+          "absent": 13,
+          "attempts": 20,
+          "beforeG": 3,
+          "bought": 17,
+          "done": 1,
+          "drivenGibddLessons": 24,
+          "drivenLessons": 18.9,
+          "drivenReached": 33.3,
+          "drivenReachedN": 1,
+          "early": 2,
+          "end": "2026-11-22",
+          "examEnd": "2026-11-15",
+          "examStart": "2026-10-19",
+          "expiring": 34,
+          "extra": 1,
+          "gibdd": 3,
+          "gibddLessons": 24,
+          "gibddLessonsN": 3,
+          "issued": "2026-11-23",
+          "lessons": 20,
+          "lessonsN": 20,
+          "listed": 96,
+          "long": 76,
+          "noMaster": 32,
+          "onTime": 12,
+          "passed": 10,
+          "reached": 33,
+          "removed": 2,
+          "ruliCount": 60,
+          "ruliDays": 12.2,
+          "ruliIdle": 9,
+          "ruliPace": 3,
+          "start": "2026-11-16",
+          "target": 24,
+          "targetFirst": 22
+        },
+        "time": {
+          "days": 14,
+          "end": "2026-11-22",
+          "n": 3,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-11-16"
+        }
+      },
+      "2026-11-29": {
+        "check": {
+          "end": "2026-11-29",
+          "entry": 56900,
+          "entryTotal": 56900,
+          "exit": 73250,
+          "exitTotal": 73250,
+          "n": 1,
+          "start": "2026-11-23"
+        },
+        "norm": {
+          "absent": 18,
+          "asOf": "2026-11-29",
+          "attempts": 24,
+          "beforeG": 0,
+          "bought": 21,
+          "done": 6,
+          "drivenGibddLessons": 24,
+          "drivenLessons": 20.2,
+          "drivenReached": 33.3,
+          "drivenReachedN": 1,
+          "early": 5,
+          "end": "2026-11-29",
+          "examEnd": "2026-11-22",
+          "examStart": "2026-10-26",
+          "expiring": 34,
+          "extra": 6,
+          "gibdd": 3,
+          "gibddLessons": 24,
+          "gibddLessonsN": 3,
+          "issued": "2026-11-30",
+          "lessons": 21.5,
+          "lessonsN": 24,
+          "listed": 101,
+          "long": 81,
+          "noMaster": 30,
+          "onTime": 11,
+          "passed": 21,
+          "reached": 33,
+          "removed": 1,
+          "ruliCount": 61,
+          "ruliDays": 12.6,
+          "ruliIdle": 7,
+          "ruliPace": 3,
+          "start": "2026-11-23",
+          "studying": 486,
+          "target": 24,
+          "targetFirst": 22
+        },
+        "time": {
+          "days": 35.8,
+          "end": "2026-11-29",
+          "n": 6,
+          "rd": 26,
+          "rn": 1,
+          "start": "2026-11-23",
+          "waitingAsOf": "2026-11-29",
+          "waitingEligible": 14,
+          "waitingOverdue": 11,
+          "waitingUnverified": 0
+        }
+      },
+      "2026-11-30": {
+        "check": {
+          "end": "2026-11-30",
+          "entry": null,
+          "entryTotal": 0,
+          "exit": null,
+          "exitTotal": 0,
+          "n": 0,
+          "start": "2026-11-30"
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,21 @@
 "use strict";
 
+const cities = {
+  omsk:   {name:"Омск", norm:101, time:1, check:1, exams:1630812630, categories:["B","A","CDE"]},
+  tyumen: {name:"Тюмень", norm:102, time:2, check:2, exams:1630812633, categories:["B","A"]},
+  spb:    {name:"Санкт-Петербург", norm:103, time:3, check:3, exams:1630812631, categories:["B","A"]},
+  sochi:  {name:"Сочи", norm:104, time:4, check:4, exams:1630812632, categories:["B","A"]},
+  ekb:    {name:"Екатеринбург", norm:105, time:5, check:5, exams:1630812634, categories:["B"]}
+};
+const requestedCity = new URLSearchParams(location.search).get("city");
+const cityKey = Object.hasOwn(cities, requestedCity) ? requestedCity : "omsk";
+const city = cities[cityKey];
+
 const reports = {
   norm: {title:"Норма занятий", metric:"drivenLessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
   time: {title:"Сроки для директора", metric:"days", label:"До первого назначения мастера · основные тарифы", unit:" дн.", id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
   cancel: {title:"Расторжение договоров", metric:"share", label:"Выплаты по расторжениям от выручки", unit:"%", id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
-  check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" ₽", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
+  check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" р.", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
   exams: {title:"Сдача экзаменов", id:"1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s", gid:1630812630}
 };
 const keys = ["norm","time","cancel","check"];
@@ -205,8 +216,8 @@ function overview(root,m) {
   root.append(passOverview(m));
 }
 function sourceLink(k) {
-  const spec = reports[k], link = el("a","link",k === "exams" ? "Открыть сводку экзаменов Омска в Google ↗" : "Открыть исходный отчёт ↗");
-  link.href = "https://docs.google.com/spreadsheets/d/" + spec.id + "/edit#gid=" + spec.gid;
+  const spec = reports[k], link = el("a","link",k === "exams" ? "Открыть городской отчёт по экзаменам ↗" : "Открыть исходный отчёт ↗");
+  link.href = "https://docs.google.com/spreadsheets/d/" + spec.id + "/edit#gid=" + (city[k] ?? spec.gid);
   link.target = "_blank"; link.rel = "noopener noreferrer";
   return link;
 }
@@ -238,7 +249,7 @@ function waitingRow() {
 }
 function normDetail(root,r) {
   const exams = selectedExams(r);
-  root.append(panel("Занятия и экзамены",examTiles(exams),examPeriod(exams) + ". Считаем фактическое время основного и дополнительного вождения. Одно стандартное занятие в Омске — 120 минут. В отчёт входят договоры на обучение с 1 января 2025 года."));
+  root.append(panel("Занятия и экзамены",examTiles(exams),examPeriod(exams) + ". Считаем фактическое время основного и дополнительного вождения. В отчёт входят договоры на обучение с 1 января 2025 года."));
   if (!exams) return;
   const examRows = [
     ["Сдали внутреннюю практику с первой попытки",format(exams.passed,"%"),"Доля учеников, впервые вышедших на внутреннюю практику за указанный период."],
@@ -269,7 +280,7 @@ function normDetail(root,r) {
   const grid = el("div","detail-grid");
   const signalsDate = r.asOf || r.end;
   grid.append(panel("Что требует внимания директора",metricList(rows),"Срез на " + short(signalsDate) + ". В списке нормы у ученика есть повод для действия и недобор до нормы его этапа. Указана основная причина. Ожидание мастера берём из отчёта по срокам."));
-  grid.append(panel("Тариф РУЛИ",metricList([
+  if (cityKey !== "spb") grid.append(panel("Тариф РУЛИ",metricList([
     ["Учеников РУЛИ",format(r.ruliCount," чел.")],
     ["Мастера назначили на следующий день",format(r.onTime,"%"),"Доля учеников РУЛИ по исходному отчёту."],
     ["Средний срок назначения мастера",format(r.ruliDays," дн.")],
@@ -326,7 +337,7 @@ function cutoffText(r) {
 function cancelDetail(root,r) {
   root.append(panel("Выплаты по расторгнутым договорам",metricList([
     ["Доля от выручки",format(r?.share,"%"),(cancelTone(r) === "above" ? "Выше нормы. " : "") + "Норма — до 2% включительно.",cancelTone(r)],
-    ["Выплатили по расторжениям",format(r?.paid," ₽")],["Выручка за тот же период",format(r?.revenue," ₽")]
+    ["Выплатили по расторжениям",format(r?.paid," р.")],["Выручка за тот же период",format(r?.revenue," р.")]
   ]),dateLabel(r)));
   const months = [prevMonth(prevMonth(sel)),prevMonth(sel),sel];
   const results = months.map(m => monthFinance("cancel",m));
@@ -365,8 +376,8 @@ function yearCheck(months) {
 }
 function checkDetail(root,r) {
   root.append(panel("Средний чек учеников категории B",metricList([
-    ["На входе",format(r?.entry," ₽"),"Стоимость основной услуги по договору."],
-    ["На выходе",format(r?.exit," ₽"),"Фактические оплаты за вычетом возвратов по день первой успешной сдачи практики ГИБДД включительно."],
+    ["На входе",format(r?.entry," р."),"Стоимость основной услуги по договору."],
+    ["На выходе",format(r?.exit," р."),"Фактические оплаты за вычетом возвратов по день первой успешной сдачи практики ГИБДД включительно."],
     ["Учеников в расчёте",format(r?.n," чел."),"Учитываются и договоры, заключённые до 2025 года."]
   ]),dateLabel(r)));
   const year = Number(sel.slice(0,4)), count = Number(sel.slice(5,7));
@@ -387,7 +398,7 @@ function checkDetail(root,r) {
       const cell = el("div","moneycell"), track = el("div","moneytrack");
       const bar = el("i",cls); bar.style.width = (100*(r?.[field] || 0)/max) + "%";
       track.setAttribute("aria-hidden","true"); track.append(bar);
-      cell.append(track,el("strong","",format(r?.[field]," ₽"))); cell.setAttribute("aria-label",(field === "entry" ? "На входе " : "На выходе ") + format(r?.[field]," ₽"));
+      cell.append(track,el("strong","",format(r?.[field]," р."))); cell.setAttribute("aria-label",(field === "entry" ? "На входе " : "На выходе ") + format(r?.[field]," р."));
       row.append(cell);
     }
     chart.append(row);
@@ -397,7 +408,7 @@ function checkDetail(root,r) {
   function addYear(label,months) {
     const v = yearCheck(months);
     const coverage = v.covered ? "Месяцев с данными " + v.covered + " из " + months.length + (v.complete < v.covered ? ", включая неполный" : "") : "Нет данных";
-    summaries.push([label,format(v.covered ? v.n : null," чел."),format(v.entry," ₽"),format(v.exit," ₽"),coverage + (v.approximate ? " · по округлённым средним" : "")]);
+    summaries.push([label,format(v.covered ? v.n : null," чел."),format(v.entry," р."),format(v.exit," р."),coverage + (v.approximate ? " · по округлённым средним" : "")]);
   }
   addYear(String(year) + (count === 12 ? "" : " · по " + monthName(sel).split(" ")[0].toLowerCase()),months);
   if (year >= 2027) addYear(String(year-1),yearMonths(year-1,12));
@@ -406,7 +417,8 @@ function checkDetail(root,r) {
 function passResult(month,category,kind) {
   const block = db[month]?.firstAttempts;
   if (category !== "all") return block?.[category]?.[kind];
-  const parts = ["B","A","CDE"].map(cat => block?.[cat]?.[kind]);
+  const parts = city.categories.map(cat => block?.[cat]?.[kind]);
+  if (parts.length === 1) return parts[0];
   if (!parts.every(r => has(r?.passed) && has(r?.total) && r.asOf === parts[0].asOf)) return null;
   return {passed:parts.reduce((sum,r) => sum+r.passed,0),total:parts.reduce((sum,r) => sum+r.total,0),asOf:parts[0].asOf};
 }
@@ -439,7 +451,7 @@ function passOverview(m) {
     const b = tile(examNames[kind],percentLabel(r),passCount(r),"","exams");
     b.onclick = () => selectExam(kind); tiles.append(b);
   }
-  const caption = [passPeriod(sel),onlyB ? "категория B" : "все категории"].join(" · ");
+  const caption = [passPeriod(sel),onlyB || city.categories.length === 1 ? "категория B" : "все категории"].join(" · ");
   const section = panel("Сдали с первой попытки",tiles,caption);
   const link = el("button","periodbtn","Динамика по категориям ↗");
   link.onclick = () => selectExam(exam); section.querySelector("h3").append(link);
@@ -457,7 +469,7 @@ function passCell(r,category) {
 }
 function passTrend(months) {
   const wrap = el("div","pass-trend"), legend = el("div","pass-legend");
-  const cats = ["B","A","CDE"];
+  const cats = city.categories;
   const svg = (name,attrs) => {
     const node = document.createElementNS("http://www.w3.org/2000/svg",name);
     for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
@@ -502,10 +514,11 @@ function passDetail(root) {
   controls.append(label,select);
   const months = yearMonths(Number(sel.slice(0,4)),Number(sel.slice(5,7)));
   const content = el("div"); content.append(controls,passTrend(months));
+  const columns = city.categories.length === 1 ? city.categories : ["all",...city.categories];
   const rows = months.slice().reverse().map(month => [
-    passPeriod(month),...Object.keys(examCategories).map(cat => passCell(passResult(month,cat,exam),cat))
+    passPeriod(month),...columns.map(cat => passCell(passResult(month,cat,exam),cat))
   ]);
-  content.append(table(["Месяц","Все категории","Категория B","Категория A","C / D / E"],rows));
+  content.append(table(["Месяц",...columns.map(cat => cat === "all" ? "Все категории" : "Категория " + examCategories[cat])],rows));
   const report = panel("Динамика сдачи с первой попытки",content,"По каждому договору проверяем первую попытку в журнале АШК. В расчёт входят результаты «Сдал» и «Не сдал». Если первая попытка открыта, ученик появится после внесения результата. Итог по категориям рассчитан по числу учеников.");
   report.classList.add("exam-report");
   report.append(el("p","note","Если в один день в журнале есть разные результаты без номера попытки, берём первую запись по её номеру в АШК. При расхождении с архивной Google-сводкой её процент указан под расчётом."));
@@ -516,9 +529,24 @@ function paint() {
   if (tab === "overview") overview(root,db[sel] || empty()); else detail(root,tab);
 }
 function fromURL() {choose(Object.fromEntries(new URLSearchParams(location.hash.slice(1))),false)}
+$("city").replaceChildren(...Object.entries(cities).map(([key,item]) => opt(key,item.name)));
+$("city").value = cityKey;
+$("city-heading").textContent = city.name;
+document.title = city.name + " · Отчёты города | Перекрёсток";
+$("city").onchange = e => {
+  const url = new URL(location.href);
+  url.searchParams.set("city", e.target.value);
+  if (sel) url.hash = new URLSearchParams({month:sel, period, tab, exam}).toString();
+  $("city").value = cityKey;
+  location.assign(url.href);
+};
 $("month").onchange = e => choose({month:e.target.value,tab,period:"month"});
 $("period").onchange = e => choose({month:sel,tab,period:e.target.value});
-window.addEventListener("hashchange",fromURL);
-fetch("data.json",{cache:"no-cache"}).then(r => {if (!r.ok) throw Error(r.status); return r.json()}).then(data => {db = data; fromURL()}).catch(() => {
+window.addEventListener("hashchange", () => {if (Object.keys(db).length) fromURL()});
+window.addEventListener("pageshow", () => {
+  $("city").value = cityKey;
+  if (Object.keys(db).length) fromURL();
+});
+fetch(cityKey === "omsk" ? "data.json" : "cities/" + cityKey + ".json",{cache:"no-cache"}).then(r => {if (!r.ok) throw Error(r.status); return r.json()}).then(data => {db = data; fromURL()}).catch(() => {
   $("content").setAttribute("aria-busy","false"); $("content").textContent = "Не удалось загрузить данные. Обнови страницу.";
 });

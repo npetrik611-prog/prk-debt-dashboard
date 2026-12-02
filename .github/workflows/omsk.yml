@@ -1,4 +1,4 @@
-name: Отчёты Омска
+name: Отчёты городов
 on:
   schedule:
     - cron: '30 0 * * 1'
@@ -42,16 +42,19 @@ jobs:
         env:
           SHEETS_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
           OMSK_RELEASE_SHEET: ${{ vars.OMSK_RELEASE_SHEET }}
-        run: python3 omsk_reports/update.py --live
+        run: |
+          for city in omsk tyumen spb sochi ekb; do
+            python3 omsk_reports/update.py --live --city "$city"
+          done
       - name: Сохранить проверенный выпуск и опубликовать
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet -- site/cities/omsk/data.json; then
+          if ! git diff --quiet -- site/cities/omsk/data.json site/cities/omsk/cities/; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- site/cities/omsk/data.json
-            git commit -m 'Обновить отчёты Омска'
+            git add -- site/cities/omsk/data.json site/cities/omsk/cities/
+            git commit -m 'Обновить отчёты городов'
             git push origin HEAD:main
           fi
           # Retry Pages even if a previous collection committed but deployment failed.
