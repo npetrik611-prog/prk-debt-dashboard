@@ -1,9 +1,5 @@
 name: Отчёты городов
 on:
-  schedule:
-    # Omsk (UTC+6): Sunday 18:30 and 22:30; monthly checks at 07:30 on days 1–5.
-    - cron: '30 12,16 * * 0'
-    - cron: '30 1 1-5 * *'
   workflow_dispatch:
 permissions: {}
 concurrency:

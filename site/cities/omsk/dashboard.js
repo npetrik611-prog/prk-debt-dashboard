@@ -12,11 +12,11 @@ const cityKey = Object.hasOwn(cities, requestedCity) ? requestedCity : "omsk";
 const city = cities[cityKey];
 
 const reports = {
-  norm: {title:"Норма занятий", metric:"drivenLessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
-  time: {title:"Сроки для директора", metric:"days", label:"До первого назначения мастера · основные тарифы", unit:" дн.", id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
-  cancel: {title:"Расторжение договоров", metric:"share", label:"Выплаты по расторжениям от выручки", unit:"%", id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
-  check: {title:"Средний чек на выходе", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" р.", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
-  exams: {title:"Сдача экзаменов", id:"1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s", gid:1630812630}
+  norm: {title:"Норма занятий", cadence:"Еженедельно. Занятия, часы и допуск — из АШК, назначения мастеров — из Ленты АШК.", metric:"drivenLessons", label:"К первой попытке внутренней практики", unit:" зан.", id:"1q0TFWDdNQ_zSavERAKLaURosL_E5XFqnRy4x2ofO_2A", gid:101},
+  time: {title:"Сроки для директора", cadence:"Назначение мастера — еженедельно по Ленте АШК. Месячные сроки назначения, вождения и обучения — до 5-го числа за предыдущий месяц по Ленте и данным АШК.", metric:"days", label:"До первого назначения мастера · основные тарифы", unit:" дн.", id:"1m3u59A-g32kjpu4pLhyJX8BIV9ojamijYofJJCsLgnY", gid:1},
+  cancel: {title:"Расторжение договоров", cadence:"Еженедельно. Фактические выплаты — из бухгалтерии, выручка за те же даты — из АШК.", metric:"share", label:"Выплаты по расторжениям от выручки", unit:"%", id:"12sgcTeLPYTivSa9RT81rNedlf8r1-Tx4WCGJxeAr08c", gid:167263901},
+  check: {title:"Средний чек на выходе", cadence:"Ежемесячно, до 5-го числа за предыдущий месяц. Из АШК берём оплаты с учётом возвратов по день первой успешной сдачи практики ГИБДД включительно.", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" р.", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
+  exams: {title:"Сдача экзаменов", cadence:"Ежемесячно, до 5-го числа за предыдущий месяц. Из журнала экзаменов АШК берём результаты первых попыток. В сводке — только категория B.", id:"1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s", gid:1630812630}
 };
 const keys = ["norm","time","cancel","check"];
 const examNames = {internalTheory:"Внутренняя теория",internalPractice:"Внутренняя практика",stateTheory:"Теория ГИБДД",statePractice:"Практика ГИБДД"};
@@ -255,7 +255,7 @@ function detail(root,k) {
   let r = getRecord(k);
   if (k === "check") r = db[sel]?.finals.check;
   if (k === "cancel" && period !== "month" && r?.basis === "mtd") r = null;
-  root.append(head(reports[k].title));
+  root.append(head(reports[k].title, reports[k].cadence));
   if (k === "exams") passDetail(root);
   if (k === "norm") normDetail(root,r);
   if (k === "time") timeDetail(root,r);
