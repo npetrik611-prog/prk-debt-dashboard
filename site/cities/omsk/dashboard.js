@@ -203,20 +203,6 @@ function overview(root,m) {
   normPanel.querySelector("h3").append(open); root.append(normPanel);
   const cards = el("div","cards"); cards.append(...["time","cancel","check"].map(cityCard)); root.append(cards);
   root.append(passOverview(m));
-  const dates = Object.keys(m.weeks).sort().reverse();
-  if (!dates.length) return;
-  const rows = dates.map(d => {
-    const week = m.weeks[d], b = el("button","periodbtn",periodLabel(d,week));
-    b.onclick = () => choose({month:sel,period:d,tab:"overview"});
-    return [b,...keys.map(k => {
-      const rec = week[k], value = format(rec?.[reports[k].metric],reports[k].unit);
-      if (k === "norm" && has(rec?.drivenLessons)) return value + " · " + examPeriod(rec);
-      if (rec?.basis === "mtd") return value + " с 01." + d.slice(5,7);
-      if (rec?.start && short(rec.start) !== periodLabel(d,week).slice(0,5)) return value + " (" + dateLabel(rec) + ")";
-      return value;
-    })];
-  });
-  root.append(panel("Недели месяца",table(["Период выпуска","К внутренней практике","Назначение мастера","Расторжения","Чек на выходе"],rows)));
 }
 function sourceLink(k) {
   const spec = reports[k], link = el("a","link",k === "exams" ? "Открыть сводку экзаменов Омска в Google ↗" : "Открыть исходный отчёт ↗");
