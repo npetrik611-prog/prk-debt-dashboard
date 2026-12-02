@@ -252,7 +252,9 @@ function sourceLink(k) {
   return link;
 }
 function detail(root,k) {
-  const r = getRecord(k);
+  let r = getRecord(k);
+  if (k === "check") r = db[sel]?.finals.check;
+  if (k === "cancel" && period !== "month" && r?.basis === "mtd") r = null;
   root.append(head(reports[k].title));
   if (k === "exams") passDetail(root);
   if (k === "norm") normDetail(root,r);
