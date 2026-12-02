@@ -152,7 +152,8 @@ function metricList(rows) {
   for (const [label,value,hint,tone] of rows) {
     const row = el("div","metricrow " + (tone || ""));
     const title = el("dt","",label);
-    if (hint) title.append(el("small","explain",hint));
+    if (hint instanceof Node) title.append(hint);
+    else if (hint) title.append(el("small","explain",hint));
     row.append(title,el("dd","",value)); list.append(row);
   }
   return list;
@@ -215,10 +216,16 @@ function overview(root) {
   const cards = el("div","cards"); cards.append(...["time","cancel","check"].map(cityCard)); root.append(cards);
   root.append(passOverview());
 }
-function sourceLink(k) {
-  const spec = reports[k], link = el("a","link",k === "exams" ? "Открыть городской отчёт по экзаменам ↗" : "Открыть исходный отчёт ↗");
+function sheetLink(k,label,range) {
+  const spec = reports[k], link = el("a","",label);
   link.href = "https://docs.google.com/spreadsheets/d/" + spec.id + "/edit#gid=" + (city[k] ?? spec.gid);
+  if (range) link.href += "&range=" + encodeURIComponent(range);
   link.target = "_blank"; link.rel = "noopener noreferrer";
+  return link;
+}
+function sourceLink(k) {
+  const link = sheetLink(k,k === "exams" ? "Открыть городской отчёт по экзаменам ↗" : "Открыть исходный отчёт ↗");
+  link.className = "link";
   return link;
 }
 function detail(root,k) {
@@ -239,13 +246,71 @@ function waitingRecord() {
     : [data.weeks[period]?.time];
   return rows.find(r => has(r?.waitingEligible)) || null;
 }
+// Row references from the two existing city reports, checked against the queue for this issue.
+// The public site only stores sheet positions and aggregate counts.
+const queueSheetRows = {
+  "2026-11-29": {
+    omsk:   {total:73, inEither:36, timeTotal:47, time:"55-57 59-60 62-63 65-66 68-71 77-80 82-83 87 89 91-92 97 100", normTotal:52, norm:"6-7 10 12 22-24 33 40 47-48 53"},
+    tyumen: {total:58, inEither:24, timeTotal:37, time:"40 42-44 46-49 52-53 56 58-62 64 67-70 72-73", normTotal:27, norm:"18 24-25 30"},
+    spb:    {total:39, inEither:31, timeTotal:63, time:"47 49 53-56 58-60 62 64-67 69 72-74 76-77 80 82 84 90-95 100 104", normTotal:6, norm:""},
+    sochi:  {total:7,  inEither:5, timeTotal:28, time:"53-54 67-68", normTotal:22, norm:"27"},
+    ekb:    {total:14, inEither:13, timeTotal:66, time:"44 46 49 52 54 66 69 72-73 77 94", normTotal:30, norm:"11 14 18-19 24 27 30 32"}
+  }
+};
+function sheetRowGroups(groups) {
+  return groups ? groups.split(" ").map(group => {
+    const [first,last = first] = group.split("-").map(Number);
+    return {first,last};
+  }) : [];
+}
+function sheetRowLinks(k,groups) {
+  const links = document.createDocumentFragment(), column = k === "norm" ? "C" : "A";
+  groups.forEach(({first,last},i) => {
+    if (i) links.append(", ");
+    const label = first === last ? String(first) : first + "–" + last;
+    links.append(sheetLink(k,label,column + first + ":" + column + last));
+  });
+  return links;
+}
+function queueSheetHint(record,day) {
+  const note = el("div","explain");
+  note.append("Очередь по данным АШК на " + short(day) + ". Единого сигнала со всеми этими учениками в городских таблицах нет.");
+  const info = el("details");
+  info.append(el("summary","","Где посмотреть фамилии"));
+  const verified = queueSheetRows[day]?.[cityKey];
+  const timeRows = sheetRowGroups(verified?.time), normRows = sheetRowGroups(verified?.norm);
+  const count = groups => groups.reduce((n,g) => n + g.last - g.first + 1,0);
+  const latest = Object.values(db).flatMap(m => Object.values(m.weeks))
+    .flatMap(w => [w.norm?.asOf || w.norm?.end,w.time?.waitingAsOf || w.time?.end]).filter(Boolean).sort().pop();
+  const showRows = latest === day && verified?.total === record.waitingEligible && count(timeRows) === record.waitingOverdue;
+  const time = el("p"), norm = el("p");
+  time.append(sheetLink("time","«СРОКИ для Директора»")," → «" + city.name + "» → «Мастер должен быть, но не назначен». ");
+  norm.append(sheetLink("norm","«Норма занятий»")," → «" + city.name + "» → столбец «Сигнал» → «Нет мастера». ");
+  if (showRows) {
+    note.append(" По фамилиям в двух списках видно " + verified.inEither + " из " + verified.total + " чел.");
+    info.append(el("p","","Ссылки на строки относятся к срезу на " + day.split("-").reverse().join(".") + " и исходному порядку строк в таблицах."));
+    time.append("Из " + verified.timeTotal + " в этом списке к очереди относятся " + count(timeRows) + ". ФИО в строках ",sheetRowLinks("time",timeRows),".");
+    norm.append("Из " + verified.normTotal + " с таким сигналом к очереди относятся " + count(normRows) + ".");
+    if (normRows.length) norm.append(" ФИО в строках ",sheetRowLinks("norm",normRows),".");
+  } else {
+    time.append("Здесь видна часть очереди с просроченным назначением. В списке также есть ученики с другими условиями назначения.");
+    norm.append("Здесь только ученики, попавшие в недельный список задач. В обеих таблицах сверь дату среза с выбранным периодом.");
+  }
+  info.append(time,norm); note.append(info);
+  return note;
+}
 function waitingRow() {
   const r = waitingRecord();
   const day = r?.waitingAsOf || r?.asOf || r?.end;
   const unverified = r?.waitingUnverified > 0 ? " Ещё у " + format(r.waitingUnverified," чел.") + " нужно подтвердить ШК." : "";
   const overdue = has(r?.waitingOverdue) ? " Из них " + format(r.waitingOverdue," чел.") + " в списке просроченного назначения." : "";
-  return ["Готовы к вождению и ждут назначения мастера",format(r?.waitingEligible," чел."),
-    "ШК есть, долга по договору нет. Договор действующий, обучение без приостановки, ученик готов к вождению. Предварительные договоры исключены. Мастера, занятий и записи вперёд нет." + overdue + (day ? " Срез на " + short(day) + "." : "") + unverified];
+  let hint = "ШК есть, долга по договору нет. Договор действующий, обучение без приостановки, ученик готов к вождению. Предварительные договоры исключены. Мастера, занятий и записи вперёд нет." + overdue + unverified;
+  if (day) {
+    const guide = queueSheetHint(r,day);
+    guide.prepend(el("span","explain",hint));
+    hint = guide;
+  }
+  return ["Готовы к вождению и ждут назначения мастера",format(r?.waitingEligible," чел."),hint];
 }
 function normDetail(root,r) {
   const exams = selectedExams(r);
@@ -270,16 +335,18 @@ function normDetail(root,r) {
   const target2 = has(r.target) ? format(r.target," зан.") : "итоговой нормы";
   const rows = [
     waitingRow(),
-    ["Перерыв в вождении 14–30 дней",format(r.absent," чел."),"Мастер назначен. До первой попытки внутренней практики ученик перестал ездить и следующего занятия в расписании нет."],
-    ["Допущены к внутреннему экзамену раньше нормы",format(r.early," чел."),"В АШК есть допуск или попытка внутренней теории. Ученик ещё не выходил на внутреннюю практику и набрал меньше " + target1 + "."],
-    ["РУЛИ · отстают по занятиям или нет следующей записи",format(r.ruliIdle," чел."),"Ученик отстаёт от графика вождения по тарифу РУЛИ или у него нет записи на следующее занятие."],
-    ["После несдачи не купили допзанятие",format(r.extra," чел."),"С последней несдачи внутренней практики прошло 7–14 дней. Допзанятие после неё не куплено."],
-    ["Не хватает занятий перед ГИБДД",format(r.beforeG," чел."),"За последние 14 дней сдали внутреннюю практику. Выкатанных и оставшихся занятий вместе меньше " + target2 + ", после экзамена доп не куплен."],
+    ["Перерыв в вождении 14–30 дней",format(r.absent," чел."),"Сигнал в таблице «Пропал». Мастер назначен. До первой попытки внутренней практики ученик перестал ездить и следующего занятия в расписании нет."],
+    ["Допущены к внутреннему экзамену раньше нормы",format(r.early," чел."),"Сигнал в таблице «Раньше нормы». В АШК есть допуск или попытка внутренней теории. Ученик ещё не выходил на внутреннюю практику и набрал меньше " + target1 + "."],
+    ["РУЛИ · отстают по занятиям или нет следующей записи",format(r.ruliIdle," чел."),"Сигнал в таблице «РУЛИ не ездит». Ученик отстаёт от графика вождения по тарифу РУЛИ или у него нет записи на следующее занятие."],
+    ["После несдачи не купили допзанятие",format(r.extra," чел."),"Сигнал в таблице «Не сдал, нет допа». С последней несдачи внутренней практики прошло 7–14 дней. Допзанятие после неё не куплено."],
+    ["Не хватает занятий перед ГИБДД",format(r.beforeG," чел."),"Сигнал в таблице «Перед ГИБДД». За последние 14 дней сдали внутреннюю практику. Выкатанных и оставшихся занятий вместе меньше " + target2 + ", после экзамена доп не куплен."],
     ["Выполнили норму своего этапа",format(r.done," чел."),"При проверке списка эти ученики уже достигли нормы. Отдельная задача директору по ним снята.",has(r.done) ? "good" : ""]
   ];
   const grid = el("div","detail-grid");
   const signalsDate = r.asOf || r.end;
-  grid.append(panel("Что требует внимания директора",metricList(rows),"Срез на " + short(signalsDate) + ". В списке нормы у ученика есть повод для действия и недобор до нормы его этапа. Указана основная причина. Ожидание мастера берём из отчёта по срокам."));
+  const attention = panel("Что требует внимания директора",metricList(rows),"Срез на " + short(signalsDate) + ". Чтобы найти фамилии, открой лист города за ту же дату и выбери указанный сигнал в столбце B. Фамилии — в столбце C «Ученик».");
+  attention.querySelector(".caption").append(" ",sheetLink("norm","Открыть лист «" + city.name + "»","B5:C5"));
+  grid.append(attention);
   if (cityKey !== "spb") grid.append(panel("Тариф РУЛИ",metricList([
     ["Учеников РУЛИ",format(r.ruliCount," чел.")],
     ["Мастера назначили на следующий день",format(r.onTime,"%"),"Доля учеников РУЛИ по исходному отчёту."],
