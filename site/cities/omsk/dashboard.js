@@ -253,78 +253,14 @@ function waitingRecord() {
     : [data.weeks[period]?.time];
   return rows.find(r => has(r?.waitingEligible)) || null;
 }
-// Row references from the two existing city reports, checked against the queue for this issue.
-// The public site only stores sheet positions and aggregate counts.
-const queueSheetRows = {
-  "2026-11-29": {
-    omsk:   {total:73, inEither:36, timeTotal:47, time:"55-57 59-60 62-63 65-66 68-71 77-80 82-83 87 89 91-92 97 100", normTotal:52, norm:"6-7 10 12 22-24 33 40 47-48 53"},
-    spb:    {total:39, inEither:31, timeTotal:63, time:"47 49 53-56 58-60 62 64-67 69 72-74 76-77 80 82 84 90-95 100 104", normTotal:6, norm:""},
-    sochi:  {total:7,  inEither:5, timeTotal:28, time:"53-54 67-68", normTotal:22, norm:"27"},
-    ekb:    {total:14, inEither:13, timeTotal:66, time:"44 46 49 52 54 66 69 72-73 77 94", normTotal:30, norm:"11 14 18-19 24 27 30 32"}
-  }
-};
-function sheetRowGroups(groups) {
-  return groups ? groups.split(" ").map(group => {
-    const [first,last = first] = group.split("-").map(Number);
-    return {first,last};
-  }) : [];
-}
-function sheetRowLinks(k,groups) {
-  const links = document.createDocumentFragment(), column = k === "norm" ? "C" : "A";
-  groups.forEach(({first,last},i) => {
-    if (i) links.append(", ");
-    const label = first === last ? String(first) : first + "–" + last;
-    links.append(sheetLink(k,label,column + first + ":" + column + last));
-  });
-  return links;
-}
-function queueSheetHint(record,day) {
-  const note = el("div","explain");
-  if (cityKey === "tyumen") {
-    note.append("На " + short(day) + " эти ученики готовы к вождению и ждут первого мастера. Источник — АШК.");
-    if (has(record.waitingOverdue)) {
-      note.append(" Из них " + record.waitingOverdue + " в списке ",
-        sheetLink("time","«Мастер должен быть, но не назначен» на листе «Тюмень»"),".");
-    }
-    return note;
-  }
-  note.append("Очередь по данным АШК на " + short(day) + ". Единого сигнала со всеми этими учениками в городских таблицах нет.");
-  const info = el("details");
-  info.append(el("summary","","Где посмотреть фамилии"));
-  const verified = queueSheetRows[day]?.[cityKey];
-  const timeRows = sheetRowGroups(verified?.time), normRows = sheetRowGroups(verified?.norm);
-  const count = groups => groups.reduce((n,g) => n + g.last - g.first + 1,0);
-  const latest = Object.values(db).flatMap(m => Object.values(m.weeks))
-    .flatMap(w => [w.norm?.asOf || w.norm?.end,w.time?.waitingAsOf || w.time?.end]).filter(Boolean).sort().pop();
-  const showRows = latest === day && verified?.total === record.waitingEligible && count(timeRows) === record.waitingOverdue;
-  const time = el("p"), norm = el("p");
-  time.append(sheetLink("time","«СРОКИ для Директора»")," → «" + city.name + "» → «Мастер должен быть, но не назначен». ");
-  norm.append(sheetLink("norm","«Норма занятий»")," → «" + city.name + "» → столбец «Сигнал» → «Нет мастера». ");
-  if (showRows) {
-    note.append(" По фамилиям в двух списках видно " + verified.inEither + " из " + verified.total + " чел.");
-    info.append(el("p","","Ссылки на строки относятся к срезу на " + day.split("-").reverse().join(".") + " и исходному порядку строк в таблицах."));
-    time.append("Из " + verified.timeTotal + " в этом списке к очереди относятся " + count(timeRows) + ". ФИО в строках ",sheetRowLinks("time",timeRows),".");
-    norm.append("Из " + verified.normTotal + " с таким сигналом к очереди относятся " + count(normRows) + ".");
-    if (normRows.length) norm.append(" ФИО в строках ",sheetRowLinks("norm",normRows),".");
-  } else {
-    time.append("Здесь видна часть очереди с просроченным назначением. В списке также есть ученики с другими условиями назначения.");
-    norm.append("Здесь только ученики, попавшие в недельный список задач. В обеих таблицах сверь дату среза с выбранным периодом.");
-  }
-  info.append(time,norm); note.append(info);
-  return note;
-}
 function waitingRow() {
   const r = waitingRecord();
   const day = r?.waitingAsOf || r?.asOf || r?.end;
-  const unverified = r?.waitingUnverified > 0 ? " Ещё у " + format(r.waitingUnverified," чел.") + " нужно подтвердить ШК." : "";
-  const overdue = has(r?.waitingOverdue) ? " Из них " + format(r.waitingOverdue," чел.") + " в списке просроченного назначения." : "";
-  let hint = "ШК есть, долга по договору нет. Договор действующий, обучение без приостановки, ученик готов к вождению. Предварительные договоры исключены. Мастера, занятий и записи вперёд нет." + overdue + unverified;
-  if (day) {
-    const guide = queueSheetHint(r,day);
-    if (guide.querySelector("details")) guide.prepend(el("span","explain",hint));
-    hint = guide;
-  }
-  return ["Готовы к вождению и ждут назначения мастера",format(r?.waitingEligible," чел."),hint];
+  const notes = ["Ученики с медсправкой и без долга ждут первого назначения мастера."];
+  if (day) notes.push("Данные АШК на " + short(day) + ".");
+  if (has(r?.waitingOverdue)) notes.push("Срок назначения прошёл у " + format(r.waitingOverdue," чел.") + ".");
+  if (r?.waitingUnverified > 0) notes.push("Ещё у " + format(r.waitingUnverified," чел.") + " нужно подтвердить ШК.");
+  return ["Готовы к вождению и ждут назначения мастера",format(r?.waitingEligible," чел."),notes.join(" ")];
 }
 function normDetail(root,r) {
   const exams = selectedExams(r);
