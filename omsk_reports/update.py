@@ -91,8 +91,6 @@ def put(db, report, end, values, start=None, **extra):
     d = db.setdefault(k, {"finals": {}, "weeks": {}})
     if not start and (end != last(k) or end >= TODAY):
         raise ValueError("Календарный месяц ещё не завершён")
-    if start and set(d["finals"]) == set(IDS):
-        return
     bucket = d["weeks"].setdefault(str(end), {}) if start else d["finals"]
     if set(values) - set(FIELDS[report].split()):
         raise ValueError("Неизвестный показатель")
@@ -117,7 +115,6 @@ def put(db, report, end, values, start=None, **extra):
     if set(d["finals"]) == set(IDS):
         for issue in d["weeks"].values():
             retain_waiting(d["finals"]["time"], issue.get("time", {}), last(k))
-        d["weeks"] = {}
 
 
 def getrows(key, sheet, area, spreadsheet_id=None):
@@ -219,7 +216,7 @@ def waiting_release(db, r):
     m = str(end)[:7]
     archive = db.setdefault(m, {"finals": {}, "weeks": {}})
     previous = archive["weeks"].get(str(end), {}).get("time", {}).get("waitingAsOf", "")
-    if len(archive["finals"]) != len(IDS) and previous <= str(as_of):
+    if previous <= str(as_of):
         put(db, "time", end, counts, start, waitingAsOf=str(as_of))
     if "time" in archive["finals"]:
         retain_waiting(archive["finals"]["time"], {**counts, "waitingAsOf": str(as_of)}, last(m))
@@ -296,6 +293,9 @@ def finance_period(db, report, end, values, fields):
     data.setdefault("partial", {})[report] = dict(
         values, start=str(end.replace(day=1)), end=str(through), basis="mtd", observed=not bool(cutoff))
     if report == "cancel" and cutoff and (through.weekday() == 6 or through == end):
+        stored = data.get("weeks", {}).get(str(through), {}).get(report)
+        if stored and stored.get("basis") != "mtd":
+            return
         start = max(end.replace(day=1), through - through.weekday()*DAY)
         put(db, report, through, values, start, basis="mtd")
 
@@ -496,6 +496,8 @@ def release(db, rows, city_key="omsk"):
                 raise ValueError("Проверить суммы и долю расторжений")
         start = date.fromisoformat(r["start"]) if r.get("start") else None
         put(db,key,date.fromisoformat(r["end"]),vals,start)
+        if key == "cancel" and start:
+            db[r["end"][:7]]["weeks"][r["end"]][key].pop("basis",None)
 
 
 def exam_grid_rows(grid, year, city):
