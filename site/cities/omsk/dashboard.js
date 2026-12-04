@@ -200,7 +200,7 @@ function examTiles(r,k) {
   wrap.append(tile("Дошли до итоговой нормы",format(share,"%"),note,"",k));
   return wrap;
 }
-function cityCard(k,r,month,selectedPeriod) {
+function cityCard(k,r,month,selectedPeriod,periodText = dateLabel(r)) {
   const spec = reports[k];
   const c = el("button","card " + (k === "cancel" ? cancelTone(r) : ""));
   const top = el("span","cardhead",spec.title); top.append(el("span","go","↗"));
@@ -211,26 +211,51 @@ function cityCard(k,r,month,selectedPeriod) {
   c.append(top,el("span","value" + (has(v) ? "" : " missing"),format(v,spec.unit)),el("span","what",info.join(" · ")));
   const change = changeLabel(k,r);
   if (change) c.append(el("span","delta",change));
-  c.append(el("span","date",dateLabel(r))); c.onclick = () => choose({month,period:selectedPeriod,tab:k});
+  c.append(el("span","date",periodText)); c.onclick = () => choose({month,period:selectedPeriod,tab:k});
   return c;
+}
+function overviewCancellation(week) {
+  const weekly = db[sel]?.weeks[week]?.cancel;
+  if (weekly && weekly.basis !== "mtd") return {record:weekly,month:sel,period:week};
+  // Keep the link with its record. A cumulative snapshot can also live in the weekly archive.
+  for (const month of Object.keys(db).filter(m => m <= sel).sort().reverse()) {
+    const records = [{record:monthFinance("cancel",month),month,period:"month"}];
+    for (const [end,issue] of Object.entries(db[month].weeks)) {
+      if (issue.cancel) records.push({record:issue.cancel,month,period:end});
+    }
+    const latest = records.filter(({record}) => record && (period === "month" || record.end <= period))
+      .sort((a,b) => b.record.end.localeCompare(a.record.end))[0];
+    if (latest) return latest;
+  }
+  return null;
 }
 function overview(root) {
   const weeks = db[sel]?.weeks || {};
   const week = period !== "month" ? period : Object.keys(weeks).sort().reverse().find(end =>
     ["norm","time","cancel"].some(k => weeks[end][k]?.start && weeks[end][k]?.basis !== "mtd"));
   const issue = weeks[week] || {};
-  root.append(head("Еженедельные отчёты",week ? periodLabel(week,issue) : "За выбранный месяц недельного выпуска нет"));
+  const cancellation = overviewCancellation(week);
+  const record = cancellation?.record;
+  const monthlyCancellation = record && (!record.start || record.basis === "mtd");
+  const earlier = record && (cancellation.month < sel || (period !== "month" && record.end < period));
+  const coverage = record && (record.start ? dateLabel(record) + "." + record.end.slice(0,4) : "Итог месяца · " + monthName(cancellation.month));
+  const cancelCard = cityCard("cancel",record,cancellation?.month || sel,cancellation?.period || week,
+    record ? (earlier ? "Последние данные · " : "") + coverage : dateLabel(record));
+  const differentWeek = record && !monthlyCancellation && record.end !== week;
+  root.append(head("Еженедельные отчёты",week ? (differentWeek ? "Норма и сроки · " : "") + periodLabel(week,issue) : "За выбранный месяц недельного выпуска нет"));
   const r = issue.norm;
   const normPanel = panel("Норма занятий",examTiles(r,"norm"),examPeriod(r) + " · среднее количество выкатанных занятий (основное вождение и допзанятия)");
   const open = el("button","periodbtn","Открыть отчёт ↗"); open.onclick = () => choose({month:sel,period:week,tab:"norm"});
   for (const tile of normPanel.querySelectorAll("button")) tile.onclick = open.onclick;
   normPanel.querySelector("h3").append(open); root.append(normPanel);
   const cards = el("div","cards");
-  for (const k of ["time","cancel"]) cards.append(cityCard(k,issue[k]?.basis === "mtd" ? null : issue[k],sel,week));
+  cards.append(cityCard("time",issue.time?.basis === "mtd" ? null : issue.time,sel,week));
+  if (!monthlyCancellation) cards.append(cancelCard);
   root.append(cards);
   const month = sel === current ? prevMonth(sel) : sel;
-  root.append(head("Ежемесячные отчёты",monthName(month) + " · до 5-го числа следующего месяца"));
+  root.append(head("Ежемесячные отчёты",(monthlyCancellation ? "Средний чек и сроки · " : "") + monthName(month) + " · до 5-го числа следующего месяца"));
   const monthly = el("div","cards");
+  if (monthlyCancellation) monthly.append(cancelCard);
   monthly.append(cityCard("check",db[month]?.finals.check,month,"month"));
   const duration = db[month]?.drivingDurations || db[month]?.finals.time;
   const times = el("button","card");
@@ -254,7 +279,6 @@ function sourceLink(k) {
 function detail(root,k) {
   let r = getRecord(k);
   if (k === "check") r = db[sel]?.finals.check;
-  if (k === "cancel" && period !== "month" && r?.basis === "mtd") r = null;
   root.append(head(reports[k].title, reports[k].cadence));
   if (k === "exams") passDetail(root);
   if (k === "norm") normDetail(root,r);
