@@ -70,27 +70,27 @@ details li{margin:6px 0}
 @media(max-width:1100px){.cities{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div+div{border-top:1px solid #57452D;margin-top:16px;padding-top:14px}.hero>div:nth-child(2){border-left:0;margin-left:0;padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){main{padding-block:12px 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.hero{grid-template-columns:1fr}.hero>div+div{border-left:0;border-top:1px solid #57452D;margin:14px 0 0;padding:14px 0 0}.cities{grid-template-columns:1fr 1fr}.big{font-size:34px}h1{font-size:22px}.mast .lbl{display:none}table{min-width:720px}}
-.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,265px);align-items:start;gap:14px}
-.history{padding:15px 17px;border-left:3px solid var(--accd)}
-.history h2{margin:0 0 8px;font-size:15px}.history h2:before{display:none}
-.history .amount{font-size:24px;font-weight:600;white-space:nowrap}
-.history p{margin:2px 0;color:var(--muted);font-size:12px}
-.history .all{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-.history .all strong{color:var(--acc)}
-.history details{margin-top:8px;padding:5px 0;background:none;border:0}
-.history dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:6px 0}
-.history dd{margin:0;text-align:right;color:var(--ink)}
+.campaign{border:1px solid #59472c;border-top:3px solid var(--acc);border-radius:9px;background:var(--paper);padding:clamp(16px,2.2vw,30px);margin:18px 0}
+.campaign h2{margin:0 0 4px;font-size:clamp(16px,1.4vw,20px)}.campaign h2:before{display:none}
+.campaign-total{display:block;color:var(--acc);font-weight:600;font-size:clamp(36px,6.4vw,84px);line-height:1.13;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.campaign-period{margin:4px 0 18px;color:var(--muted)}
+.periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.periods article{border-top:1px solid var(--line);padding-top:12px;min-width:0}
+.periods h3{margin:0 0 4px;color:var(--muted);font-size:14px}
+.periods strong{font-size:clamp(20px,2vw,28px);font-weight:600}
+.periods details{margin:5px 0 0;padding:0;background:none;border:0;font-size:13px}
+.periods dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;max-width:380px}
+.periods dd{margin:0;text-align:right}.periods p{margin:4px 0;color:var(--muted)}
 .roz-link{display:inline-block;margin-top:10px;color:var(--acc);font-size:12px;text-underline-offset:3px}
 .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
 .hero>div{min-width:0}.hero>div+div{padding-left:12px;margin-left:12px}
 .src .srow{flex-wrap:wrap;gap:2px 10px}.big{font-size:clamp(30px,2.7vw,44px)}
 @media(max-width:1250px){.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div+div{border-top:1px solid #57452D;margin-top:12px;padding-top:12px}.hero>div:nth-child(2){border-left:0;margin-left:0;padding-left:0}}
-@media(max-width:850px){.overview{grid-template-columns:1fr}.history{width:100%}}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.hero>div+div{margin-left:0;padding-left:0}.cities{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 </style>
 <aside id="freshness" style="padding:12px 20px;background:#2A2112;color:#FFD57F;font:15px/1.5 'Segoe UI',sans-serif" role="status"></aside>
 <script>
-(()=>{const dataDay='2026-12-03';function check(){
+(()=>{const dataDay='2026-12-06';function check(){
 const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Omsk',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
 const yesterday=new Date(Date.UTC(+p.year,+p.month-1,+p.day)-86400000).toISOString().slice(0,10);
 const el=document.getElementById('freshness');
@@ -103,9 +103,14 @@ else{el.textContent='Последний полный день данных: '+da
 <h1>План и факт <span>сбора долга</span></h1>
 <p class="sub" id="sub"></p>
 
+<section class="campaign" aria-labelledby="campaignTitle">
+ <h2 id="campaignTitle">Собрано за весь период</h2>
+ <strong class="campaign-total" id="allTotal"></strong>
+ <p class="campaign-period" id="allLabel"></p>
+ <div class="periods" id="periodBreakdown"></div>
+</section>
 <div class="tabs" id="tabs"></div>
 
-<div class="overview">
 <section class="hero">
  <div>
   <div class="k" id="heroK"></div>
@@ -120,14 +125,7 @@ else{el.textContent='Последний полный день данных: '+da
   <p class="note">Все деньги — от учеников, которые больше месяца не платили и снова начали (правило ИА). «Из списков» — ученик есть в рабочей таблице. Это само по себе не подтверждает оплату после звонка менеджера. «Вернулись сами» — в списках его нет.</p>
  </div>
 </section>
-<aside class="panel history" aria-label="Сводка с 17 ноября">
- <h2>17–30 ноября</h2>
- <strong class="amount" id="novTotal"></strong>
- <p id="novPlan"></p>
- <details><summary>По городам и источникам</summary><dl id="novCities"></dl></details>
- <div class="all"><p id="allLabel"></p><strong class="amount" id="allTotal"></strong></div>
-</aside>
-</div>
+
 
 
 <h2>Города</h2>
@@ -140,7 +138,7 @@ else{el.textContent='Последний полный день данных: '+da
 
 <section id="workSnapshot">
 <h2>Работа менеджеров</h2>
-<p class="sub" id="worknote">Списки на 4 декабря. Под числом обработанных строк показано изменение числа строк с результатом с 1 декабря. Долг взят из исходных списков. В колонке оплат — подтверждённые поступления за 1–3 декабря.</p>
+<p class="sub" id="worknote">Списки на 7 декабря. Под числом обработанных строк показано изменение числа строк с результатом с 1 декабря. Долг взят из исходных списков. В колонке оплат — подтверждённые поступления за 1–6 декабря.</p>
 <div class="panel wrap">
  <table id="funnel"></table>
  <div class="keys" id="skeys"></div>
@@ -164,7 +162,7 @@ else{el.textContent='Последний полный день данных: '+da
 </main>
 <script>
 const D = {
- dataDate:'2026-12-03', updated:'04.12.2026 в 09:49',
+ dataDate:'2026-12-06', updated:'07.12.2026 в 09:13',
  cities:['Омск','Тюмень','Сочи','Санкт-Петербург','Екатеринбург'],
  stages:[
   {name:'Этап 1',to:'до 30.11',from:'2026-11-17',end:'2026-11-30',plan:{'Омск':2000000,'Тюмень':170000,'Сочи':330000,'Санкт-Петербург':150000,'Екатеринбург':640000}},
@@ -172,7 +170,7 @@ const D = {
   {name:'Этап 3',to:'до 30.12',from:'2026-12-16',end:'2026-12-30',plan:{'Омск':2000000,'Тюмень':170000,'Сочи':330000,'Санкт-Петербург':150000,'Екатеринбург':640000}}
  ],
  // факт по дням: {дата: {город: [из списков, вернулись сами]}}
- fact:{"2026-11-17":{"Омск":[1300,24450],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,14900]},"2026-11-18":{"Омск":[0,8000],"Тюмень":[27294,0],"Сочи":[23000,0],"Санкт-Петербург":[25000,0],"Екатеринбург":[0,0]},"2026-11-19":{"Омск":[0,17100],"Тюмень":[10633,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[7350,0]},"2026-11-20":{"Омск":[43000,13900],"Тюмень":[38216,0],"Сочи":[10000,0],"Санкт-Петербург":[22250,0],"Екатеринбург":[1300,0]},"2026-11-21":{"Омск":[11450,19500],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[6000,0]},"2026-11-22":{"Омск":[30700,0],"Тюмень":[0,0],"Сочи":[14450,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-23":{"Омск":[6000,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[30000,0],"Екатеринбург":[10300,0]},"2026-11-24":{"Омск":[11300,0],"Тюмень":[22300,0],"Сочи":[0,0],"Санкт-Петербург":[40000,0],"Екатеринбург":[14800,0]},"2026-11-25":{"Омск":[10300,21450],"Тюмень":[38150,10633],"Сочи":[16000,0],"Санкт-Петербург":[10000,0],"Екатеринбург":[18000,0]},"2026-11-26":{"Омск":[7300,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[21450,0]},"2026-11-27":{"Омск":[25525,45175],"Тюмень":[13934,0],"Сочи":[0,0],"Санкт-Петербург":[50000,0],"Екатеринбург":[25250,0]},"2026-11-28":{"Омск":[24800,0],"Тюмень":[45934,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-29":{"Омск":[2600,4500],"Тюмень":[0,0],"Сочи":[15000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-30":{"Омск":[21900,0],"Тюмень":[40202,0],"Сочи":[0,0],"Санкт-Петербург":[136000,0],"Екатеринбург":[27900,0]},"2026-12-01":{"Омск":[14450,26675],"Тюмень":[21900,0],"Сочи":[10700,10000],"Санкт-Петербург":[39300,0],"Екатеринбург":[0,0]},"2026-12-02":{"Омск":[8600,18950],"Тюмень":[0,7500],"Сочи":[0,0],"Санкт-Петербург":[33500,0],"Екатеринбург":[2500,0]},"2026-12-03":{"Омск":[11200,18475],"Тюмень":[0,0],"Сочи":[72000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]}}, work:{},
+ fact:{"2026-11-17":{"Омск":[1300,24450],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,14900]},"2026-11-18":{"Омск":[0,8000],"Тюмень":[27294,0],"Сочи":[23000,0],"Санкт-Петербург":[25000,0],"Екатеринбург":[0,0]},"2026-11-19":{"Омск":[0,17100],"Тюмень":[10633,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[7350,0]},"2026-11-20":{"Омск":[43000,13900],"Тюмень":[38216,0],"Сочи":[10000,0],"Санкт-Петербург":[22250,0],"Екатеринбург":[1300,0]},"2026-11-21":{"Омск":[11450,19500],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[6000,0]},"2026-11-22":{"Омск":[30700,0],"Тюмень":[0,0],"Сочи":[14450,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-23":{"Омск":[6000,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[30000,0],"Екатеринбург":[10300,0]},"2026-11-24":{"Омск":[11300,0],"Тюмень":[22300,0],"Сочи":[0,0],"Санкт-Петербург":[40000,0],"Екатеринбург":[14800,0]},"2026-11-25":{"Омск":[10300,21450],"Тюмень":[38150,10633],"Сочи":[16000,0],"Санкт-Петербург":[10000,0],"Екатеринбург":[18000,0]},"2026-11-26":{"Омск":[7300,0],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[21450,0]},"2026-11-27":{"Омск":[25525,45175],"Тюмень":[13934,0],"Сочи":[0,0],"Санкт-Петербург":[50000,0],"Екатеринбург":[25250,0]},"2026-11-28":{"Омск":[24800,0],"Тюмень":[45934,0],"Сочи":[0,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-29":{"Омск":[2600,4500],"Тюмень":[0,0],"Сочи":[15000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-11-30":{"Омск":[21900,0],"Тюмень":[40202,0],"Сочи":[0,0],"Санкт-Петербург":[136000,0],"Екатеринбург":[27900,0]},"2026-12-01":{"Омск":[14450,26675],"Тюмень":[21900,0],"Сочи":[10700,10000],"Санкт-Петербург":[39300,0],"Екатеринбург":[0,0]},"2026-12-02":{"Омск":[8600,18950],"Тюмень":[0,7500],"Сочи":[0,0],"Санкт-Петербург":[33500,0],"Екатеринбург":[2500,0]},"2026-12-03":{"Омск":[11200,18475],"Тюмень":[0,0],"Сочи":[72000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]},"2026-12-04":{"Омск":[13600,4000],"Тюмень":[0,0],"Сочи":[0,0],"Санкт-Петербург":[12250,0],"Екатеринбург":[9850,0]},"2026-12-05":{"Омск":[12600,0],"Тюмень":[0,9300],"Сочи":[7000,0],"Санкт-Петербург":[1600,0],"Екатеринбург":[0,0]},"2026-12-06":{"Омск":[26100,0],"Тюмень":[0,0],"Сочи":[20000,0],"Санкт-Петербург":[0,0],"Екатеринбург":[0,0]}}, work:{},
  mgr:{},
  stNames:['Не обработан','Не берёт трубку','Ждём оплату','Частично оплатил','Оплатил','Отказ от оплаты','Проверка РОЗ','Согласована пауза','Нет долга / отчислен','Результат уточнить'],
  stColors:['#4A434F','#8C8494','#FFB731','#C98A1E','#3FBF7F','#FF5A4E','#7FA7FF','#5D7A9E','#A07A5B','#A1A1AA']
@@ -187,14 +185,17 @@ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const currentStage=Math.max(1,D.stages.findLastIndex(s=>s.from<=D.dataDate));
 let cur=currentStage;
 function historySummary(){
- const november=stageCalc(D.stages[0]);
- document.getElementById('novTotal').textContent=rub(november.totF);
- document.getElementById('novPlan').textContent=pct(november.totF/november.plan)+' от плана '+rub(november.plan);
- const items=D.cities.map(c=>[c,november.c[c].f]);
- items.push(['Из списков',november.totL],['Вернулись сами',november.totO]);
- document.getElementById('novCities').innerHTML=items.map(([label,amount])=>`<dt>${label}</dt><dd>${rub(amount)}</dd>`).join('');
- document.getElementById('allLabel').textContent='Всего с 17.11 по '+ddmm(D.dataDate);
- document.getElementById('allTotal').textContent=rub(D.stages.reduce((total,s)=>total+stageCalc(s).totF,0));
+ const results=D.stages.filter(s=>s.from<=D.dataDate).map(s=>({stage:s,result:stageCalc(s)}));
+ const dateLabel=d=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(dt(d));
+ document.getElementById('allTotal').textContent=rub(results.reduce((total,x)=>total+x.result.totF,0));
+ document.getElementById('allLabel').textContent=dateLabel(D.stages[0].from)+' — '+dateLabel(D.dataDate)+' '+D.dataDate.slice(0,4)+' · вся сеть';
+ document.getElementById('periodBreakdown').innerHTML=results.map(({stage,result})=>{
+  const end=stage.end<D.dataDate?stage.end:D.dataDate;
+  const period=(stage.from.slice(0,7)===end.slice(0,7)?Number(stage.from.slice(-2)):dateLabel(stage.from))+'–'+dateLabel(end);
+  const items=D.cities.map(c=>[c,result.c[c].f]);
+  items.push(['Из списков',result.totL],['Вернулись сами',result.totO]);
+  return `<article><h3>${period}</h3><strong>${rub(result.totF)}</strong><details><summary>По городам и источникам</summary><dl>${items.map(([label,amount])=>`<dt>${label}</dt><dd>${rub(amount)}</dd>`).join('')}</dl><p>${pct(result.totF/result.plan)} от плана этапа ${rub(result.plan)}</p></details></article>`;
+ }).join('');
 }
 function stageCalc(s){
  const len=days(s.from,s.end); const started=D.dataDate>=s.from;
@@ -278,11 +279,11 @@ function funnel(){
  document.querySelectorAll('#funnel tr.ct').forEach(tr=>tr.onclick=()=>{const open=tr.classList.toggle('open');tr.querySelector('strong').textContent=(open?'▾ ':'▸ ')+tr.dataset.c;document.querySelectorAll(`#funnel tr.mg[data-c="${tr.dataset.c}"]`).forEach(r=>r.hidden=!open)});
  document.getElementById('skeys').innerHTML='<span style="width:100%">На общей ссылке показаны итоги по городам без персональных данных.</span>'+D.stNames.map((n,i)=>`<span><i style="background:${D.stColors[i]}"></i>${n}</span>`).join('');
 }
-// Работа менеджеров: таблица должников на 04.12.2026. st — число учеников по статусам в порядке stNames.
-const W={"Омск":{"debt":11856728.76,"st":[5,345,54,0,3,58,3,14,134,42],"assigned":658,"mgr":[],"list":658,"mark":"","paid":0,"change":"+1 с 01.12"},"Тюмень":{"debt":7022187,"st":[38,171,116,12,22,58,0,6,0,0],"assigned":423,"mgr":[],"list":423,"mark":"","paid":21900,"change":"+77 с 01.12"},"Сочи":{"debt":6875401,"st":[7,89,38,10,17,101,5,10,0,0],"assigned":277,"mgr":[],"list":277,"mark":"","paid":82700,"change":"+2 с 01.12"},"Санкт-Петербург":{"debt":4069800,"st":[0,2,23,13,15,16,0,68,0,0],"assigned":0,"mgr":[],"list":137,"mark":"","paid":72800,"change":"без изменений с 01.12"},"Екатеринбург":{"debt":1609934,"st":[0,19,13,3,6,6,1,14,0,0],"assigned":61,"mgr":[],"list":62,"mark":"","paid":0,"change":"+1 с 01.12"}};
+// Работа менеджеров: таблица должников на 07.12.2026. st — число учеников по статусам в порядке stNames.
+const W={"Омск":{"debt":11856728.76,"st":[5,345,54,0,3,58,3,14,134,42],"assigned":658,"mgr":[],"list":658,"mark":"","paid":0,"change":"+1 с 01.12"},"Тюмень":{"debt":7022187,"st":[38,168,116,12,22,60,0,7,0,0],"assigned":423,"mgr":[],"list":423,"mark":"","paid":21900,"change":"+77 с 01.12"},"Сочи":{"debt":6875401,"st":[7,89,38,10,17,101,5,10,0,0],"assigned":277,"mgr":[],"list":277,"mark":"","paid":109700,"change":"+2 с 01.12"},"Санкт-Петербург":{"debt":4069800,"st":[0,2,23,13,15,16,0,68,0,0],"assigned":0,"mgr":[],"list":137,"mark":"","paid":86650,"change":"без изменений с 01.12"},"Екатеринбург":{"debt":1609934,"st":[0,19,13,3,6,6,1,14,0,0],"assigned":61,"mgr":[],"list":62,"mark":"","paid":0,"change":"+1 с 01.12"}};
 
 // Ученики без долга (Омск, Екб): в факт идёт любая оплата с 17.11, если с 17.10 по 16.11 оплат не было. [менеджер, учеников, обработано, оплатили р.]
-const N=[{"done":711,"note":"ученики без долга, назначенные менеджерам","c":"Омск","mgr":[],"list":1087,"paid":34250,"change":"+229 с 01.12"},{"done":118,"note":"лист «Екатеринбург — доп. группы»","c":"Екатеринбург","mgr":[],"list":118,"paid":2500,"change":"+11 с 01.12"}];
+const N=[{"done":792,"note":"ученики без долга, назначенные менеджерам","c":"Омск","mgr":[],"list":1168,"paid":86550,"change":"+310 с 01.12"},{"done":118,"note":"лист «Екатеринбург — доп. группы»","c":"Екатеринбург","mgr":[],"list":118,"paid":12350,"change":"+11 с 01.12"}];
 
 function noDebt(){
  let h=`<tr><th>Город / менеджер</th><th class="n">Учеников</th><th class="n">Обработано</th><th class="n">Оплатили за этап (АШК)</th></tr>`;
