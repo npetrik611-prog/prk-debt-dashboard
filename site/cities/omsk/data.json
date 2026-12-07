@@ -1359,11 +1359,11 @@
       },
       "check": {
         "end": "2026-11-30",
-        "entry": 34089,
-        "entryTotal": 3340765,
-        "exit": 60785,
-        "exitTotal": 5956965,
-        "n": 98,
+        "entry": 33846,
+        "entryTotal": 3587645,
+        "exit": 60986,
+        "exitTotal": 6464545,
+        "n": 106,
         "target": 59300
       }
     },
@@ -1393,8 +1393,8 @@
       "B": {
         "internalPractice": {
           "asOf": "2026-11-30",
-          "passed": 24,
-          "total": 155
+          "passed": 25,
+          "total": 156
         },
         "internalTheory": {
           "asOf": "2026-11-30",
@@ -1403,8 +1403,8 @@
         },
         "statePractice": {
           "asOf": "2026-11-30",
-          "passed": 27,
-          "total": 130
+          "passed": 29,
+          "total": 151
         },
         "stateTheory": {
           "asOf": "2026-11-30",
@@ -1437,8 +1437,8 @@
     },
     "updatedOn": {
       "cancel": "2026-12-01",
-      "check": "2026-12-02",
-      "exams": "2026-12-02",
+      "check": "2026-12-07",
+      "exams": "2026-12-07",
       "norm": "2026-12-02",
       "time": "2026-12-02"
     },
@@ -1604,11 +1604,11 @@
       "2026-11-29": {
         "check": {
           "end": "2026-11-29",
-          "entry": 30045,
-          "entryTotal": 751125,
-          "exit": 57823,
-          "exitTotal": 1445575,
-          "n": 25,
+          "entry": 30243,
+          "entryTotal": 998005,
+          "exit": 59187,
+          "exitTotal": 1953155,
+          "n": 33,
           "start": "2026-11-23",
           "target": 59300
         },

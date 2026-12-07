@@ -1095,11 +1095,11 @@
       },
       "check": {
         "end": "2026-11-30",
-        "entry": 51465,
-        "entryTotal": 1183700,
-        "exit": 71939,
-        "exitTotal": 1654600,
-        "n": 23
+        "entry": 50670,
+        "entryTotal": 1368100,
+        "exit": 71152,
+        "exitTotal": 1921100,
+        "n": 27
       }
     },
     "firstAttempts": {
@@ -1150,7 +1150,7 @@
     },
     "updatedOn": {
       "cancel": "2026-12-02",
-      "check": "2026-12-02",
+      "check": "2026-12-07",
       "exams": "2026-12-02",
       "norm": "2026-12-02",
       "time": "2026-12-02"
@@ -1215,11 +1215,11 @@
       "2026-11-08": {
         "check": {
           "end": "2026-11-08",
-          "entry": 54000,
-          "entryTotal": 108000,
-          "exit": 65250,
-          "exitTotal": 130500,
-          "n": 2,
+          "entry": 51167,
+          "entryTotal": 153500,
+          "exit": 61933,
+          "exitTotal": 185800,
+          "n": 3,
           "start": "2026-11-02"
         }
       },
@@ -1237,11 +1237,11 @@
       "2026-11-22": {
         "check": {
           "end": "2026-11-22",
-          "entry": 54125,
-          "entryTotal": 216500,
-          "exit": 75088,
-          "exitTotal": 300350,
-          "n": 4,
+          "entry": 51300,
+          "entryTotal": 256500,
+          "exit": 68570,
+          "exitTotal": 342850,
+          "n": 5,
           "start": "2026-11-16"
         },
         "norm": {
@@ -1293,11 +1293,11 @@
       "2026-11-29": {
         "check": {
           "end": "2026-11-29",
-          "entry": 53254,
-          "entryTotal": 692300,
-          "exit": 73515,
-          "exitTotal": 955700,
-          "n": 13,
+          "entry": 52747,
+          "entryTotal": 791200,
+          "exit": 74960,
+          "exitTotal": 1124400,
+          "n": 15,
           "start": "2026-11-23"
         },
         "norm": {
