@@ -22,17 +22,17 @@ h2 .tag{font-size:10px;font-weight:600;letter-spacing:1px;background:#2A2112;col
 .tabs button{font:inherit;font-size:12px;font-weight:600;color:var(--ink);background:var(--paper2);border:1px solid #4A434F;border-radius:6px;padding:8px 12px;cursor:pointer;text-align:left}
 .tabs button small{display:block;font-weight:400;color:var(--muted);font-size:11px}
 .tabs button.on{background:var(--acc);border-color:var(--acc);color:#15120D}.tabs button.on small{color:#3A2C10}
-.hero{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0;border:1px solid #5B4320;border-radius:9px;background:linear-gradient(120deg,#332413,#211A15 40%,#17151A 80%);padding:18px 22px}
-.hero>div+div{border-left:1px solid #57452D;padding-left:22px;margin-left:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px);border:1px solid #5B4320;border-radius:9px;background:linear-gradient(120deg,#332413,#211A15 40%,#17151A 80%);padding:18px 22px}
+.hero>div{min-width:0}.hero>div+div{border-left:1px solid #57452D;padding-left:clamp(12px,1.6vw,24px)}
 .k{font-size:11px;color:#E5D7C4;letter-spacing:.3px}
-.big{font-size:44px;font-weight:600;color:var(--acc);letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
-.big small{font-size:18px;color:var(--muted);font-weight:400;letter-spacing:0}
+.big{font-size:clamp(26px,2.7vw,42px);font-weight:600;color:var(--acc);letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{display:block;font-size:14px;line-height:1.5;color:var(--muted);font-weight:400;letter-spacing:0}
 .bar{position:relative;height:14px;background:#2E2A33;border-radius:7px;margin:12px 0 6px;overflow:visible}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--acc)}
 .bar b{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff;border-radius:2px}
 .bar.sm{height:9px;margin:8px 0 4px}.bar.sm b{top:-4px;bottom:-4px;width:2px}
 .legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px}
-.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:13px}
+.kv{display:grid;align-content:start;grid-template-columns:1fr auto;gap:7px 14px;font-size:13px}
 .kv span{color:var(--muted)}.kv strong{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .neg{color:var(--bad)!important}.pos{color:var(--ok)!important}
 .cities{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
@@ -55,38 +55,25 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stack i{display:block;height:100%}
 .keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--muted);margin-top:8px}
 .keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.src .srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px}
-.src .srow span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
-.src .srow span i{width:10px;height:10px;border-radius:2px;display:inline-block}
-.src .srow strong{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.src .srow strong small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
-.sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#2E2A33;margin:12px 0 4px}
-.sbar i{display:block;height:100%}
-.src .note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.4}
 details{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--muted)}
 details summary{cursor:pointer;color:var(--ink);font-weight:600}
 details li{margin:6px 0}
 .wrap{overflow-x:auto}
-@media(max-width:1100px){.cities{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div+div{border-top:1px solid #57452D;margin-top:16px;padding-top:14px}.hero>div:nth-child(2){border-left:0;margin-left:0;padding-left:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:640px){main{padding-block:12px 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.hero{grid-template-columns:1fr}.hero>div+div{border-left:0;border-top:1px solid #57452D;margin:14px 0 0;padding:14px 0 0}.cities{grid-template-columns:1fr 1fr}.big{font-size:34px}h1{font-size:22px}.mast .lbl{display:none}table{min-width:720px}}
-.campaign{border:1px solid #59472c;border-top:3px solid var(--acc);border-radius:9px;background:var(--paper);padding:clamp(16px,2.2vw,30px);margin:18px 0}
-.campaign h2{margin:0 0 4px;font-size:clamp(16px,1.4vw,20px)}.campaign h2:before{display:none}
-.campaign-total{display:block;color:var(--acc);font-weight:600;font-size:clamp(36px,6.4vw,84px);line-height:1.13;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.campaign-period{margin:4px 0 18px;color:var(--muted)}
-.periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
-.periods article{border-top:1px solid var(--line);padding-top:12px;min-width:0}
-.periods h3{margin:0 0 4px;color:var(--muted);font-size:14px}
-.periods strong{font-size:clamp(20px,2vw,28px);font-weight:600}
-.periods details{margin:5px 0 0;padding:0;background:none;border:0;font-size:13px}
-.periods dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;max-width:380px}
-.periods dd{margin:0;text-align:right}.periods p{margin:4px 0;color:var(--muted)}
+.campaign h2{margin:0 0 4px;font-size:clamp(15px,1.3vw,20px)}.campaign h2:before{display:none}
+.campaign-total{display:block;color:var(--acc);font-weight:600;font-size:clamp(34px,3.8vw,60px);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.campaign-period{margin:5px 0;color:var(--muted);font-size:12px}
+.periods,.periods details{background:none;border:0;padding:0;margin:6px 0 0}
+.periods summary{font-size:12px}
+.periods article{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.periods h3{margin:0 0 2px;color:var(--muted);font-size:12px}
+.periods strong{color:var(--ink);font-size:16px}
+.periods dl{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:6px 0}
+.periods dd{margin:0;text-align:right}.periods p{margin:4px 0}
 .roz-link{display:inline-block;margin-top:10px;color:var(--acc);font-size:12px;text-underline-offset:3px}
-.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
-.hero>div{min-width:0}.hero>div+div{padding-left:12px;margin-left:12px}
-.src .srow{flex-wrap:wrap;gap:2px 10px}.big{font-size:clamp(30px,2.7vw,44px)}
-@media(max-width:1250px){.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div+div{border-top:1px solid #57452D;margin-top:12px;padding-top:12px}.hero>div:nth-child(2){border-left:0;margin-left:0;padding-left:0}}
-@media(max-width:640px){.hero{grid-template-columns:1fr}.hero>div+div{margin-left:0;padding-left:0}.cities{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media(max-width:1100px){.cities{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:14px}.hero>div+div{border-left:0;border-top:1px solid #57452D;padding:14px 0 0}}
+@media(max-width:640px){main{padding-block:12px 30px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.cities{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}h1{font-size:22px}.mast .lbl{display:none}table{min-width:720px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <aside id="freshness" style="padding:12px 20px;background:#2A2112;color:#FFD57F;font:15px/1.5 'Segoe UI',sans-serif" role="status"></aside>
 <script>
@@ -103,15 +90,14 @@ else{el.textContent='Последний полный день данных: '+da
 <h1>План и факт <span>сбора долга</span></h1>
 <p class="sub" id="sub"></p>
 
-<section class="campaign" aria-labelledby="campaignTitle">
- <h2 id="campaignTitle">Собрано за весь период</h2>
- <strong class="campaign-total" id="allTotal"></strong>
- <p class="campaign-period" id="allLabel"></p>
- <div class="periods" id="periodBreakdown"></div>
-</section>
 <div class="tabs" id="tabs"></div>
-
-<section class="hero">
+<section class="hero" aria-label="Сводка по сети">
+ <div class="campaign">
+  <h2>Собрано за весь период</h2>
+  <strong class="campaign-total" id="allTotal"></strong>
+  <p class="campaign-period" id="allLabel"></p>
+  <details class="periods"><summary>По этапам</summary><div id="periodBreakdown"></div></details>
+ </div>
  <div>
   <div class="k" id="heroK"></div>
   <div class="big" id="heroBig"></div>
@@ -119,11 +105,6 @@ else{el.textContent='Последний полный день данных: '+da
   <div class="legend"><span id="heroL1"></span><span id="heroL2"></span></div>
  </div>
  <div class="kv" id="heroKv"></div>
- <div class="src">
-  <div class="k">Откуда пришли деньги за этап</div>
-  <div id="split"></div>
-  <p class="note">Все деньги — от учеников, которые больше месяца не платили и снова начали (правило ИА). «Из списков» — ученик есть в рабочей таблице. Это само по себе не подтверждает оплату после звонка менеджера. «Вернулись сами» — в списках его нет.</p>
- </div>
 </section>
 
 
@@ -193,8 +174,7 @@ function historySummary(){
   const end=stage.end<D.dataDate?stage.end:D.dataDate;
   const period=(stage.from.slice(0,7)===end.slice(0,7)?Number(stage.from.slice(-2)):dateLabel(stage.from))+'–'+dateLabel(end);
   const items=D.cities.map(c=>[c,result.c[c].f]);
-  items.push(['Из списков',result.totL],['Вернулись сами',result.totO]);
-  return `<article><h3>${period}</h3><strong>${rub(result.totF)}</strong><details><summary>По городам и источникам</summary><dl>${items.map(([label,amount])=>`<dt>${label}</dt><dd>${rub(amount)}</dd>`).join('')}</dl><p>${pct(result.totF/result.plan)} от плана этапа ${rub(result.plan)}</p></details></article>`;
+  return `<article><h3>${period}</h3><strong>${rub(result.totF)}</strong><details><summary>По городам</summary><dl>${items.map(([label,amount])=>`<dt>${label}</dt><dd>${rub(amount)}</dd>`).join('')}</dl><p>${pct(result.totF/result.plan)} от плана этапа ${rub(result.plan)}</p></details></article>`;
  }).join('');
 }
 function stageCalc(s){
@@ -242,12 +222,6 @@ function render(){
   <div class="row"><span>План дня</span><strong>${rub(x.dayPlan)}</strong></div>
   <div class="row"><span>${R.started && !R.left?'Итог относительно плана':'Нужно в день'}</span><strong class="${R.started&&x.need>x.dayPlan?'neg':''}">${R.started && !R.left?(x.f>=x.plan?'+':'−')+rub(Math.abs(x.f-x.plan)):rub(R.started?x.need:x.dayPlan)}</strong></div>
   ${cur===currentStage?`<a class="roz-link" href="https://npetrik611-prog.github.io/prk-debt-dashboard/${cityPages[city]}.html">Задание РОЗа</a>`:''}</div>`}).join('');
- // split
- const shL=R.totF?R.totL/R.totF:0, shO=R.totF?R.totO/R.totF:0;
- document.getElementById('split').innerHTML=R.totF?`<div class="sbar"><i style="width:${shL*100}%;background:var(--acc)"></i><i style="width:${shO*100}%;background:#8C8494"></i></div>
-  <div class="srow"><span><i style="background:var(--acc)"></i>Из списков должников</span><strong style="color:var(--acc)">${rub(R.totL)}<small>${pct(shL)}</small></strong></div>
-  <div class="srow"><span><i style="background:#8C8494"></i>Вернулись сами</span><strong>${rub(R.totO)}<small>${pct(shO)}</small></strong></div>`
-  :`<div class="srow"><span>${R.started?'За этап пока ничего не собрано':'Этап ещё не начался'}</span></div>`;
  chart(s,R);
 }
 function chart(s,R){
