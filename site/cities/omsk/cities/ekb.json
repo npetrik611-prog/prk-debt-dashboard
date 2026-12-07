@@ -1185,7 +1185,12 @@
           "end": "2026-12-04",
           "n": 6,
           "rn": 0,
-          "start": "2026-11-30"
+          "start": "2026-11-30",
+          "waiting": 72,
+          "waitingAsOf": "2026-12-07",
+          "waitingEligible": 15,
+          "waitingOverdue": 11,
+          "waitingUnverified": 0
         }
       },
       "2026-12-06": {

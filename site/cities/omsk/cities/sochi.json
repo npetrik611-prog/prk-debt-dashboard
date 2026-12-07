@@ -1446,6 +1446,7 @@
     "updatedOn": {
       "cancel": "2026-12-07",
       "exams": "2026-12-02",
+      "norm": "2026-12-07",
       "time": "2026-12-07"
     },
     "weeks": {
@@ -1465,6 +1466,45 @@
           "revenue": 1332000,
           "share": 0.75,
           "start": "2026-11-30"
+        },
+        "norm": {
+          "absent": 27,
+          "asOf": "2026-12-07",
+          "attempts": 73,
+          "beforeG": 15,
+          "bought": 32,
+          "done": 10,
+          "drivenGibddLessons": 25.3,
+          "drivenLessons": 20,
+          "drivenReached": 38.5,
+          "drivenReachedN": 10,
+          "early": 1,
+          "end": "2026-12-06",
+          "examEnd": "2026-11-29",
+          "examStart": "2026-11-02",
+          "expiring": 45,
+          "extra": 20,
+          "gibdd": 26,
+          "gibddLessons": 25.5,
+          "gibddLessonsN": 26,
+          "issued": "2026-12-07",
+          "lessons": 20.2,
+          "lessonsN": 73,
+          "listed": 168,
+          "long": 261,
+          "noMaster": 20,
+          "onTime": 7,
+          "passed": 18,
+          "reached": 38,
+          "removed": 32,
+          "ruliCount": 29,
+          "ruliDays": 18.2,
+          "ruliIdle": 8,
+          "ruliPace": 1,
+          "start": "2026-11-30",
+          "studying": 1349,
+          "target": 26,
+          "targetFirst": 24
         }
       }
     }
