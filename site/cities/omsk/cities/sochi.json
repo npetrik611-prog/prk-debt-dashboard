@@ -1086,6 +1086,18 @@
     }
   },
   "2026-11": {
+    "drivingDurations": {
+      "drive": 102.0,
+      "driveDays": 9387,
+      "driveN": 92,
+      "end": "2026-11-30",
+      "rDrive": null,
+      "rDriveDays": 0,
+      "rDriveN": 0,
+      "training": 151.0,
+      "trainingDays": 13888,
+      "trainingN": 92
+    },
     "finals": {
       "cancel": {
         "end": "2026-11-30",
