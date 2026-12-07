@@ -42,9 +42,22 @@ function periodLabel(end,week) {
   const starts = Object.values(week).map(r => r.start).filter(Boolean).sort();
   return span(starts[0] || end,end);
 }
+function weeklyTime(end) {
+  if (!end) return null;
+  const exact = db[end.slice(0,7)]?.weeks[end]?.time;
+  if (exact) return exact;
+  // The assignment feed can close on Friday while the other reports cover Sunday.
+  const weekday = new Date(end + "T00:00:00Z").getUTCDay();
+  const monday = offset(end,-((weekday + 6) % 7));
+  for (let day = offset(end,-1); day >= monday; day = offset(day,-1)) {
+    const record = db[day.slice(0,7)]?.weeks[day]?.time;
+    if (record?.start === monday && record.basis !== "mtd") return record;
+  }
+  return null;
+}
 function getRecord(k,p = period,m = sel) {
   const data = db[m] || empty();
-  if (p !== "month") return data.weeks[p]?.[k] || null;
+  if (p !== "month") return k === "time" ? weeklyTime(p) : data.weeks[p]?.[k] || null;
   if (data.finals[k]) return data.finals[k];
   if (k === "cancel" || k === "check") return monthFinance(k,m);
   for (const end of Object.keys(data.weeks).sort().reverse()) {
@@ -249,7 +262,8 @@ function overview(root) {
   for (const tile of normPanel.querySelectorAll("button")) tile.onclick = open.onclick;
   normPanel.querySelector("h3").append(open); root.append(normPanel);
   const cards = el("div","cards");
-  cards.append(cityCard("time",issue.time?.basis === "mtd" ? null : issue.time,sel,week));
+  const time = weeklyTime(week);
+  cards.append(cityCard("time",time?.basis === "mtd" ? null : time,sel,week));
   if (!monthlyCancellation) cards.append(cancelCard);
   root.append(cards);
   const month = sel === current ? prevMonth(sel) : sel;
@@ -292,7 +306,7 @@ function waitingRecord() {
   if (!data) return null;
   const rows = period === "month"
     ? [data.finals.time,...Object.keys(data.weeks).sort().reverse().map(d => data.weeks[d].time)]
-    : [data.weeks[period]?.time];
+    : [weeklyTime(period)];
   return rows.find(r => has(r?.waitingEligible)) || null;
 }
 function waitingRow() {
