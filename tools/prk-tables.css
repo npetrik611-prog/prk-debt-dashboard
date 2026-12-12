@@ -1,0 +1,103 @@
+/* Тихий акцент. Только две сводки и таблицы внутри раскрываемых разделов РОЗ. */
+.np-report {
+  --np-ink: #262631;
+  --np-sub: #626271;
+  --np-line: #e6e5ec;
+  --np-head: #f6f6f9;
+  --np-key: #65518c;
+  --np-mark: #8976ae;
+  --np-tint: #faf9fd;
+  --np-total: #f1eef8;
+  --muted: var(--np-sub);
+  --ok: var(--np-key);
+  --bad: #963b35;
+  color-scheme: light;
+  color: var(--np-ink);
+  background: #fff;
+  font: 400 15px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  isolation: isolate;
+}
+.np-report.panel {padding: 0; border: 0; border-radius: 0}
+.np-report .keys {margin: 0; padding: 12px 14px; font-size: 13px}
+.np-report:focus-visible, .np-report a:focus-visible {outline: 2px solid var(--np-key); outline-offset: -2px}
+.np-report table {
+  font: inherit; color: inherit; width: 100%; background: #fff;
+  border-collapse: separate; border-spacing: 0;
+}
+.np-report :is(th,td) {
+  font: inherit; color: inherit; text-align: left; vertical-align: middle;
+  font-variant-numeric: tabular-nums lining-nums;
+  padding: 11px 14px; background: #fff;
+  border: 0; border-bottom: 1px solid var(--np-line);
+}
+.np-report th {
+  color: var(--np-sub); font-weight: 500; font-size: 13px;
+  background: var(--np-head); padding-block: 10px;
+}
+.np-report .n {text-align: right}
+.np-report th.n {white-space: normal; text-wrap: balance}
+.np-report td.n {white-space: nowrap}
+.np-report a {color: var(--np-key); text-decoration: underline; text-underline-offset: 3px}
+.np-report small {font-size: 13px; font-weight: 400; color: var(--np-sub)}
+/* Заголовки и строки сводок заново формируются в JS. Оплаты идут перед
+   статусами, в старой форме воронки за ними ещё два показателя. */
+.np-report :is(
+  #funnel tr > :nth-child(8):nth-last-child(2),
+  #funnel tr > :nth-child(7):nth-last-child(4),
+  #nodebt tr > :last-child,
+  .np-tasks tr > :nth-child(2),
+  .np-payments tr > :nth-child(2)
+) {
+  color: var(--np-key); font-weight: 600; background: var(--np-tint);
+}
+.np-report :is(
+  #funnel tr > th:nth-child(8):nth-last-child(2),
+  #funnel tr > th:nth-child(7):nth-last-child(4),
+  #nodebt tr > th:last-child,
+  .np-tasks tr > th:nth-child(2),
+  .np-payments tr > th:nth-child(2)
+) {
+  background: var(--np-total); padding-bottom: 9px; border-bottom: 2px solid var(--np-mark);
+}
+.np-report :is(#funnel,#nodebt) tr > :first-child {
+  position: sticky; left: 0; z-index: 1; min-width: 150px; max-width: 320px; overflow-wrap: anywhere;
+}
+.np-report #funnel {min-width: 1120px}
+.np-report #nodebt {min-width: 670px}
+.np-report .stack {min-width: 122px; background: var(--np-line)}
+.np-report.scroll :is(td,th) {vertical-align: top; overflow-wrap: anywhere}
+.np-report.scroll td:first-child {min-width: 0}
+.np-report :is(.np-tasks,.np-payments) tr > :first-child {width: 14%}
+.np-report .np-tasks tr > :nth-child(2) {width: 18%}
+.np-report .np-payments tr > :nth-child(2) {width: 33%}
+.np-report .np-changes tr > :first-child {width: 44%}
+.np-report.scroll td a {white-space: nowrap}
+@media (hover: hover) {
+  .np-report tbody tr:hover > td {background: #f5f4f9}
+  .np-report #funnel tr.ct:hover > td {background: var(--np-total)}
+}
+@media (max-width: 680px) {
+  .np-report {font-size: 14px}
+  .np-report :is(td,th) {padding: 10px 9px}
+  .np-report :is(#funnel,#nodebt) tr > :first-child {min-width: 105px; max-width: 115px; width: 112px}
+  .np-report .stack {min-width: 96px}
+  .np-report .np-tasks tr > :first-child {width: 22%}
+  .np-report .np-tasks tr > :nth-child(2) {width: 27%}
+  .np-report .np-payments {min-width: 440px}
+  .np-report .np-payments tr > :first-child {width: 19%}
+  .np-report .np-payments tr > :nth-child(2) {width: 38%}
+  .np-report.panel {scroll-padding-left: 112px}
+}
+@media print {
+  .np-report {overflow: visible; font-size: 10pt}
+  .np-report :is(#funnel,#nodebt) {min-width: 0; table-layout: fixed}
+  .np-report :is(#funnel,#nodebt) tr > :first-child {position: static; min-width: 0; width: 16%}
+  .np-report :is(td,th), .np-report td.n {padding: 4pt 2pt; white-space: normal; overflow-wrap: anywhere}
+  .np-report #funnel :is(th,td) {font-size: 8pt}
+  .np-report .stack {min-width: 0}
+  .np-report tr {break-inside: avoid}
+}
