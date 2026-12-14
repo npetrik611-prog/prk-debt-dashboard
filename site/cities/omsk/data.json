@@ -1759,35 +1759,21 @@
     "partial": {
       "cancel": {
         "basis": "mtd",
-        "end": "2026-12-06",
+        "end": "2026-12-13",
         "observed": false,
-        "paid": 0,
-        "revenue": 3107839.82,
-        "share": 0,
+        "paid": 22750,
+        "revenue": 6969224.18,
+        "share": 0.33,
         "start": "2026-12-01"
       }
     },
     "updatedOn": {
-      "cancel": "2026-12-08",
+      "cancel": "2026-12-14",
       "exams": "2026-12-02",
-      "norm": "2026-12-07",
-      "time": "2026-12-07"
+      "norm": "2026-12-14",
+      "time": "2026-12-14"
     },
     "weeks": {
-      "2026-12-04": {
-        "time": {
-          "days": 10.1,
-          "end": "2026-12-04",
-          "n": 91,
-          "rn": 0,
-          "start": "2026-11-30",
-          "waiting": 44,
-          "waitingAsOf": "2026-12-07",
-          "waitingEligible": 50,
-          "waitingOverdue": 22,
-          "waitingUnverified": 0
-        }
-      },
       "2026-12-06": {
         "cancel": {
           "end": "2026-12-06",
@@ -1834,6 +1820,79 @@
           "studying": 4082,
           "target": 17,
           "targetFirst": 15
+        },
+        "time": {
+          "days": 10.1,
+          "end": "2026-12-06",
+          "n": 91,
+          "rd": null,
+          "rn": 0,
+          "start": "2026-11-30",
+          "waiting": 44,
+          "waitingAsOf": "2026-12-07",
+          "waitingEligible": 50,
+          "waitingOverdue": 22,
+          "waitingUnverified": 0
+        }
+      },
+      "2026-12-13": {
+        "cancel": {
+          "end": "2026-12-13",
+          "paid": 22750,
+          "revenue": 3810084.36,
+          "share": 0.6,
+          "start": "2026-12-07"
+        },
+        "norm": {
+          "absent": 32,
+          "asOf": "2026-12-14",
+          "attempts": 137,
+          "beforeG": 30,
+          "bought": 27,
+          "done": 20,
+          "drivenGibddLessons": 18.9,
+          "drivenLessons": 12.2,
+          "drivenReached": 57.1,
+          "drivenReachedN": 44,
+          "early": 8,
+          "end": "2026-12-13",
+          "examEnd": "2026-12-06",
+          "examStart": "2026-11-09",
+          "expiring": 151,
+          "extra": 23,
+          "gibdd": 77,
+          "gibddLessons": 18.9,
+          "gibddLessonsN": 77,
+          "issued": "2026-12-14",
+          "lessons": 12.5,
+          "lessonsN": 137,
+          "listed": 416,
+          "long": 1124,
+          "noMaster": 27,
+          "onTime": 0,
+          "passed": 14,
+          "reached": 55,
+          "removed": 141,
+          "ruliCount": 27,
+          "ruliDays": 21.9,
+          "ruliIdle": 4,
+          "ruliPace": 2,
+          "start": "2026-12-07",
+          "studying": 4055,
+          "target": 17,
+          "targetFirst": 15
+        },
+        "time": {
+          "days": 33.6,
+          "end": "2026-12-13",
+          "n": 20,
+          "rn": 0,
+          "start": "2026-12-07",
+          "waiting": 43,
+          "waitingAsOf": "2026-12-14",
+          "waitingEligible": 50,
+          "waitingOverdue": 21,
+          "waitingUnverified": 0
         }
       }
     }
