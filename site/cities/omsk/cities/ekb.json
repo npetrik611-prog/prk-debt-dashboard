@@ -1164,16 +1164,16 @@
     "partial": {
       "cancel": {
         "basis": "mtd",
-        "end": "2026-12-13",
+        "end": "2026-12-16",
         "observed": false,
         "paid": 0,
-        "revenue": 1483292.98,
+        "revenue": 1833512.94,
         "share": 0,
         "start": "2026-12-01"
       }
     },
     "updatedOn": {
-      "cancel": "2026-12-14",
+      "cancel": "2026-12-18",
       "exams": "2026-12-02",
       "norm": "2026-12-14",
       "time": "2026-12-14"

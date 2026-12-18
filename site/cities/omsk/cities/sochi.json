@@ -1130,8 +1130,8 @@
         },
         "internalTheory": {
           "asOf": "2026-11-30",
-          "passed": 14,
-          "total": 19
+          "passed": 15,
+          "total": 20
         },
         "statePractice": {
           "asOf": "2026-11-30",
@@ -1153,7 +1153,7 @@
         "internalTheory": {
           "asOf": "2026-11-30",
           "passed": 65,
-          "total": 94
+          "total": 95
         },
         "statePractice": {
           "asOf": "2026-11-30",
@@ -1170,7 +1170,7 @@
     "updatedOn": {
       "cancel": "2026-12-02",
       "check": "2026-12-07",
-      "exams": "2026-12-02",
+      "exams": "2026-12-18",
       "norm": "2026-12-02",
       "time": "2026-12-07"
     },
@@ -1435,16 +1435,29 @@
     "partial": {
       "cancel": {
         "basis": "mtd",
-        "end": "2026-12-13",
+        "end": "2026-12-16",
         "observed": false,
-        "paid": 44000,
-        "revenue": 2637298.22,
-        "share": 1.67,
+        "paid": 61500,
+        "revenue": 3377498.51,
+        "share": 1.82,
         "start": "2026-12-01"
+      },
+      "check": {
+        "basis": "mtd",
+        "end": "2026-12-17",
+        "entry": 50723,
+        "entryTotal": 659400,
+        "exit": 69308,
+        "exitTotal": 901000,
+        "n": 13,
+        "observed": false,
+        "start": "2026-12-01",
+        "target": 66500
       }
     },
     "updatedOn": {
-      "cancel": "2026-12-14",
+      "cancel": "2026-12-18",
+      "check": "2026-12-18",
       "exams": "2026-12-02",
       "norm": "2026-12-14",
       "time": "2026-12-17"

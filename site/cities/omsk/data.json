@@ -1759,19 +1759,19 @@
     "partial": {
       "cancel": {
         "basis": "mtd",
-        "end": "2026-12-13",
+        "end": "2026-12-16",
         "observed": false,
-        "paid": 22750,
-        "revenue": 6969224.18,
-        "share": 0.33,
+        "paid": 75050,
+        "revenue": 9039682.15,
+        "share": 0.83,
         "start": "2026-12-01"
       }
     },
     "updatedOn": {
-      "cancel": "2026-12-14",
+      "cancel": "2026-12-18",
       "exams": "2026-12-02",
       "norm": "2026-12-14",
-      "time": "2026-12-14"
+      "time": "2026-12-18"
     },
     "weeks": {
       "2026-12-06": {
@@ -1893,6 +1893,16 @@
           "waitingEligible": 50,
           "waitingOverdue": 21,
           "waitingUnverified": 0
+        }
+      },
+      "2026-12-17": {
+        "time": {
+          "days": 31,
+          "end": "2026-12-17",
+          "n": 40,
+          "rd": 11,
+          "rn": 2,
+          "start": "2026-12-14"
         }
       }
     }
