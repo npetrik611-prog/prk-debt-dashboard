@@ -18,7 +18,7 @@ const reports = {
   check: {title:"Средний чек на выходе", cadence:"Ежемесячно, до 5-го числа за предыдущий месяц. Из АШК берём оплаты с учётом возвратов по день первой успешной сдачи практики ГИБДД включительно.", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" р.", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
   exams: {title:"Сдача экзаменов", cadence:"Ежемесячно, до 5-го числа за предыдущий месяц. Из журнала экзаменов АШК берём результаты первых попыток. В сводке — только категория B.", id:"1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s", gid:1630812630}
 };
-if (cityKey === "ekb") reports.arrears = {title:"Долг по графику"};
+reports.arrears = {title:"Долг по графику"};
 const keys = ["norm","time","cancel","check"];
 const examNames = {internalTheory:"Внутренняя теория",internalPractice:"Внутренняя практика",stateTheory:"Теория ГИБДД",statePractice:"Практика ГИБДД"};
 const examCategories = {all:"Все категории",B:"B",A:"A",CDE:"C / D / E"};
@@ -101,7 +101,10 @@ function el(tag,cls,txt) {
   return n;
 }
 function opt(value,label) {const n = el("option","",label); n.value = value; return n}
-function showReport(k) {choose({month:sel,period,tab:k})}
+function showReport(k) {
+  if (k === "arrears" && tab === k) return;
+  choose({month:sel,period,tab:k,due:k==="arrears" && period!=="month" ? period : undefined});
+}
 function choose(next,write = true) {
   const months = Object.keys(db).sort().reverse();
   if (!months.length) throw Error("Архив пуст");
@@ -112,7 +115,7 @@ function choose(next,write = true) {
   tab = Object.hasOwn(reports,next.tab) ? next.tab : "overview";
   if (tab === "exams" || tab === "check") period = "month";
   if (Object.hasOwn(examNames,next.exam)) exam = next.exam;
-  if (cityKey === "ekb") {
+  {
     document.body.classList.toggle("ekb-dues",tab === "arrears");
     $("due-dates")?.remove();
     $("due-scope")?.remove();
@@ -120,6 +123,7 @@ function choose(next,write = true) {
   if (write) {
     const params = new URLSearchParams({month:sel,period,tab});
     if (tab === "exams") params.set("exam",exam);
+    if (tab === "arrears" && next.due) params.set("due",next.due);
     const hash = params.toString();
     if (location.hash !== "#" + hash) history.pushState(null,"","#" + hash);
   }
@@ -271,6 +275,15 @@ function overview(root) {
   const time = weeklyTime(week);
   cards.append(cityCard("time",time?.basis === "mtd" ? null : time,sel,week));
   if (!monthlyCancellation) cards.append(cancelCard);
+  const dueCard=el("button","card du-overview","Долг по графику · загрузка…");
+  dueCard.setAttribute("aria-busy","true");
+  dueCard.onclick=()=>showReport("arrears");
+  cards.append(dueCard);
+  const monthShown=sel, weekShown=period;
+  import("./arrears.js?v=20261224-all").then(m=>m.overviewCard(dueCard,week,monthShown,
+    due=>choose({month:monthShown,period:weekShown,tab:"arrears",due}))).catch(()=>{
+      dueCard.textContent="Долг по графику · открыть отчёт ↗";
+    }).finally(()=>dueCard.removeAttribute("aria-busy"));
   root.append(cards);
   const month = sel === current ? prevMonth(sel) : sel;
   root.append(head("Ежемесячные отчёты",(monthlyCancellation ? "Средний чек и сроки · " : "") + monthName(month) + " · до 5-го числа следующего месяца"));
@@ -601,13 +614,13 @@ function passDetail(root) {
 }
 function paint(due) {
   const root = $("content"); root.replaceChildren(); root.setAttribute("aria-busy","false");
-  if (tab === "arrears" && cityKey === "ekb") {
+  if (tab === "arrears") {
     $("subtitle").textContent = "Просроченная задолженность по графику";
     $("data-updated").textContent = "";
     const pending = el("p","","Загружаем графики платежей…");
     root.append(pending);
     root.setAttribute("aria-busy","true");
-    import("./ekb-arrears.js").then(m => m.openReport(root, pending, due)).catch(() => {
+    import("./arrears.js?v=20261224-all").then(m => m.openReport(root, pending, due)).catch(() => {
       if (!pending.isConnected) return;
       pending.textContent = "Не удалось загрузить отчёт по графикам. Обнови страницу.";
       root.setAttribute("aria-busy","false");
@@ -624,7 +637,7 @@ document.title = city.name + " · Отчёты города | Перекрёст
 $("city").onchange = e => {
   const url = new URL(location.href);
   url.searchParams.set("city", e.target.value);
-  if (sel) url.hash = new URLSearchParams({month:sel, period, tab, exam}).toString();
+  if (sel && tab !== "arrears") url.hash = new URLSearchParams({month:sel, period, tab, exam}).toString();
   $("city").value = cityKey;
   location.assign(url.href);
 };

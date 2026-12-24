@@ -1,0 +1,267 @@
+/* ЕХАЙ · Небо и лайм */
+body {
+  --ink:#101f67;--muted:#4e6080;--line:#dce5f4;--red:#a52746;--royal:#2448ea;--lime:#bcf414;
+  font:500 15px/1.45 "Inter","Segoe UI",Arial,sans-serif;
+  background:linear-gradient(130deg,#edf3ff 5%,#f7faff 55%,#e0e9ff) fixed;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+body {
+  & .brand {background:#0d2482;border-color:var(--lime)}
+  & .brandrow {min-height:56px}
+  & .brand img {width:180px}
+  & .mast {padding:24px 0 17px;align-items:center}
+  & .mast h1 {font-size:clamp(30px,3.8vw,46px);letter-spacing:-.045em}
+  & .mast p {margin:5px 0 0;font-size:14px}
+  & #data-updated {font-size:12px}
+  &.ekb-dues .pickers label:has(#month), &.ekb-dues .pickers label:has(#period) {display:none}
+  & .pickers select {font:600 14px "Segoe UI",Arial,sans-serif;border:1px solid #b2c5f2;border-radius:12px;min-width:172px;height:42px}
+  & .pickers label {font-size:12px}
+  & nav {border-bottom:1px solid #cddaf0;margin-bottom:22px;gap:4px}
+  & nav button {padding:10px 13px;border:0;border-bottom:3px solid transparent;font-size:14px;border-radius:10px 10px 0 0}
+  & nav button:hover {background:#e0e9ff}
+  & nav button[aria-current] {background:#dce7ff;color:#183ab6;border-bottom-color:#2448ea}
+  & .du-intro,& .du-tools,& .du-options {display:flex;align-items:center;justify-content:space-between;gap:16px}
+  & .du-intro {margin-bottom:16px}
+  & .du-intro h2 {margin:0;font:700 clamp(24px,2.4vw,32px)/1.16 "Segoe UI",Arial,sans-serif;letter-spacing:-.034em;text-wrap:balance}
+  & .du-open {display:inline-flex;gap:18px;align-items:center;justify-content:center;text-decoration:none;background:var(--lime);color:#112646;font-weight:700;font-size:15px;white-space:nowrap;padding:11px 19px;border-radius:14px;box-shadow:0 3px 8px #64864214}
+  & .du-open span {font:700 20px/1 Arial}
+  & .du-open:hover {background:#afe309}
+  & .du-deck,& .du-trail {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  & .du-metric,& .du-table {border:1px solid var(--line);border-radius:19px;background:white;box-shadow:0 6px 21px -12px #3856a34a}
+  & .du-metric {position:relative;padding:20px 24px 24px;overflow:hidden}
+  & .du-plan {background:linear-gradient(145deg,#fff 3%,#f2f6ff 67%,#e0e9ff 100%);border-color:#cddaf0}
+  & .du-label {font-size:16px;font-weight:650}
+  & .du-metric strong {display:block;font:700 clamp(29px,3vw,44px)/1.15 "Segoe UI",Arial,sans-serif;letter-spacing:-.038em;margin:7px 0;white-space:nowrap}
+  & .du-note {font-size:14px;color:var(--muted)}
+  & .du-paid {background:linear-gradient(125deg,#142fa7,#2448ea 75%);color:white;border-color:#2448ea}
+  & .du-paid .du-note {color:white}
+  & .du-track {background:#ffffff42;height:7px;border-radius:4px;position:absolute;bottom:14px;right:24px;left:24px;overflow:hidden}
+  & .du-track i {display:block;height:100%;background:var(--lime);border-radius:4px}
+  & .du-red {background:#ffedf1;border-color:#f4cbd7;color:var(--red)}
+  & .du-red .du-note {color:#852e49}
+  & .du-paid {padding-bottom:32px}
+  & .du-trail {font-size:14px;margin:12px 0 20px;background:#ffffffb8;border:1px solid var(--line);border-radius:15px;gap:0}
+  & .du-trail>div {padding:12px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;align-items:center;color:var(--muted)}
+  & .du-trail>div+div {border-left:1px solid var(--line)}
+  & .du-trail b {font-size:16px;color:var(--ink);white-space:nowrap}
+  & .du-trail>div:nth-child(2) b {color:#183ab6}
+  & .du-tools {padding:18px 22px 15px;flex-wrap:wrap}
+  & .du-tools h3 {margin:0;font:700 21px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em}
+  & .du-switch {display:flex;border-radius:11px;padding:3px;background:#edf2ff}
+  & .du-switch button {padding:7px 14px;border-radius:9px;color:#40547a;border:0;font-size:14px;font-weight:650;background:transparent}
+  & .du-switch button:hover {background:#dce7ff}
+  & .du-switch [aria-pressed=true],& .du-switch [aria-pressed=true]:hover {color:white;background:var(--royal)}
+  & .du-filter {cursor:pointer;display:flex;gap:8px;align-items:center;font-size:14px;color:#364975}
+  & .du-filter input {margin:0;width:17px;height:17px;accent-color:var(--royal)}
+  & .du-row {display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr)) minmax(0,.84fr);align-items:center;column-gap:12px;padding:13px 22px;border-bottom:1px solid #e3ebf8;font-weight:600}
+  & .du-row>span:not(:first-child) {text-align:right}
+  & .du-columns {padding-block:10px;background:#edf3ff;font-size:13px;color:var(--muted);line-height:1.2}
+  & .du-group summary,& .du-rules summary {cursor:pointer}
+  & .du-group summary {list-style:none}
+  & .du-group summary::-webkit-details-marker {display:none}
+  & .du-name {display:flex;align-items:center;gap:10px}
+  & .du-name::before {content:"";width:7px;height:7px;border:solid #2754ce;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 5px 0 2px;flex-shrink:0}
+  & .du-group[open] .du-name::before {transform:rotate(135deg)}
+  & .du-group summary:hover,& .du-group[open] summary {background:#e7eeff}
+  & .du-count {justify-self:end;text-align:center!important;min-width:34px;border-radius:10px;padding:3px 7px;background:#edf3ff;color:#183ab6;font-size:14px}
+  & .du-num {white-space:nowrap}
+  & .du-num small {display:none}
+  & .du-due {color:var(--red);font-weight:750}
+  & .du-sub {padding-block:10px;background:#f7faff;font-size:14px;color:#3b5176;font-weight:500}
+  & .du-sub>span:first-child {padding-left:28px}
+  & .du-empty {margin:12px 22px}
+  & .du-foot {font-size:13px;color:var(--muted);margin:13px 22px}
+  & .du-rules {margin:17px 4px;color:var(--muted);font-size:14px}
+  & .du-rules summary {font-weight:650;color:#183ab6;width:fit-content}
+  & .du-rules p {margin:8px 0;max-width:90ch}
+  & :is(button,a,select,input,summary):focus-visible {outline:3px solid #3e63c8;outline-offset:2px}
+}
+@media (max-width:1050px) {
+  body {
+    & .wrap {width:calc(100% - 38px)}
+    & nav button {padding:8px;font-size:13px}
+    & .du-metric {padding-inline:16px}
+    & .du-track {right:16px;left:16px}
+    & .du-row {font-size:14px;column-gap:8px;padding-inline:16px;grid-template-columns:minmax(0,2fr) repeat(3,1fr) .75fr}
+    & .du-columns {font-size:12px}
+    & .du-trail>div {display:block}
+    & .du-trail b {display:block}
+    & .pickers select {min-width:155px}
+    & .du-note {font-size:13px}
+  }
+}
+@media (max-width:880px) {
+  body {
+    & .wrap {width:calc(100% - 26px)}
+    & .brandrow {min-height:45px}
+    & .brand img {width:140px}
+    & .mast {display:block;padding:15px 0 9px}
+    & .mast p {font-size:13px;margin:3px 0}
+    & .pickers {display:grid;grid-template-columns:1fr 1.18fr;gap:7px;margin-top:8px}
+    & .pickers label {font-size:11px;min-width:0}
+    & #due-scope {display:flex;align-items:center;gap:12px;grid-column:1/-1}
+    & #due-scope select {width:auto;flex:1;margin:0}
+    & .pickers select {min-width:0;width:100%;padding-inline:6px;font-size:12px;height:36px;margin-top:2px}
+    & nav {gap:2px;margin-bottom:14px}
+    & nav button {border-radius:7px;font-size:12px;padding:5px 7px}
+    & .du-intro {flex-direction:column;align-items:stretch;gap:10px;margin-bottom:10px}
+    & .du-intro h2 {font-size:22px}
+    & .du-open {padding:10px 12px;font-size:14px;border-radius:11px}
+    & .du-deck {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    & .du-metric {padding:12px 11px 15px;border-radius:14px}
+    & .du-metric strong {font-size:clamp(18px,5.5vw,27px);margin:4px 0}
+    & .du-label {font-size:13px}
+    & .du-note {font-size:12px}
+    & .du-track {bottom:8px;height:5px;left:11px;right:11px}
+    & .du-red,& .du-done {grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:11px 14px}
+    & .du-red strong,& .du-done strong {text-align:right;grid-column:2;grid-row:1/3;font-size:clamp(21px,6.6vw,32px)}
+    & .du-trail {display:block;margin:9px 0 13px;font-size:13px}
+    & .du-trail>div {display:flex;padding:7px 12px}
+    & .du-trail>div+div {border-left:0;border-top:1px solid var(--line)}
+    & .du-trail b {font-size:14px}
+    & .du-tools {padding:14px 12px;gap:12px}
+    & .du-tools h3 {font-size:18px}
+    & .du-options {gap:8px;flex-wrap:wrap;width:100%}
+    & .du-switch button {font-size:12px;padding:6px 9px}
+    & .du-filter {font-size:12px;gap:5px}
+    & .du-row {grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;padding:11px;gap:6px 3px}
+    & .du-row>span:first-child {grid-column:1/-1;grid-row:1;padding-right:45px}
+    & .du-count {grid-column:3;grid-row:1;font-size:12px;min-width:27px}
+    & .du-num {font-size:clamp(11px,3.3vw,14px)}
+    & .du-num small {display:block;font-size:11px;font-weight:500;color:var(--muted)}
+    & .du-row>.du-num:nth-child(2) {text-align:left}
+    & .du-row>.du-num:nth-child(3) {text-align:center}
+    & .du-columns {display:none}
+    & .du-sub>span:first-child {padding-left:10px}
+    & .du-foot {margin:10px 12px;font-size:12px}
+  }
+}
+
+:root{color-scheme:light}
+body {min-height:100vh}
+body:not(.ekb-dues) .pickers {gap:12px}
+.pickers select {cursor:pointer}
+body .brandrow span {font-weight:600;letter-spacing:.015em}
+body .mast {align-items:center}
+body .mast #subtitle {color:#264caa;font-weight:600}
+body .mast .pickers {flex-wrap:wrap}
+body .mast select {color:#101f67;background:#fff;cursor:pointer}
+body nav {display:flex;justify-content:space-between}
+body nav button {flex-grow:1;font-family:inherit;font-weight:650;transition:background .15s}
+body nav button[aria-current] {background:#2448ea;color:#fff;border-color:#bcf414}
+body nav button[aria-current]:hover{background:#183ab6}
+body .sectionhead {gap:20px;align-items:center;margin:0 0 15px}
+body .sectionhead h2 {font:700 clamp(23px,2.1vw,30px)/1.16 "Segoe UI",Arial,sans-serif;letter-spacing:-.03em;margin:0;flex-shrink:0}
+body .sectionhead p {font-size:13px;margin:0;max-width:65ch;color:#4e6080;text-align:right}
+body .sectionhead:not(:first-child) {margin-top:32px}
+body .card,body .panel,body .metrics,body .panel+.metrics {
+  border-radius:19px;border:1px solid #d6e0fa;background:#fff;box-shadow:0 6px 21px -12px #3856a34a;
+}
+body .card {padding:18px 20px;min-height:185px;transition:border-color .15s,box-shadow .15s}
+body .panel{padding:21px 23px;margin-top:16px;min-width:0}
+body .panel h3{font-size:19px;letter-spacing:-.02em;line-height:1.28;margin:0 0 13px}
+body .cardhead {font-size:16px;line-height:1.3}
+body .go{color:#2448ea;background:#edf3ff;border-radius:10px;font-size:18px;line-height:27px;text-align:center;min-width:28px}
+body .value{font:700 clamp(28px,2.6vw,36px)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.035em;margin-top:9px}
+body .value.missing{font-size:19px}
+body .what,body .caption,body .du-card-plan,body .tile small,body .note,body .meta {font-size:13px;line-height:1.45;color:#4e6080}
+body .date{font-size:12px;color:#4e6080;padding-top:8px}
+body .delta {font-size:12px;color:#1b4898;font-weight:650}
+body .du-card-plan{color:#374d82}
+body .tilegrid,body .pass-tiles {gap:12px}
+body .tile {padding:16px 18px;font-family:inherit;border:1px solid #cddaf0;background:linear-gradient(145deg,#fff 3%,#f2f6ff 67%,#e0e9ff 100%);border-radius:15px}
+body .tile strong{font:700 clamp(22px,2.1vw,31px)/1.14 "Segoe UI",Arial,sans-serif;letter-spacing:-.025em}
+body .tiletitle {font-size:14px}
+body .tilegrid>.tile:last-child:not(.above,.below,.good) {background:linear-gradient(130deg,#142fa7,#2448ea);border-color:#2448ea;color:white}
+body .tilegrid>.tile:last-child:not(.above,.below,.good) strong {color:#d5ff60}
+body .tilegrid>.tile:last-child:not(.above,.below,.good) small {color:#fff}
+body :is(.card,.tile,.metricrow).good {background:#ebf9de;border-color:#cfe5b0}
+body .good :is(.value,strong,dd) {color:#256142}
+body :is(.card,.tile,.metricrow):is(.above,.below,.du-outstanding) {background:#ffedf1;border-color:#f4cbd7}
+body :is(.above,.below,.du-outstanding) :is(.value,strong,dd) {color:#a52746}
+body .card:hover,body button.tile:hover,body .tilegrid>button.tile:last-child:hover {border-color:#4868df;box-shadow:0 4px 16px -6px #3856a346}
+body .card:hover .go {background:#bcf414;color:#112646}
+body .metricrow{align-items:center;border-color:#e3ebf8;padding:13px 15px}
+body .metrics {overflow:hidden;box-shadow:none;border-radius:14px}
+body .metricrow dd {font-size:16px}
+body .periodbtn,body .link,body .panel a {font-family:inherit;color:#183ab6;font-size:14px;font-weight:650;text-underline-offset:3px}
+body .link,body .panel h3 .periodbtn {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#bcf414;color:#112646;padding:10px 15px;border-radius:12px;font-weight:700}
+body .link:hover,body .panel h3 .periodbtn:hover{background:#afe309}
+body .link:only-child{margin:0}
+body .panel summary {color:#183ab6}
+body .tablewrap {border-radius:13px;border:1px solid #dce5f4}
+body th,body td {padding:11px 12px;border-color:#e3ebf8;font-size:14px}
+body thead th{color:#334c7b;background:#e8efff;font-size:13px}
+body tbody tr:nth-child(even){background:#f5f8ff}
+body tbody tr:hover{background:#e7eeff}
+body .periodbtn:hover {color:#102d93}
+body .bartrack,body .moneytrack {background:#dce6fa;border-radius:9px}
+body .bar,body .moneytrack i{border-radius:9px}
+body .bar.good {background:#439365}
+body .bar.above{background:#cf5068}
+body .threshold{border-left-color:#152762}
+body .moneyrow{border-top-color:#dce5f4}
+body .moneytrack .incoming,body .legend .incoming:before {background:#2448ea}
+body .moneytrack .outgoing,body .legend .outgoing:before{background:#96c619}
+body .pass-trend .cat-B {--series:#2448ea}
+body .pass-trend .cat-A {--series:#4a8616}
+body .pass-trend .cat-CDE {--series:#9245ab}
+body .pass-trend text{font-family:inherit}
+body .exam-controls select {font-family:inherit;color:#101f67;border-radius:11px;border-color:#b2c5f2}
+body .du-missing{background:#fff1d9;color:#754012;padding:12px;border-radius:12px}
+@media(min-width:881px) and (max-width:1160px){
+  body .mast {flex-direction:row;align-items:center}
+  body .mast .pickers {max-width:55%;justify-content:flex-end;column-gap:7px;row-gap:5px}
+  body .mast .pickers select {min-width:130px;max-width:145px;font-size:13px}
+  body nav button {padding:8px;font-size:13px}
+  body .du-tools {gap:10px}
+  body .du-tools h3 {font-size:18px}
+}
+@media(max-width:880px){
+  body .mast {display:block}
+  body .mast .pickers {margin-top:10px}
+  body nav {justify-content:flex-start}
+  body nav button {flex-grow:0}
+  body:not(.ekb-dues) .mast .pickers{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  body .sectionhead {display:block;margin-bottom:10px}
+  body .sectionhead p{text-align:left;margin-top:5px}
+  body .card,body .panel {padding:15px;border-radius:16px}
+  body .cards {grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
+  body .cardhead {font-size:15px}
+  body .panel .tile {padding:12px}
+  body .du-options {flex-wrap:wrap}
+  body .du-switch {order:-1}
+}
+@media(max-width:625px){
+  body:not(.ekb-dues) .mast .pickers {grid-template-columns:1fr 1fr}
+  body:not(.ekb-dues) .pickers label:first-child {grid-column:1/-1;display:flex;align-items:center;gap:12px}
+  body .cards,body .pass-tiles,body .tilegrid {grid-template-columns:1fr}
+  body .card {min-height:0}
+  body .value {font-size:27px}
+  body .sectionhead h2 {font-size:22px}
+  body .panel h3 {font-size:17px}
+  body .panel,body .card {padding:13px}
+  body .tile small,body .what,body .caption,body .meta,body .note,body .du-card-plan {font-size:12px}
+  body .tile strong{font-size:21px}
+  body .metricrow {padding:10px}
+  body .metricrow dt {font-size:13px}
+  body .metricrow dd {font-size:14px}
+  body .panel h3 .periodbtn{font-size:12px;padding:8px 10px}
+  body .du-switch{width:100%;display:grid;grid-template-columns:auto auto auto}
+  body .du-switch button {font-size:12px;padding:8px 4px}
+  body .du-filter {padding:4px 0}
+  body th,body td {font-size:12px;padding:8px}
+  body .pass-cell small {font-size:11px}
+}
+
+@media(min-width:881px){
+ body .cards:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+body .du-deck .du-note {text-wrap:balance}
+body .du-overview[aria-busy=true] {color:var(--muted);font-size:15px}
+@media (max-width:380px){
+ body .du-red strong,body .du-done strong{font-size:20px}
+ body .du-metric strong{letter-spacing:-.05em}
+ body .du-num{font-size:10.8px}
+ body .du-switch button{font-size:11px}
+}

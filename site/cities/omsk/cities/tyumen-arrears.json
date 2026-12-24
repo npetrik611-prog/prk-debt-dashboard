@@ -1,0 +1,462 @@
+[
+  {
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "asOf": "2026-12-21",
+    "restored": "2026-12-24",
+    "city": "tyumen",
+    "list": "https://docs.google.com/spreadsheets/d/1w4kGQAI_1wyoKDpzG-bulYXhVOdikqSIzo_zBSrASQw/edit#gid=1225533168",
+    "categories": [
+      {
+        "label": "B",
+        "plan": 1248831,
+        "paid": 923498,
+        "atEnd": 903198,
+        "contracts": 41
+      },
+      {
+        "label": "A",
+        "plan": 30000,
+        "paid": 30000,
+        "atEnd": 30000,
+        "contracts": 0
+      }
+    ],
+    "unconfirmed": 0,
+    "plan": 1278831,
+    "paid": 953498,
+    "atEnd": 933198,
+    "contracts": 41,
+    "count": 145,
+    "groups": [
+      {
+        "label": "Обучение · договоры прошлых месяцев",
+        "plan": 481981,
+        "paid": 330148,
+        "atEnd": 325248,
+        "contracts": 14,
+        "items": [
+          {
+            "label": "Стандарт",
+            "plan": 238613,
+            "paid": 188814,
+            "atEnd": 183914,
+            "contracts": 5
+          },
+          {
+            "label": "Базовый",
+            "plan": 78253,
+            "paid": 30135,
+            "atEnd": 30135,
+            "contracts": 4
+          },
+          {
+            "label": "Комфорт",
+            "plan": 130166,
+            "paid": 97866,
+            "atEnd": 97866,
+            "contracts": 3
+          },
+          {
+            "label": "VIP PRK",
+            "plan": 29999,
+            "paid": 13333,
+            "atEnd": 13333,
+            "contracts": 1
+          },
+          {
+            "label": "Специальный",
+            "plan": 4950,
+            "paid": 0,
+            "atEnd": 0,
+            "contracts": 1
+          }
+        ]
+      },
+      {
+        "label": "Обучение · набор месяца",
+        "plan": 305250,
+        "paid": 305250,
+        "atEnd": 300250,
+        "contracts": 0,
+        "items": [
+          {
+            "label": "Стандарт",
+            "plan": 128800,
+            "paid": 128800,
+            "atEnd": 128800,
+            "contracts": 0
+          },
+          {
+            "label": "VIP PRK",
+            "plan": 102000,
+            "paid": 102000,
+            "atEnd": 102000,
+            "contracts": 0
+          },
+          {
+            "label": "Байкер",
+            "plan": 25000,
+            "paid": 25000,
+            "atEnd": 25000,
+            "contracts": 0
+          },
+          {
+            "label": "Зимний старт",
+            "plan": 20450,
+            "paid": 20450,
+            "atEnd": 20450,
+            "contracts": 0
+          },
+          {
+            "label": "Комфорт",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 10000,
+            "contracts": 0
+          },
+          {
+            "label": "РУЛИ",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 5000,
+            "contracts": 0
+          },
+          {
+            "label": "Базовый",
+            "plan": 9000,
+            "paid": 9000,
+            "atEnd": 9000,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Дополнительные услуги",
+        "plan": 419300,
+        "paid": 253300,
+        "atEnd": 248100,
+        "contracts": 27,
+        "items": [
+          {
+            "label": "Дополнительное вождение",
+            "plan": 268000,
+            "paid": 169000,
+            "atEnd": 166400,
+            "contracts": 12
+          },
+          {
+            "label": "Продление договора",
+            "plan": 36000,
+            "paid": 6000,
+            "atEnd": 6000,
+            "contracts": 5
+          },
+          {
+            "label": "Экзамен ГИБДД",
+            "plan": 52000,
+            "paid": 24000,
+            "atEnd": 24000,
+            "contracts": 7
+          },
+          {
+            "label": "Внутренний экзамен · теория",
+            "plan": 15600,
+            "paid": 9100,
+            "atEnd": 6500,
+            "contracts": 5
+          },
+          {
+            "label": "Внутренний экзамен · практика",
+            "plan": 37500,
+            "paid": 35000,
+            "atEnd": 35000,
+            "contracts": 1
+          },
+          {
+            "label": "Повышение тарифа",
+            "plan": 7700,
+            "paid": 7700,
+            "atEnd": 7700,
+            "contracts": 0
+          },
+          {
+            "label": "Теория",
+            "plan": 1500,
+            "paid": 1500,
+            "atEnd": 1500,
+            "contracts": 0
+          },
+          {
+            "label": "Пробное занятие",
+            "plan": 1000,
+            "paid": 1000,
+            "atEnd": 1000,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Коммерческое вождение",
+        "plan": 72300,
+        "paid": 64800,
+        "atEnd": 59600,
+        "contracts": 1,
+        "items": [
+          {
+            "label": "Повторные занятия",
+            "plan": 32200,
+            "paid": 24700,
+            "atEnd": 22100,
+            "contracts": 1
+          },
+          {
+            "label": "Индивидуальные занятия",
+            "plan": 40100,
+            "paid": 40100,
+            "atEnd": 37500,
+            "contracts": 0
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "label": "2026-12-14",
+        "plan": 177866,
+        "paid": 134766,
+        "atEnd": 134766,
+        "contracts": 4
+      },
+      {
+        "label": "2026-12-15",
+        "plan": 273332,
+        "paid": 257132,
+        "atEnd": 252232,
+        "contracts": 5
+      },
+      {
+        "label": "2026-12-16",
+        "plan": 168999,
+        "paid": 138266,
+        "atEnd": 138266,
+        "contracts": 5
+      },
+      {
+        "label": "2026-12-17",
+        "plan": 104733,
+        "paid": 79733,
+        "atEnd": 79733,
+        "contracts": 2
+      },
+      {
+        "label": "2026-12-18",
+        "plan": 256350,
+        "paid": 150200,
+        "atEnd": 145200,
+        "contracts": 12
+      },
+      {
+        "label": "2026-12-19",
+        "plan": 131033,
+        "paid": 94233,
+        "atEnd": 86433,
+        "contracts": 7
+      },
+      {
+        "label": "2026-12-20",
+        "plan": 166518,
+        "paid": 99168,
+        "atEnd": 96568,
+        "contracts": 6
+      }
+    ],
+    "instalments": {
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "asOf": "2026-12-21",
+      "restored": "2026-12-24",
+      "city": "tyumen",
+      "list": "https://docs.google.com/spreadsheets/d/1w4kGQAI_1wyoKDpzG-bulYXhVOdikqSIzo_zBSrASQw/edit#gid=1225533168&fvid=920682055",
+      "categories": [
+        {
+          "label": "B",
+          "plan": 621131,
+          "paid": 469298,
+          "atEnd": 464398,
+          "contracts": 14
+        },
+        {
+          "label": "A",
+          "plan": 5000,
+          "paid": 5000,
+          "atEnd": 5000,
+          "contracts": 0
+        }
+      ],
+      "unconfirmed": 0,
+      "plan": 626131,
+      "paid": 474298,
+      "atEnd": 469398,
+      "contracts": 14,
+      "count": 62,
+      "groups": [
+        {
+          "label": "Обучение · договоры прошлых месяцев",
+          "plan": 481981,
+          "paid": 330148,
+          "atEnd": 325248,
+          "contracts": 14,
+          "items": [
+            {
+              "label": "Стандарт",
+              "plan": 238613,
+              "paid": 188814,
+              "atEnd": 183914,
+              "contracts": 5
+            },
+            {
+              "label": "Базовый",
+              "plan": 78253,
+              "paid": 30135,
+              "atEnd": 30135,
+              "contracts": 4
+            },
+            {
+              "label": "Комфорт",
+              "plan": 130166,
+              "paid": 97866,
+              "atEnd": 97866,
+              "contracts": 3
+            },
+            {
+              "label": "VIP PRK",
+              "plan": 29999,
+              "paid": 13333,
+              "atEnd": 13333,
+              "contracts": 1
+            },
+            {
+              "label": "Специальный",
+              "plan": 4950,
+              "paid": 0,
+              "atEnd": 0,
+              "contracts": 1
+            }
+          ]
+        },
+        {
+          "label": "Обучение · набор месяца",
+          "plan": 136450,
+          "paid": 136450,
+          "atEnd": 136450,
+          "contracts": 0,
+          "items": [
+            {
+              "label": "Стандарт",
+              "plan": 55000,
+              "paid": 55000,
+              "atEnd": 55000,
+              "contracts": 0
+            },
+            {
+              "label": "VIP PRK",
+              "plan": 42000,
+              "paid": 42000,
+              "atEnd": 42000,
+              "contracts": 0
+            },
+            {
+              "label": "Зимний старт",
+              "plan": 20450,
+              "paid": 20450,
+              "atEnd": 20450,
+              "contracts": 0
+            },
+            {
+              "label": "Комфорт",
+              "plan": 10000,
+              "paid": 10000,
+              "atEnd": 10000,
+              "contracts": 0
+            },
+            {
+              "label": "Базовый",
+              "plan": 9000,
+              "paid": 9000,
+              "atEnd": 9000,
+              "contracts": 0
+            }
+          ]
+        },
+        {
+          "label": "Дополнительные услуги",
+          "plan": 7700,
+          "paid": 7700,
+          "atEnd": 7700,
+          "contracts": 0,
+          "items": [
+            {
+              "label": "Повышение тарифа",
+              "plan": 7700,
+              "paid": 7700,
+              "atEnd": 7700,
+              "contracts": 0
+            }
+          ]
+        }
+      ],
+      "days": [
+        {
+          "label": "2026-12-14",
+          "plan": 78166,
+          "paid": 78166,
+          "atEnd": 78166,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-15",
+          "plan": 193132,
+          "paid": 188132,
+          "atEnd": 183232,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-16",
+          "plan": 83199,
+          "paid": 72566,
+          "atEnd": 72566,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-17",
+          "plan": 63633,
+          "paid": 50633,
+          "atEnd": 50633,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-18",
+          "plan": 100750,
+          "paid": 38900,
+          "atEnd": 38900,
+          "contracts": 6
+        },
+        {
+          "label": "2026-12-19",
+          "plan": 17933,
+          "paid": 10633,
+          "atEnd": 10633,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-20",
+          "plan": 89318,
+          "paid": 35268,
+          "atEnd": 35268,
+          "contracts": 4
+        }
+      ]
+    }
+  }
+]
