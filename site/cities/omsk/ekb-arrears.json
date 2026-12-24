@@ -1,0 +1,710 @@
+[
+  {
+    "start": "2026-12-16",
+    "end": "2026-12-23",
+    "asOf": "2026-12-24",
+    "list": "https://docs.google.com/spreadsheets/d/1-RDvlrp7P_d5lbwzCHeHSHwJTNfH3n7gZaV069NeZGg/edit#gid=603037141",
+    "category": "B",
+    "unconfirmed": 0,
+    "plan": 780489,
+    "paid": 679259,
+    "atEnd": 653459,
+    "contracts": 12,
+    "count": 84,
+    "groups": [
+      {
+        "label": "Обучение · договоры прошлых месяцев",
+        "plan": 286714,
+        "paid": 230009,
+        "atEnd": 230009,
+        "contracts": 5,
+        "items": [
+          {
+            "label": "Комфорт",
+            "plan": 146109,
+            "paid": 108334,
+            "atEnd": 108334,
+            "contracts": 3
+          },
+          {
+            "label": "Базовый",
+            "plan": 138605,
+            "paid": 119675,
+            "atEnd": 119675,
+            "contracts": 2
+          },
+          {
+            "label": "РУЛИ сам",
+            "plan": 2000,
+            "paid": 2000,
+            "atEnd": 2000,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Обучение · набор месяца",
+        "plan": 200025,
+        "paid": 177000,
+        "atEnd": 164500,
+        "contracts": 2,
+        "items": [
+          {
+            "label": "Комфорт",
+            "plan": 41725,
+            "paid": 30000,
+            "atEnd": 20000,
+            "contracts": 1
+          },
+          {
+            "label": "Базовый",
+            "plan": 103800,
+            "paid": 92500,
+            "atEnd": 92500,
+            "contracts": 1
+          },
+          {
+            "label": "Зимний старт",
+            "plan": 52000,
+            "paid": 52000,
+            "atEnd": 52000,
+            "contracts": 0
+          },
+          {
+            "label": "РУЛИ сам",
+            "plan": 2500,
+            "paid": 2500,
+            "atEnd": 0,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Дополнительные услуги",
+        "plan": 173350,
+        "paid": 154850,
+        "atEnd": 154850,
+        "contracts": 4,
+        "items": [
+          {
+            "label": "Продление договора",
+            "plan": 30000,
+            "paid": 18000,
+            "atEnd": 18000,
+            "contracts": 2
+          },
+          {
+            "label": "Экзамен ГИБДД с сопровождением",
+            "plan": 24000,
+            "paid": 20000,
+            "atEnd": 20000,
+            "contracts": 1
+          },
+          {
+            "label": "Дополнительное вождение",
+            "plan": 70350,
+            "paid": 67850,
+            "atEnd": 67850,
+            "contracts": 1
+          },
+          {
+            "label": "Медкомиссия",
+            "plan": 18900,
+            "paid": 18900,
+            "atEnd": 18900,
+            "contracts": 0
+          },
+          {
+            "label": "Занятия к тарифу «РУЛИ сам»",
+            "plan": 17500,
+            "paid": 17500,
+            "atEnd": 17500,
+            "contracts": 0
+          },
+          {
+            "label": "Пересдача практики",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 10000,
+            "contracts": 0
+          },
+          {
+            "label": "Пересдача теории",
+            "plan": 2600,
+            "paid": 2600,
+            "atEnd": 2600,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Коммерческое вождение",
+        "plan": 120400,
+        "paid": 117400,
+        "atEnd": 104100,
+        "contracts": 1,
+        "items": [
+          {
+            "label": "Повторные занятия",
+            "plan": 12000,
+            "paid": 9000,
+            "atEnd": 9000,
+            "contracts": 1
+          },
+          {
+            "label": "Индивидуальные занятия",
+            "plan": 76900,
+            "paid": 76900,
+            "atEnd": 68100,
+            "contracts": 0
+          },
+          {
+            "label": "Экзамен ГИБДД с сопровождением",
+            "plan": 31500,
+            "paid": 31500,
+            "atEnd": 27000,
+            "contracts": 0
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "label": "2026-12-16",
+        "plan": 190750,
+        "paid": 186750,
+        "atEnd": 186750,
+        "contracts": 1
+      },
+      {
+        "label": "2026-12-17",
+        "plan": 112759,
+        "paid": 92534,
+        "atEnd": 92534,
+        "contracts": 3
+      },
+      {
+        "label": "2026-12-18",
+        "plan": 80525,
+        "paid": 80525,
+        "atEnd": 80525,
+        "contracts": 0
+      },
+      {
+        "label": "2026-12-19",
+        "plan": 89130,
+        "paid": 65600,
+        "atEnd": 65600,
+        "contracts": 2
+      },
+      {
+        "label": "2026-12-20",
+        "plan": 80800,
+        "paid": 80800,
+        "atEnd": 80800,
+        "contracts": 0
+      },
+      {
+        "label": "2026-12-21",
+        "plan": 40100,
+        "paid": 25800,
+        "atEnd": 25800,
+        "contracts": 2
+      },
+      {
+        "label": "2026-12-22",
+        "plan": 44350,
+        "paid": 44350,
+        "atEnd": 44350,
+        "contracts": 0
+      },
+      {
+        "label": "2026-12-23",
+        "plan": 142075,
+        "paid": 102900,
+        "atEnd": 77100,
+        "contracts": 4
+      }
+    ],
+    "instalments": {
+      "start": "2026-12-16",
+      "end": "2026-12-23",
+      "asOf": "2026-12-24",
+      "list": "https://docs.google.com/spreadsheets/d/1-RDvlrp7P_d5lbwzCHeHSHwJTNfH3n7gZaV069NeZGg/edit#gid=603037141&fvid=414875075",
+      "category": "B",
+      "unconfirmed": 0,
+      "plan": 411339,
+      "paid": 331609,
+      "atEnd": 321609,
+      "contracts": 7,
+      "count": 37,
+      "groups": [
+        {
+          "label": "Обучение · договоры прошлых месяцев",
+          "plan": 284714,
+          "paid": 228009,
+          "atEnd": 228009,
+          "contracts": 5,
+          "items": [
+            {
+              "label": "Комфорт",
+              "plan": 146109,
+              "paid": 108334,
+              "atEnd": 108334,
+              "contracts": 3
+            },
+            {
+              "label": "Базовый",
+              "plan": 138605,
+              "paid": 119675,
+              "atEnd": 119675,
+              "contracts": 2
+            }
+          ]
+        },
+        {
+          "label": "Обучение · набор месяца",
+          "plan": 126625,
+          "paid": 103600,
+          "atEnd": 93600,
+          "contracts": 2,
+          "items": [
+            {
+              "label": "Комфорт",
+              "plan": 41725,
+              "paid": 30000,
+              "atEnd": 20000,
+              "contracts": 1
+            },
+            {
+              "label": "Базовый",
+              "plan": 64900,
+              "paid": 53600,
+              "atEnd": 53600,
+              "contracts": 1
+            },
+            {
+              "label": "Зимний старт",
+              "plan": 20000,
+              "paid": 20000,
+              "atEnd": 20000,
+              "contracts": 0
+            }
+          ]
+        }
+      ],
+      "days": [
+        {
+          "label": "2026-12-16",
+          "plan": 120950,
+          "paid": 120950,
+          "atEnd": 120950,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-17",
+          "plan": 32359,
+          "paid": 20634,
+          "atEnd": 20634,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-18",
+          "plan": 57025,
+          "paid": 57025,
+          "atEnd": 57025,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-19",
+          "plan": 49830,
+          "paid": 26300,
+          "atEnd": 26300,
+          "contracts": 2
+        },
+        {
+          "label": "2026-12-20",
+          "plan": 61300,
+          "paid": 61300,
+          "atEnd": 61300,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-21",
+          "plan": 21300,
+          "paid": 10000,
+          "atEnd": 10000,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-22",
+          "plan": 11300,
+          "paid": 11300,
+          "atEnd": 11300,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-23",
+          "plan": 57275,
+          "paid": 24100,
+          "atEnd": 14100,
+          "contracts": 3
+        }
+      ]
+    }
+  },
+  {
+    "start": "2026-12-09",
+    "end": "2026-12-15",
+    "asOf": "2026-12-24",
+    "list": "https://docs.google.com/spreadsheets/d/1-RDvlrp7P_d5lbwzCHeHSHwJTNfH3n7gZaV069NeZGg/edit#gid=2147172548",
+    "category": "B",
+    "unconfirmed": 10000,
+    "plan": 795508,
+    "paid": 690442,
+    "atEnd": 638617,
+    "contracts": 10,
+    "count": 89,
+    "groups": [
+      {
+        "label": "Обучение · договоры прошлых месяцев",
+        "plan": 445808,
+        "paid": 346742,
+        "atEnd": 305417,
+        "contracts": 9,
+        "items": [
+          {
+            "label": "Базовый",
+            "plan": 171608,
+            "paid": 126242,
+            "atEnd": 96217,
+            "contracts": 5
+          },
+          {
+            "label": "Комфорт",
+            "plan": 259300,
+            "paid": 220500,
+            "atEnd": 209200,
+            "contracts": 3
+          },
+          {
+            "label": "VIP PRK",
+            "plan": 14900,
+            "paid": 0,
+            "atEnd": 0,
+            "contracts": 1
+          }
+        ]
+      },
+      {
+        "label": "Обучение · набор месяца",
+        "plan": 30000,
+        "paid": 30000,
+        "atEnd": 30000,
+        "contracts": 0,
+        "items": [
+          {
+            "label": "Базовый",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 10000,
+            "contracts": 0
+          },
+          {
+            "label": "Зимний старт",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 10000,
+            "contracts": 0
+          },
+          {
+            "label": "Комфорт",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 10000,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Дополнительные услуги",
+        "plan": 182800,
+        "paid": 182800,
+        "atEnd": 182800,
+        "contracts": 0,
+        "items": [
+          {
+            "label": "Дополнительное вождение",
+            "plan": 86200,
+            "paid": 86200,
+            "atEnd": 86200,
+            "contracts": 0
+          },
+          {
+            "label": "Продление договора",
+            "plan": 24000,
+            "paid": 24000,
+            "atEnd": 24000,
+            "contracts": 0
+          },
+          {
+            "label": "Занятия к тарифу «РУЛИ сам»",
+            "plan": 20000,
+            "paid": 20000,
+            "atEnd": 20000,
+            "contracts": 0
+          },
+          {
+            "label": "Экзамен ГИБДД с сопровождением",
+            "plan": 20000,
+            "paid": 20000,
+            "atEnd": 20000,
+            "contracts": 0
+          },
+          {
+            "label": "Медкомиссия",
+            "plan": 18900,
+            "paid": 18900,
+            "atEnd": 18900,
+            "contracts": 0
+          },
+          {
+            "label": "Пересдача теории",
+            "plan": 5200,
+            "paid": 5200,
+            "atEnd": 5200,
+            "contracts": 0
+          },
+          {
+            "label": "Пересдача практики",
+            "plan": 5000,
+            "paid": 5000,
+            "atEnd": 5000,
+            "contracts": 0
+          },
+          {
+            "label": "Теория",
+            "plan": 2500,
+            "paid": 2500,
+            "atEnd": 2500,
+            "contracts": 0
+          },
+          {
+            "label": "Пробное занятие",
+            "plan": 1000,
+            "paid": 1000,
+            "atEnd": 1000,
+            "contracts": 0
+          }
+        ]
+      },
+      {
+        "label": "Коммерческое вождение",
+        "plan": 136900,
+        "paid": 130900,
+        "atEnd": 120400,
+        "contracts": 1,
+        "items": [
+          {
+            "label": "Повторные занятия",
+            "plan": 24000,
+            "paid": 18000,
+            "atEnd": 12000,
+            "contracts": 1
+          },
+          {
+            "label": "Индивидуальные занятия",
+            "plan": 81400,
+            "paid": 81400,
+            "atEnd": 81400,
+            "contracts": 0
+          },
+          {
+            "label": "Экзамен ГИБДД с сопровождением",
+            "plan": 31500,
+            "paid": 31500,
+            "atEnd": 27000,
+            "contracts": 0
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "label": "2026-12-09",
+        "plan": 119375,
+        "paid": 95075,
+        "atEnd": 95075,
+        "contracts": 2
+      },
+      {
+        "label": "2026-12-10",
+        "plan": 34900,
+        "paid": 34900,
+        "atEnd": 28900,
+        "contracts": 0
+      },
+      {
+        "label": "2026-12-11",
+        "plan": 108475,
+        "paid": 108475,
+        "atEnd": 108475,
+        "contracts": 0
+      },
+      {
+        "label": "2026-12-12",
+        "plan": 106875,
+        "paid": 92975,
+        "atEnd": 75200,
+        "contracts": 1
+      },
+      {
+        "label": "2026-12-13",
+        "plan": 42533,
+        "paid": 35067,
+        "atEnd": 24717,
+        "contracts": 2
+      },
+      {
+        "label": "2026-12-14",
+        "plan": 141750,
+        "paid": 130450,
+        "atEnd": 125950,
+        "contracts": 1
+      },
+      {
+        "label": "2026-12-15",
+        "plan": 241600,
+        "paid": 193500,
+        "atEnd": 180300,
+        "contracts": 4
+      }
+    ],
+    "instalments": {
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "asOf": "2026-12-24",
+      "list": "https://docs.google.com/spreadsheets/d/1-RDvlrp7P_d5lbwzCHeHSHwJTNfH3n7gZaV069NeZGg/edit#gid=2147172548&fvid=1457554920",
+      "category": "B",
+      "unconfirmed": 10000,
+      "plan": 475808,
+      "paid": 376742,
+      "atEnd": 335417,
+      "contracts": 9,
+      "count": 39,
+      "groups": [
+        {
+          "label": "Обучение · договоры прошлых месяцев",
+          "plan": 445808,
+          "paid": 346742,
+          "atEnd": 305417,
+          "contracts": 9,
+          "items": [
+            {
+              "label": "Базовый",
+              "plan": 171608,
+              "paid": 126242,
+              "atEnd": 96217,
+              "contracts": 5
+            },
+            {
+              "label": "Комфорт",
+              "plan": 259300,
+              "paid": 220500,
+              "atEnd": 209200,
+              "contracts": 3
+            },
+            {
+              "label": "VIP PRK",
+              "plan": 14900,
+              "paid": 0,
+              "atEnd": 0,
+              "contracts": 1
+            }
+          ]
+        },
+        {
+          "label": "Обучение · набор месяца",
+          "plan": 30000,
+          "paid": 30000,
+          "atEnd": 30000,
+          "contracts": 0,
+          "items": [
+            {
+              "label": "Базовый",
+              "plan": 10000,
+              "paid": 10000,
+              "atEnd": 10000,
+              "contracts": 0
+            },
+            {
+              "label": "Зимний старт",
+              "plan": 10000,
+              "paid": 10000,
+              "atEnd": 10000,
+              "contracts": 0
+            },
+            {
+              "label": "Комфорт",
+              "plan": 10000,
+              "paid": 10000,
+              "atEnd": 10000,
+              "contracts": 0
+            }
+          ]
+        }
+      ],
+      "days": [
+        {
+          "label": "2026-12-09",
+          "plan": 61175,
+          "paid": 36875,
+          "atEnd": 36875,
+          "contracts": 2
+        },
+        {
+          "label": "2026-12-10",
+          "plan": 5900,
+          "paid": 5900,
+          "atEnd": 5900,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-11",
+          "plan": 60025,
+          "paid": 60025,
+          "atEnd": 60025,
+          "contracts": 0
+        },
+        {
+          "label": "2026-12-12",
+          "plan": 39975,
+          "paid": 26075,
+          "atEnd": 8300,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-13",
+          "plan": 28833,
+          "paid": 27367,
+          "atEnd": 17017,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-14",
+          "plan": 72400,
+          "paid": 61100,
+          "atEnd": 61100,
+          "contracts": 1
+        },
+        {
+          "label": "2026-12-15",
+          "plan": 207500,
+          "paid": 159400,
+          "atEnd": 146200,
+          "contracts": 4
+        }
+      ]
+    }
+  }
+]

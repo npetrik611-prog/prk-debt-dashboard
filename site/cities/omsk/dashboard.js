@@ -18,6 +18,7 @@ const reports = {
   check: {title:"Средний чек на выходе", cadence:"Ежемесячно, до 5-го числа за предыдущий месяц. Из АШК берём оплаты с учётом возвратов по день первой успешной сдачи практики ГИБДД включительно.", metric:"exit", label:"На день сдачи практики ГИБДД", unit:" р.", id:"1_98yXYtRnNtcZ9fiOTR-_kx70Y2JB0S0R-nsddbWBS8", gid:1},
   exams: {title:"Сдача экзаменов", cadence:"Ежемесячно, до 5-го числа за предыдущий месяц. Из журнала экзаменов АШК берём результаты первых попыток. В сводке — только категория B.", id:"1BK59tgNecFtjFObu3sJDV_1MBj_pHjM3SvEwUuMqZ9s", gid:1630812630}
 };
+if (cityKey === "ekb") reports.arrears = {title:"Долг по графику"};
 const keys = ["norm","time","cancel","check"];
 const examNames = {internalTheory:"Внутренняя теория",internalPractice:"Внутренняя практика",stateTheory:"Теория ГИБДД",statePractice:"Практика ГИБДД"};
 const examCategories = {all:"Все категории",B:"B",A:"A",CDE:"C / D / E"};
@@ -111,6 +112,11 @@ function choose(next,write = true) {
   tab = Object.hasOwn(reports,next.tab) ? next.tab : "overview";
   if (tab === "exams" || tab === "check") period = "month";
   if (Object.hasOwn(examNames,next.exam)) exam = next.exam;
+  if (cityKey === "ekb") {
+    document.body.classList.toggle("ekb-dues",tab === "arrears");
+    $("due-dates")?.remove();
+    $("due-scope")?.remove();
+  }
   if (write) {
     const params = new URLSearchParams({month:sel,period,tab});
     if (tab === "exams") params.set("exam",exam);
@@ -136,7 +142,7 @@ function choose(next,write = true) {
     b.onclick = () => showReport(k);
     return b;
   }));
-  paint();
+  paint(next.due);
 }
 function head(title,aside) {
   const h = el("div","sectionhead"); h.append(el("h2","",title));
@@ -593,8 +599,21 @@ function passDetail(root) {
   report.append(el("p","note","Если в один день в журнале есть разные результаты без номера попытки, берём первую запись по её номеру в АШК. При расхождении с архивной Google-сводкой её процент указан под расчётом."));
   root.append(report);
 }
-function paint() {
+function paint(due) {
   const root = $("content"); root.replaceChildren(); root.setAttribute("aria-busy","false");
+  if (tab === "arrears" && cityKey === "ekb") {
+    $("subtitle").textContent = "Просроченная задолженность по графику";
+    $("data-updated").textContent = "";
+    const pending = el("p","","Загружаем графики платежей…");
+    root.append(pending);
+    root.setAttribute("aria-busy","true");
+    import("./ekb-arrears.js").then(m => m.openReport(root, pending, due)).catch(() => {
+      if (!pending.isConnected) return;
+      pending.textContent = "Не удалось загрузить отчёт по графикам. Обнови страницу.";
+      root.setAttribute("aria-busy","false");
+    });
+    return;
+  }
   if (tab === "overview") overview(root); else detail(root,tab);
 }
 function fromURL() {choose(Object.fromEntries(new URLSearchParams(location.hash.slice(1))),false)}

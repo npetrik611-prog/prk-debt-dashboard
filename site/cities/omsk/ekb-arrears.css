@@ -1,0 +1,138 @@
+/* ЕХАЙ · Небо и лайм. The body class is removed on exit. */
+body.ekb-dues {
+  --ink:#101f67;--muted:#4e6080;--line:#dce5f4;--red:#a52746;--royal:#2448ea;--lime:#bcf414;
+  font:500 15px/1.45 "Inter","Segoe UI",Arial,sans-serif;
+  background:linear-gradient(130deg,#edf3ff 5%,#f7faff 55%,#e0e9ff) fixed;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.ekb-dues {
+  & .brand {background:#0d2482;border-color:var(--lime)}
+  & .brandrow {min-height:56px}
+  & .brand img {width:180px}
+  & .mast {padding:24px 0 17px;align-items:center}
+  & .mast h1 {font-size:clamp(30px,3.8vw,46px);letter-spacing:-.045em}
+  & .mast p {margin:5px 0 0;font-size:14px}
+  & #data-updated {font-size:12px}
+  & .pickers label:has(#month), & .pickers label:has(#period) {display:none}
+  & .pickers select {font:600 14px "Segoe UI",Arial,sans-serif;border:1px solid #b2c5f2;border-radius:12px;min-width:172px;height:42px}
+  & .pickers label {font-size:12px}
+  & nav {border-bottom:1px solid #cddaf0;margin-bottom:22px;gap:4px}
+  & nav button {padding:10px 13px;border:0;border-bottom:3px solid transparent;font-size:14px;border-radius:10px 10px 0 0}
+  & nav button:hover {background:#e0e9ff}
+  & nav button[aria-current] {background:#dce7ff;color:#183ab6;border-bottom-color:#2448ea}
+  & .du-intro,& .du-tools,& .du-options {display:flex;align-items:center;justify-content:space-between;gap:16px}
+  & .du-intro {margin-bottom:16px}
+  & .du-intro h2 {margin:0;font:700 clamp(24px,2.4vw,32px)/1.16 "Segoe UI",Arial,sans-serif;letter-spacing:-.034em;text-wrap:balance}
+  & .du-open {display:inline-flex;gap:18px;align-items:center;justify-content:center;text-decoration:none;background:var(--lime);color:#112646;font-weight:700;font-size:15px;white-space:nowrap;padding:11px 19px;border-radius:14px;box-shadow:0 3px 8px #64864214}
+  & .du-open span {font:700 20px/1 Arial}
+  & .du-open:hover {background:#afe309}
+  & .du-deck,& .du-trail {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  & .du-metric,& .du-table {border:1px solid var(--line);border-radius:19px;background:white;box-shadow:0 6px 21px -12px #3856a34a}
+  & .du-metric {position:relative;padding:20px 24px 24px;overflow:hidden}
+  & .du-plan {background:linear-gradient(145deg,#fff 3%,#f2f6ff 67%,#e0e9ff 100%);border-color:#cddaf0}
+  & .du-label {font-size:16px;font-weight:650}
+  & .du-metric strong {display:block;font:700 clamp(29px,3vw,44px)/1.15 "Segoe UI",Arial,sans-serif;letter-spacing:-.038em;margin:7px 0;white-space:nowrap}
+  & .du-note {font-size:14px;color:var(--muted)}
+  & .du-paid {background:linear-gradient(125deg,#142fa7,#2448ea 75%);color:white;border-color:#2448ea}
+  & .du-paid .du-note {color:white}
+  & .du-track {background:#ffffff42;height:7px;border-radius:4px;position:absolute;bottom:14px;right:24px;left:24px;overflow:hidden}
+  & .du-track i {display:block;height:100%;background:var(--lime);border-radius:4px}
+  & .du-red {background:#ffedf1;border-color:#f4cbd7;color:var(--red)}
+  & .du-red .du-note {color:#852e49}
+  & .du-paid {padding-bottom:32px}
+  & .du-trail {font-size:14px;margin:12px 0 20px;background:#ffffffb8;border:1px solid var(--line);border-radius:15px;gap:0}
+  & .du-trail>div {padding:12px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;align-items:center;color:var(--muted)}
+  & .du-trail>div+div {border-left:1px solid var(--line)}
+  & .du-trail b {font-size:16px;color:var(--ink);white-space:nowrap}
+  & .du-trail>div:nth-child(2) b {color:#183ab6}
+  & .du-tools {padding:18px 22px 15px;flex-wrap:wrap}
+  & .du-tools h3 {margin:0;font:700 21px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em}
+  & .du-switch {display:flex;border-radius:11px;padding:3px;background:#edf2ff}
+  & .du-switch button {padding:7px 14px;border-radius:9px;color:#40547a;border:0;font-size:14px;font-weight:650;background:transparent}
+  & .du-switch button:hover {background:#dce7ff}
+  & .du-switch [aria-pressed=true],& .du-switch [aria-pressed=true]:hover {color:white;background:var(--royal)}
+  & .du-filter {cursor:pointer;display:flex;gap:8px;align-items:center;font-size:14px;color:#364975}
+  & .du-filter input {margin:0;width:17px;height:17px;accent-color:var(--royal)}
+  & .du-row {display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr)) minmax(0,.84fr);align-items:center;column-gap:12px;padding:13px 22px;border-bottom:1px solid #e3ebf8;font-weight:600}
+  & .du-row>span:not(:first-child) {text-align:right}
+  & .du-columns {padding-block:10px;background:#edf3ff;font-size:13px;color:var(--muted);line-height:1.2}
+  & .du-group summary,& .du-rules summary {cursor:pointer}
+  & .du-group summary {list-style:none}
+  & .du-group summary::-webkit-details-marker {display:none}
+  & .du-name {display:flex;align-items:center;gap:10px}
+  & .du-name::before {content:"";width:7px;height:7px;border:solid #2754ce;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 5px 0 2px;flex-shrink:0}
+  & .du-group[open] .du-name::before {transform:rotate(135deg)}
+  & .du-group summary:hover,& .du-group[open] summary {background:#e7eeff}
+  & .du-count {justify-self:end;text-align:center!important;min-width:34px;border-radius:10px;padding:3px 7px;background:#edf3ff;color:#183ab6;font-size:14px}
+  & .du-num {white-space:nowrap}
+  & .du-num small {display:none}
+  & .du-due {color:var(--red);font-weight:750}
+  & .du-sub {padding-block:10px;background:#f7faff;font-size:14px;color:#3b5176;font-weight:500}
+  & .du-sub>span:first-child {padding-left:28px}
+  & .du-empty {margin:12px 22px}
+  & .du-foot {font-size:13px;color:var(--muted);margin:13px 22px}
+  & .du-rules {margin:17px 4px;color:var(--muted);font-size:14px}
+  & .du-rules summary {font-weight:650;color:#183ab6;width:fit-content}
+  & .du-rules p {margin:8px 0;max-width:90ch}
+  & :is(button,a,select,input,summary):focus-visible {outline:3px solid #3e63c8;outline-offset:2px}
+}
+@media (max-width:1050px) {
+  .ekb-dues {
+    & .wrap {width:calc(100% - 38px)}
+    & nav button {padding:8px;font-size:13px}
+    & .du-metric {padding-inline:16px}
+    & .du-track {right:16px;left:16px}
+    & .du-row {font-size:14px;column-gap:8px;padding-inline:16px;grid-template-columns:minmax(0,2fr) repeat(3,1fr) .75fr}
+    & .du-columns {font-size:12px}
+    & .du-trail>div {display:block}
+    & .du-trail b {display:block}
+    & .pickers select {min-width:155px}
+    & .du-note {font-size:13px}
+  }
+}
+@media (max-width:880px) {
+  .ekb-dues {
+    & .wrap {width:calc(100% - 26px)}
+    & .brandrow {min-height:45px}
+    & .brand img {width:140px}
+    & .mast {display:block;padding:15px 0 9px}
+    & .mast p {font-size:13px;margin:3px 0}
+    & .pickers {display:grid;grid-template-columns:1fr 1.18fr;gap:7px;margin-top:8px}
+    & .pickers label {font-size:11px;min-width:0}
+    & #due-scope {display:flex;align-items:center;gap:12px;grid-column:1/-1}
+    & #due-scope select {width:auto;flex:1;margin:0}
+    & .pickers select {min-width:0;width:100%;padding-inline:6px;font-size:12px;height:36px;margin-top:2px}
+    & nav {gap:2px;margin-bottom:14px}
+    & nav button {border-radius:7px;font-size:12px;padding:5px 7px}
+    & .du-intro {flex-direction:column;align-items:stretch;gap:10px;margin-bottom:10px}
+    & .du-intro h2 {font-size:22px}
+    & .du-open {padding:10px 12px;font-size:14px;border-radius:11px}
+    & .du-deck {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    & .du-metric {padding:12px 11px 15px;border-radius:14px}
+    & .du-metric strong {font-size:clamp(18px,5.5vw,27px);margin:4px 0}
+    & .du-label {font-size:13px}
+    & .du-note {font-size:12px}
+    & .du-track {bottom:8px;height:5px;left:11px;right:11px}
+    & .du-red,& .du-done {grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:11px 14px}
+    & .du-red strong,& .du-done strong {text-align:right;grid-column:2;grid-row:1/3;font-size:clamp(21px,6.6vw,32px)}
+    & .du-trail {display:block;margin:9px 0 13px;font-size:13px}
+    & .du-trail>div {display:flex;padding:7px 12px}
+    & .du-trail>div+div {border-left:0;border-top:1px solid var(--line)}
+    & .du-trail b {font-size:14px}
+    & .du-tools {padding:14px 12px;gap:12px}
+    & .du-tools h3 {font-size:18px}
+    & .du-options {gap:8px;flex-wrap:wrap;width:100%}
+    & .du-switch button {font-size:12px;padding:6px 9px}
+    & .du-filter {font-size:12px;gap:5px}
+    & .du-row {grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;padding:11px;gap:6px 3px}
+    & .du-row>span:first-child {grid-column:1/-1;grid-row:1;padding-right:45px}
+    & .du-count {grid-column:3;grid-row:1;font-size:12px;min-width:27px}
+    & .du-num {font-size:clamp(11px,3.3vw,14px)}
+    & .du-num small {display:block;font-size:11px;font-weight:500;color:var(--muted)}
+    & .du-row>.du-num:nth-child(2) {text-align:left}
+    & .du-row>.du-num:nth-child(3) {text-align:center}
+    & .du-columns {display:none}
+    & .du-sub>span:first-child {padding-left:10px}
+    & .du-foot {margin:10px 12px;font-size:12px}
+  }
+}
