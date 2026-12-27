@@ -5,7 +5,7 @@ const money = x => number.format(x) + " р.";
 const date = d => d.split("-").reverse().join(".");
 const dm = d => date(d).slice(0,5);
 const periodName = p => (p.start.slice(0,4) === p.end.slice(0,4) ? dm(p.start) : date(p.start)) + " – " + date(p.end);
-const debt = r => r.plan - r.paid;
+const debt = r => r.plan - r.paid - (r.adjusted || 0);
 function node(tag, name, text) {
   const x = document.createElement(tag);
   if (name) x.className = name;
@@ -18,10 +18,10 @@ function contracts(n) {
 }
 function checked(p) {
   const valid = r => [r.plan,r.atEnd,r.paid,r.contracts].every(v => Number.isFinite(v) && v >= 0)
-    && r.paid <= r.plan && r.atEnd <= r.plan && (debt(r)>0) === (r.contracts>0);
-  const agrees = (row,parts) => valid(row) && parts.every(valid) && ["plan","atEnd","paid"].every(
-    k => Math.abs(row[k]-parts.reduce((s,x)=>s+x[k],0)) < 0.005);
-  return p.city === city && agrees(p,p.categories) && p.start <= p.end && p.end < p.asOf && agrees(p,p.groups) && agrees(p,p.days)
+    && debt(r) >= 0 && (r.adjusted || 0) >= 0 && r.atEnd <= r.plan && (debt(r)>0) === (r.contracts>0);
+  const agrees = (row,parts) => valid(row) && parts.every(valid) && ["plan","atEnd","paid","adjusted"].every(
+    k => Math.abs((row[k]||0)-parts.reduce((s,x)=>s+(x[k]||0),0)) < 0.005);
+  return p.city === city && agrees(p,p.categories) && p.start <= p.end && p.end <= p.asOf && agrees(p,p.groups) && agrees(p,p.days)
     && p.groups.every(g => agrees(g,g.items)) && /^https:\/\/docs\.google\.com\/spreadsheets\/d\//.test(p.list);
 }
 const requested = new URLSearchParams(location.search).get("city");
@@ -62,13 +62,14 @@ function summary(p) {
   card(debt(p)?"du-red":"du-done","Просрочено",debt(p),p.contracts?contracts(p.contracts)+" с долгом":"Все взносы закрыты");
   const trail=node("section","du-trail");
   const change=p.paid-p.atEnd;
-  for (const [label,value] of [["Долг на конец "+dm(p.end),p.plan-p.atEnd],
-      [change<0?"Вернули после "+dm(p.end):"Погасили после "+dm(p.end),Math.abs(change)],
+  for (const [label,value] of [[p.asOf===p.end?"На момент сверки "+dm(p.end):"Долг на конец "+dm(p.end),p.plan-p.atEnd],
+      [p.asOf===p.end?"Доплаты после среза":change<0?"Вернули после "+dm(p.end):"Погасили после "+dm(p.end),Math.abs(change)],
       ["Остаток на "+dm(p.asOf),debt(p)]]) {
     const step=node("div");
     step.append(node("span","",label),node("b","",money(value)));
     trail.append(step);
   }
+  if (p.asOf===p.end) return [deck];
   return [deck,trail];
 }
 function details(p) {
@@ -89,6 +90,7 @@ function details(p) {
       const col=node("span","du-num"+(key==="due" && amount>0?" du-due":""));
       col.append(node("small","",label),document.createTextNode(money(amount)));
       row.append(col);
+      if (key==="due" && r.adjusted) col.append(node("small","","Снято "+money(r.adjusted)));
     }
     const n=node("span","du-count",r.contracts||"—");
     n.title="С долгом · "+contracts(r.contracts);
@@ -135,8 +137,8 @@ function rules(p) {
   for (const s of [
     p.partsOnly ? "Только рассрочка. Здесь показаны все взносы по услугам с несколькими сроками оплаты, включая первый взнос. Разовые платежи исключены." : "Берём взносы АШК с крайним сроком с "+date(p.start)+" по "+date(p.end)+" включительно. Учитываем первые взносы, рассрочку и разовые платежи за услуги. Списанные начисления исключаем.",
     "Оплата уменьшает долг по той же услуге и договору, начиная с ранних взносов. Учитываем предоплаты, частичные оплаты и возвраты. Поступления за другие сроки в факт не входят.",
-    p.restored ? "Выпуск восстановлен по графикам, доступным "+date(p.restored)+". Учтены операции до конца "+date(p.asOf)+". Если после этого меняли сроки или суммы задним числом, первоначальный график мог отличаться." : "",
-    "Долг на конец периода рассчитан по действующему графику и платежам до конца "+dm(p.end)+". В столбце «Оплачено» уже учтены доплаты до конца дня "+date(p.asOf)+".",
+    p.restored ? "Первоначальный план восстановлен по графикам, доступным "+date(p.restored)+". Переносы, списания и отсутствующие в АШК продажи исключены из текущей просрочки. В оплаты они не входят." : "",
+    "Оплаты учтены на "+date(p.asOf)+(p.cutTime?" в "+p.cutTime+" по Омску":"")+". При переносе срока взнос остаётся в первоначальном плане один раз.",
     "Обновляем по понедельникам. В набор месяца входят договоры на обучение, заключённые в месяце взноса. Коммерческое вождение и дополнительные услуги показаны отдельно.",
     p.unconfirmed ? "В оплатах АШК по этим продажам есть неподтверждённые операции на "+money(p.unconfirmed)+" Они учтены в остатках АШК." : "",
     "Имена и номера договоров доступны только в закрытой таблице РОЗ."
@@ -167,11 +169,12 @@ export async function openReport(root,pending,due) {
   };
   label.append(picker);$("city").parentElement.after(label,scopeLabel);
   $("subtitle").textContent=(partsOnly?"Только рассрочка":"Все услуги")+"   ·   "+periodName(p);
-  $("data-updated").textContent="АШК  ·  на конец "+date(p.asOf)+(p.restored?"  ·  восстановленный отчёт":"");
+  $("data-updated").textContent="АШК  ·  на "+date(p.asOf)+(p.cutTime?" в "+p.cutTime+" по Омску":"")+(p.restored?"  ·  восстановленный отчёт":"");
   const intro=node("div","du-intro");
   intro.append(node("h2","","Просроченная задолженность по графику"),reportLink(p));
   root.replaceChildren(intro,...summary(p),details(p),rules(p));
-  if (p.unconfirmed) root.querySelector(".du-trail").after(node("p","du-missing","В оплатах АШК учтено "+money(p.unconfirmed)+" без подтверждения. Сверь поступление перед закрытием недели."));
+  if (p.adjusted) intro.after(node("p","du-missing","Из просрочки исключено "+money(p.adjusted)+" В том числе "+[p.shifted?"перенесены сроки на "+money(p.shifted):"",p.writtenOff?"списано "+money(p.writtenOff):"",p.missing?"нет продажи в АШК на "+money(p.missing):""].filter(Boolean).join(", ")+" В оплатах этих сумм нет."));
+  if (p.unconfirmed) root.querySelector(".du-deck").after(node("p","du-missing","В оплатах АШК учтено "+money(p.unconfirmed)+" без подтверждения. Сверь поступление перед закрытием недели."));
   if (due && due!==p.end) intro.after(node("p","du-missing","За выбранные даты выпуска нет. Показан последний отчёт за "+periodName(p)+"."));
   root.setAttribute("aria-busy","false");
 }

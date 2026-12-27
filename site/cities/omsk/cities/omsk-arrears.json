@@ -1,216 +1,166 @@
 [
   {
-    "start": "2026-12-14",
-    "end": "2026-12-20",
-    "asOf": "2026-12-21",
-    "restored": "2026-12-24",
+    "start": "2026-12-21",
+    "end": "2026-12-27",
     "city": "omsk",
-    "list": "https://docs.google.com/spreadsheets/d/1bMzZLLU9ovdSQDoH6p_g6Yr_CEFGTaLhDucBWeJhoEs/edit#gid=2057297551",
-    "categories": [
-      {
-        "label": "B",
-        "plan": 2918269,
-        "paid": 2268248,
-        "atEnd": 2127568,
-        "contracts": 83
-      },
-      {
-        "label": "C",
-        "plan": 182500,
-        "paid": 127300,
-        "atEnd": 106300,
-        "contracts": 11
-      },
-      {
-        "label": "Спецтехника",
-        "plan": 97750,
-        "paid": 21750,
-        "atEnd": 16750,
-        "contracts": 7
-      },
-      {
-        "label": "CE",
-        "plan": 69333,
-        "paid": 64333,
-        "atEnd": 61333,
-        "contracts": 1
-      },
-      {
-        "label": "D",
-        "plan": 56500,
-        "paid": 56500,
-        "atEnd": 56500,
-        "contracts": 0
-      },
-      {
-        "label": "A",
-        "plan": 41000,
-        "paid": 41000,
-        "atEnd": 41000,
-        "contracts": 0
-      },
-      {
-        "label": "ДОПОГ",
-        "plan": 18500,
-        "paid": 18500,
-        "atEnd": 18500,
-        "contracts": 0
-      },
-      {
-        "label": "C и D",
-        "plan": 14000,
-        "paid": 0,
-        "atEnd": 0,
-        "contracts": 1
-      },
-      {
-        "label": "B и C",
-        "plan": 9500,
-        "paid": 0,
-        "atEnd": 0,
-        "contracts": 1
-      }
-    ],
-    "unconfirmed": 4500,
-    "plan": 3407352,
-    "paid": 2597631,
-    "atEnd": 2427951,
-    "contracts": 104,
-    "count": 519,
+    "asOf": "2026-12-27",
+    "list": "https://docs.google.com/spreadsheets/d/1bMzZLLU9ovdSQDoH6p_g6Yr_CEFGTaLhDucBWeJhoEs/edit#gid=2026122700",
     "groups": [
       {
         "label": "Обучение · договоры прошлых месяцев",
-        "plan": 1502477,
-        "paid": 923931,
-        "atEnd": 868951,
-        "contracts": 61,
         "items": [
           {
             "label": "Стандарт",
-            "plan": 633304,
-            "paid": 376563,
-            "atEnd": 345238,
-            "contracts": 22
+            "plan": 405560,
+            "paid": 221205,
+            "atEnd": 221205,
+            "adjusted": 0,
+            "contracts": 16
           },
           {
             "label": "Базовый",
-            "plan": 410920,
-            "paid": 248500,
-            "atEnd": 230825,
-            "contracts": 21
+            "plan": 132720,
+            "paid": 40425,
+            "atEnd": 40425,
+            "adjusted": 0,
+            "contracts": 12
           },
           {
             "label": "Комфорт",
-            "plan": 227990,
-            "paid": 151005,
-            "atEnd": 151005,
+            "plan": 250406,
+            "paid": 161006,
+            "atEnd": 161006,
+            "adjusted": 0,
+            "contracts": 6
+          },
+          {
+            "label": "Лёгкий старт",
+            "plan": 32250,
+            "paid": 8950,
+            "atEnd": 8950,
+            "adjusted": 0,
             "contracts": 4
           },
           {
             "label": "Digital",
-            "plan": 75000,
-            "paid": 30500,
-            "atEnd": 30500,
-            "contracts": 8
-          },
-          {
-            "label": "Спецтехника",
-            "plan": 21000,
-            "paid": 4000,
-            "atEnd": 4000,
+            "plan": 23000,
+            "paid": 7000,
+            "atEnd": 7000,
+            "adjusted": 0,
             "contracts": 4
           },
           {
-            "label": "VIP PRK",
-            "plan": 97000,
-            "paid": 82000,
-            "atEnd": 82000,
-            "contracts": 1
-          },
-          {
-            "label": "Лёгкий старт",
-            "plan": 37263,
-            "paid": 31363,
-            "atEnd": 25383,
-            "contracts": 1
-          }
-        ]
-      },
-      {
-        "label": "Обучение · набор месяца",
-        "plan": 709825,
-        "paid": 614650,
-        "atEnd": 544650,
-        "contracts": 8,
-        "items": [
-          {
             "label": "Спецтехника",
-            "plan": 76750,
-            "paid": 17750,
-            "atEnd": 12750,
-            "contracts": 3
-          },
-          {
-            "label": "Комфорт",
-            "plan": 79625,
-            "paid": 68400,
-            "atEnd": 68400,
-            "contracts": 1
-          },
-          {
-            "label": "Лёгкий старт",
-            "plan": 36850,
-            "paid": 26375,
-            "atEnd": 26375,
+            "plan": 40000,
+            "paid": 25000,
+            "atEnd": 25000,
+            "adjusted": 0,
             "contracts": 2
           },
           {
-            "label": "Стандарт",
-            "plan": 304600,
-            "paid": 295600,
-            "atEnd": 244600,
+            "label": "VIP PRK",
+            "plan": 119975,
+            "paid": 106225,
+            "atEnd": 106225,
+            "adjusted": 0,
             "contracts": 1
           },
           {
+            "label": "Лайт",
+            "plan": 5000,
+            "paid": 0,
+            "atEnd": 0,
+            "adjusted": 0,
+            "contracts": 1
+          }
+        ],
+        "plan": 1008911,
+        "paid": 569811,
+        "atEnd": 569811,
+        "adjusted": 0,
+        "contracts": 46
+      },
+      {
+        "label": "Обучение · набор месяца",
+        "items": [
+          {
+            "label": "Стандарт",
+            "plan": 529055,
+            "paid": 425200,
+            "atEnd": 425200,
+            "adjusted": 0,
+            "contracts": 11
+          },
+          {
             "label": "Базовый",
-            "plan": 50600,
-            "paid": 45125,
-            "atEnd": 42125,
+            "plan": 101700,
+            "paid": 82700,
+            "atEnd": 82700,
+            "adjusted": 0,
+            "contracts": 3
+          },
+          {
+            "label": "ДОПОГ",
+            "plan": 27000,
+            "paid": 9000,
+            "atEnd": 9000,
+            "adjusted": 0,
+            "contracts": 4
+          },
+          {
+            "label": "Лёгкий старт",
+            "plan": 22900,
+            "paid": 5000,
+            "atEnd": 5000,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Digital",
+            "plan": 72000,
+            "paid": 64000,
+            "atEnd": 64000,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Спецтехника",
+            "plan": 103750,
+            "paid": 98750,
+            "atEnd": 98750,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Комфорт",
+            "plan": 51000,
+            "paid": 46000,
+            "atEnd": 46000,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Байкер",
+            "plan": 14500,
+            "paid": 9500,
+            "atEnd": 9500,
+            "adjusted": 0,
             "contracts": 1
           },
           {
             "label": "Зимний старт",
-            "plan": 73300,
-            "paid": 73300,
-            "atEnd": 65300,
-            "contracts": 0
-          },
-          {
-            "label": "Digital",
-            "plan": 34500,
-            "paid": 34500,
-            "atEnd": 31500,
-            "contracts": 0
-          },
-          {
-            "label": "Байкер",
-            "plan": 19500,
-            "paid": 19500,
-            "atEnd": 19500,
-            "contracts": 0
-          },
-          {
-            "label": "ДОПОГ",
-            "plan": 18500,
-            "paid": 18500,
-            "atEnd": 18500,
+            "plan": 111700,
+            "paid": 111700,
+            "atEnd": 111700,
+            "adjusted": 0,
             "contracts": 0
           },
           {
             "label": "VIP PRK",
-            "plan": 10000,
-            "paid": 10000,
-            "atEnd": 10000,
+            "plan": 78500,
+            "paid": 78500,
+            "atEnd": 78500,
+            "adjusted": 0,
             "contracts": 0
           },
           {
@@ -218,50 +168,760 @@
             "plan": 5600,
             "paid": 5600,
             "atEnd": 5600,
+            "adjusted": 0,
             "contracts": 0
           }
-        ]
+        ],
+        "plan": 1117705,
+        "paid": 935950,
+        "atEnd": 935950,
+        "adjusted": 0,
+        "contracts": 23
       },
       {
         "label": "Дополнительные услуги",
-        "plan": 1177250,
-        "paid": 1041250,
-        "atEnd": 996550,
-        "contracts": 35,
+        "items": [
+          {
+            "label": "Экзамен ГИБДД",
+            "plan": 766500,
+            "paid": 423500,
+            "atEnd": 423500,
+            "adjusted": 0,
+            "contracts": 98
+          },
+          {
+            "label": "Дополнительное вождение",
+            "plan": 639800,
+            "paid": 445300,
+            "atEnd": 445300,
+            "adjusted": 0,
+            "contracts": 16
+          },
+          {
+            "label": "Продление договора",
+            "plan": 206000,
+            "paid": 134000,
+            "atEnd": 134000,
+            "adjusted": 0,
+            "contracts": 14
+          },
+          {
+            "label": "Внутренний экзамен · практика",
+            "plan": 149450,
+            "paid": 105350,
+            "atEnd": 105350,
+            "adjusted": 0,
+            "contracts": 18
+          },
+          {
+            "label": "Внутренний экзамен · теория",
+            "plan": 70000,
+            "paid": 57000,
+            "atEnd": 57000,
+            "adjusted": 0,
+            "contracts": 10
+          },
+          {
+            "label": "Внутренний экзамен · безлимит",
+            "plan": 10000,
+            "paid": 0,
+            "atEnd": 0,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Повышение тарифа",
+            "plan": 4000,
+            "paid": 0,
+            "atEnd": 0,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Теория",
+            "plan": 4800,
+            "paid": 2800,
+            "atEnd": 2800,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Занятия к тарифу «РУЛИ»",
+            "plan": 2800,
+            "paid": 2800,
+            "atEnd": 2800,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "АКПП",
+            "plan": 2000,
+            "paid": 2000,
+            "atEnd": 2000,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "Замена свидетельства",
+            "plan": 1000,
+            "paid": 1000,
+            "atEnd": 1000,
+            "adjusted": 0,
+            "contracts": 0
+          }
+        ],
+        "plan": 1856350,
+        "paid": 1173750,
+        "atEnd": 1173750,
+        "adjusted": 0,
+        "contracts": 155
+      },
+      {
+        "label": "Коммерческое вождение",
+        "items": [
+          {
+            "label": "Индивидуальные занятия",
+            "plan": 8100,
+            "paid": 8100,
+            "atEnd": 8100,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "Повторные занятия",
+            "plan": 2800,
+            "paid": 2800,
+            "atEnd": 2800,
+            "adjusted": 0,
+            "contracts": 0
+          }
+        ],
+        "plan": 10900,
+        "paid": 10900,
+        "atEnd": 10900,
+        "adjusted": 0,
+        "contracts": 0
+      }
+    ],
+    "days": [
+      {
+        "label": "2026-12-21",
+        "plan": 1033805,
+        "paid": 713730,
+        "atEnd": 713730,
+        "adjusted": 0,
+        "contracts": 35
+      },
+      {
+        "label": "2026-12-22",
+        "plan": 592091,
+        "paid": 504641,
+        "atEnd": 504641,
+        "adjusted": 0,
+        "contracts": 21
+      },
+      {
+        "label": "2026-12-23",
+        "plan": 509465,
+        "paid": 348040,
+        "atEnd": 348040,
+        "adjusted": 0,
+        "contracts": 26
+      },
+      {
+        "label": "2026-12-24",
+        "plan": 660925,
+        "paid": 474475,
+        "atEnd": 474475,
+        "adjusted": 0,
+        "contracts": 41
+      },
+      {
+        "label": "2026-12-25",
+        "plan": 739080,
+        "paid": 400125,
+        "atEnd": 400125,
+        "adjusted": 0,
+        "contracts": 66
+      },
+      {
+        "label": "2026-12-26",
+        "plan": 241925,
+        "paid": 133250,
+        "atEnd": 133250,
+        "adjusted": 0,
+        "contracts": 17
+      },
+      {
+        "label": "2026-12-27",
+        "plan": 216575,
+        "paid": 116150,
+        "atEnd": 116150,
+        "adjusted": 0,
+        "contracts": 18
+      }
+    ],
+    "categories": [
+      {
+        "label": "B",
+        "plan": 3198066,
+        "paid": 2235311,
+        "atEnd": 2235311,
+        "adjusted": 0,
+        "contracts": 177
+      },
+      {
+        "label": "D",
+        "plan": 261700,
+        "paid": 61200,
+        "atEnd": 61200,
+        "adjusted": 0,
+        "contracts": 11
+      },
+      {
+        "label": "C",
+        "plan": 207150,
+        "paid": 125700,
+        "atEnd": 125700,
+        "adjusted": 0,
+        "contracts": 23
+      },
+      {
+        "label": "Спецтехника",
+        "plan": 143750,
+        "paid": 123750,
+        "atEnd": 123750,
+        "adjusted": 0,
+        "contracts": 3
+      },
+      {
+        "label": "A",
+        "plan": 88500,
+        "paid": 83500,
+        "atEnd": 83500,
+        "adjusted": 0,
+        "contracts": 1
+      },
+      {
+        "label": "CE",
+        "plan": 67700,
+        "paid": 51950,
+        "atEnd": 51950,
+        "adjusted": 0,
+        "contracts": 5
+      },
+      {
+        "label": "ДОПОГ",
+        "plan": 27000,
+        "paid": 9000,
+        "atEnd": 9000,
+        "adjusted": 0,
+        "contracts": 4
+      }
+    ],
+    "count": 643,
+    "unconfirmed": 10000,
+    "plan": 3993866,
+    "paid": 2690411,
+    "atEnd": 2690411,
+    "adjusted": 0,
+    "contracts": 224,
+    "shifted": 0,
+    "writtenOff": 0,
+    "missing": 0,
+    "instalments": {
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "city": "omsk",
+      "asOf": "2026-12-27",
+      "list": "https://docs.google.com/spreadsheets/d/1bMzZLLU9ovdSQDoH6p_g6Yr_CEFGTaLhDucBWeJhoEs/edit#gid=2026122700&fvid=2026122100",
+      "groups": [
+        {
+          "label": "Обучение · договоры прошлых месяцев",
+          "items": [
+            {
+              "label": "Стандарт",
+              "plan": 405560,
+              "paid": 221205,
+              "atEnd": 221205,
+              "adjusted": 0,
+              "contracts": 16
+            },
+            {
+              "label": "Базовый",
+              "plan": 132720,
+              "paid": 40425,
+              "atEnd": 40425,
+              "adjusted": 0,
+              "contracts": 12
+            },
+            {
+              "label": "Комфорт",
+              "plan": 250406,
+              "paid": 161006,
+              "atEnd": 161006,
+              "adjusted": 0,
+              "contracts": 6
+            },
+            {
+              "label": "Лёгкий старт",
+              "plan": 32250,
+              "paid": 8950,
+              "atEnd": 8950,
+              "adjusted": 0,
+              "contracts": 4
+            },
+            {
+              "label": "Digital",
+              "plan": 23000,
+              "paid": 7000,
+              "atEnd": 7000,
+              "adjusted": 0,
+              "contracts": 4
+            },
+            {
+              "label": "Спецтехника",
+              "plan": 40000,
+              "paid": 25000,
+              "atEnd": 25000,
+              "adjusted": 0,
+              "contracts": 2
+            },
+            {
+              "label": "VIP PRK",
+              "plan": 119975,
+              "paid": 106225,
+              "atEnd": 106225,
+              "adjusted": 0,
+              "contracts": 1
+            },
+            {
+              "label": "Лайт",
+              "plan": 5000,
+              "paid": 0,
+              "atEnd": 0,
+              "adjusted": 0,
+              "contracts": 1
+            }
+          ],
+          "plan": 1008911,
+          "paid": 569811,
+          "atEnd": 569811,
+          "adjusted": 0,
+          "contracts": 46
+        },
+        {
+          "label": "Обучение · набор месяца",
+          "items": [
+            {
+              "label": "Стандарт",
+              "plan": 283555,
+              "paid": 233600,
+              "atEnd": 233600,
+              "adjusted": 0,
+              "contracts": 9
+            },
+            {
+              "label": "Базовый",
+              "plan": 51900,
+              "paid": 32900,
+              "atEnd": 32900,
+              "adjusted": 0,
+              "contracts": 3
+            },
+            {
+              "label": "Лёгкий старт",
+              "plan": 22900,
+              "paid": 5000,
+              "atEnd": 5000,
+              "adjusted": 0,
+              "contracts": 1
+            },
+            {
+              "label": "Digital",
+              "plan": 24000,
+              "paid": 16000,
+              "atEnd": 16000,
+              "adjusted": 0,
+              "contracts": 1
+            },
+            {
+              "label": "Спецтехника",
+              "plan": 23750,
+              "paid": 18750,
+              "atEnd": 18750,
+              "adjusted": 0,
+              "contracts": 1
+            },
+            {
+              "label": "Комфорт",
+              "plan": 20000,
+              "paid": 15000,
+              "atEnd": 15000,
+              "adjusted": 0,
+              "contracts": 1
+            },
+            {
+              "label": "Байкер",
+              "plan": 14500,
+              "paid": 9500,
+              "atEnd": 9500,
+              "adjusted": 0,
+              "contracts": 1
+            },
+            {
+              "label": "Зимний старт",
+              "plan": 43000,
+              "paid": 43000,
+              "atEnd": 43000,
+              "adjusted": 0,
+              "contracts": 0
+            },
+            {
+              "label": "VIP PRK",
+              "plan": 13500,
+              "paid": 13500,
+              "atEnd": 13500,
+              "adjusted": 0,
+              "contracts": 0
+            }
+          ],
+          "plan": 497105,
+          "paid": 387250,
+          "atEnd": 387250,
+          "adjusted": 0,
+          "contracts": 17
+        },
+        {
+          "label": "Дополнительные услуги",
+          "items": [
+            {
+              "label": "Повышение тарифа",
+              "plan": 4000,
+              "paid": 0,
+              "atEnd": 0,
+              "adjusted": 0,
+              "contracts": 1
+            }
+          ],
+          "plan": 4000,
+          "paid": 0,
+          "atEnd": 0,
+          "adjusted": 0,
+          "contracts": 1
+        }
+      ],
+      "days": [
+        {
+          "label": "2026-12-21",
+          "plan": 331855,
+          "paid": 215530,
+          "atEnd": 215530,
+          "adjusted": 0,
+          "contracts": 17
+        },
+        {
+          "label": "2026-12-22",
+          "plan": 222941,
+          "paid": 200941,
+          "atEnd": 200941,
+          "adjusted": 0,
+          "contracts": 3
+        },
+        {
+          "label": "2026-12-23",
+          "plan": 251665,
+          "paid": 181390,
+          "atEnd": 181390,
+          "adjusted": 0,
+          "contracts": 6
+        },
+        {
+          "label": "2026-12-24",
+          "plan": 207325,
+          "paid": 123525,
+          "atEnd": 123525,
+          "adjusted": 0,
+          "contracts": 9
+        },
+        {
+          "label": "2026-12-25",
+          "plan": 339230,
+          "paid": 160825,
+          "atEnd": 160825,
+          "adjusted": 0,
+          "contracts": 17
+        },
+        {
+          "label": "2026-12-26",
+          "plan": 79125,
+          "paid": 50900,
+          "atEnd": 50900,
+          "adjusted": 0,
+          "contracts": 4
+        },
+        {
+          "label": "2026-12-27",
+          "plan": 77875,
+          "paid": 23950,
+          "atEnd": 23950,
+          "adjusted": 0,
+          "contracts": 8
+        }
+      ],
+      "categories": [
+        {
+          "label": "B",
+          "plan": 1302516,
+          "paid": 820311,
+          "atEnd": 820311,
+          "adjusted": 0,
+          "contracts": 50
+        },
+        {
+          "label": "Спецтехника",
+          "plan": 63750,
+          "paid": 43750,
+          "atEnd": 43750,
+          "adjusted": 0,
+          "contracts": 3
+        },
+        {
+          "label": "C",
+          "plan": 58500,
+          "paid": 26000,
+          "atEnd": 26000,
+          "adjusted": 0,
+          "contracts": 7
+        },
+        {
+          "label": "A",
+          "plan": 34500,
+          "paid": 29500,
+          "atEnd": 29500,
+          "adjusted": 0,
+          "contracts": 1
+        },
+        {
+          "label": "CE",
+          "plan": 29750,
+          "paid": 26500,
+          "atEnd": 26500,
+          "adjusted": 0,
+          "contracts": 1
+        },
+        {
+          "label": "D",
+          "plan": 21000,
+          "paid": 11000,
+          "atEnd": 11000,
+          "adjusted": 0,
+          "contracts": 2
+        }
+      ],
+      "count": 178,
+      "unconfirmed": 0,
+      "plan": 1510016,
+      "paid": 957061,
+      "atEnd": 957061,
+      "adjusted": 0,
+      "contracts": 64,
+      "shifted": 0,
+      "writtenOff": 0,
+      "missing": 0,
+      "cutTime": "23:59"
+    },
+    "cutTime": "23:59"
+  },
+  {
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "city": "omsk",
+    "restored": "2026-12-24",
+    "asOf": "2026-12-27",
+    "list": "https://docs.google.com/spreadsheets/d/1bMzZLLU9ovdSQDoH6p_g6Yr_CEFGTaLhDucBWeJhoEs/edit#gid=2057297551",
+    "groups": [
+      {
+        "label": "Обучение · договоры прошлых месяцев",
+        "items": [
+          {
+            "label": "Стандарт",
+            "plan": 633304,
+            "paid": 401613,
+            "atEnd": 345238,
+            "adjusted": 96766,
+            "contracts": 15
+          },
+          {
+            "label": "Базовый",
+            "plan": 410920,
+            "paid": 297550,
+            "atEnd": 230825,
+            "adjusted": 5400,
+            "contracts": 14
+          },
+          {
+            "label": "Комфорт",
+            "plan": 227990,
+            "paid": 164640,
+            "atEnd": 151005,
+            "adjusted": 44900,
+            "contracts": 2
+          },
+          {
+            "label": "Digital",
+            "plan": 75000,
+            "paid": 41000,
+            "atEnd": 30500,
+            "adjusted": 0,
+            "contracts": 5
+          },
+          {
+            "label": "VIP PRK",
+            "plan": 97000,
+            "paid": 82000,
+            "atEnd": 82000,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Спецтехника",
+            "plan": 21000,
+            "paid": 8000,
+            "atEnd": 4000,
+            "adjusted": 0,
+            "contracts": 3
+          },
+          {
+            "label": "Лёгкий старт",
+            "plan": 37263,
+            "paid": 31363,
+            "atEnd": 25383,
+            "adjusted": 0,
+            "contracts": 1
+          }
+        ],
+        "plan": 1502477,
+        "paid": 1026166,
+        "atEnd": 868951,
+        "adjusted": 147066,
+        "contracts": 41
+      },
+      {
+        "label": "Обучение · набор месяца",
+        "items": [
+          {
+            "label": "Спецтехника",
+            "plan": 76750,
+            "paid": 36750,
+            "atEnd": 12750,
+            "adjusted": 27000,
+            "contracts": 1
+          },
+          {
+            "label": "Лёгкий старт",
+            "plan": 36850,
+            "paid": 26375,
+            "atEnd": 26375,
+            "adjusted": 0,
+            "contracts": 2
+          },
+          {
+            "label": "Стандарт",
+            "plan": 304600,
+            "paid": 295600,
+            "atEnd": 244600,
+            "adjusted": 0,
+            "contracts": 1
+          },
+          {
+            "label": "Комфорт",
+            "plan": 79625,
+            "paid": 79625,
+            "atEnd": 68400,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "Зимний старт",
+            "plan": 73300,
+            "paid": 73300,
+            "atEnd": 65300,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "Базовый",
+            "plan": 50600,
+            "paid": 50600,
+            "atEnd": 42125,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "Digital",
+            "plan": 34500,
+            "paid": 34500,
+            "atEnd": 31500,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "Байкер",
+            "plan": 19500,
+            "paid": 19500,
+            "atEnd": 19500,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "ДОПОГ",
+            "plan": 18500,
+            "paid": 18500,
+            "atEnd": 18500,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "VIP PRK",
+            "plan": 10000,
+            "paid": 10000,
+            "atEnd": 10000,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "РУЛИ",
+            "plan": 5600,
+            "paid": 5600,
+            "atEnd": 5600,
+            "adjusted": 0,
+            "contracts": 0
+          }
+        ],
+        "plan": 709825,
+        "paid": 650350,
+        "atEnd": 544650,
+        "adjusted": 27000,
+        "contracts": 4
+      },
+      {
+        "label": "Дополнительные услуги",
         "items": [
           {
             "label": "Продление договора",
             "plan": 136000,
-            "paid": 88000,
+            "paid": 94000,
             "atEnd": 88000,
-            "contracts": 8
+            "adjusted": 0,
+            "contracts": 7
           },
           {
             "label": "Дополнительное вождение",
             "plan": 536400,
-            "paid": 499200,
+            "paid": 501800,
             "atEnd": 494000,
-            "contracts": 5
-          },
-          {
-            "label": "Внутренний экзамен · практика",
-            "plan": 132650,
-            "paid": 103250,
-            "atEnd": 93450,
-            "contracts": 12
-          },
-          {
-            "label": "Внутренний экзамен · теория",
-            "plan": 45500,
-            "paid": 37700,
-            "atEnd": 32500,
-            "contracts": 6
-          },
-          {
-            "label": "Экзамен ГИБДД",
-            "plan": 224000,
-            "paid": 217000,
-            "atEnd": 192500,
+            "adjusted": 19600,
             "contracts": 2
           },
           {
@@ -269,20 +929,39 @@
             "plan": 28000,
             "paid": 22400,
             "atEnd": 22400,
+            "adjusted": 0,
             "contracts": 1
           },
           {
-            "label": "АКПП",
-            "plan": 1000,
-            "paid": 0,
-            "atEnd": 0,
+            "label": "Экзамен ГИБДД",
+            "plan": 224000,
+            "paid": 220500,
+            "atEnd": 192500,
+            "adjusted": 0,
             "contracts": 1
+          },
+          {
+            "label": "Внутренний экзамен · теория",
+            "plan": 45500,
+            "paid": 42900,
+            "atEnd": 32500,
+            "adjusted": 0,
+            "contracts": 2
+          },
+          {
+            "label": "Внутренний экзамен · практика",
+            "plan": 132650,
+            "paid": 130200,
+            "atEnd": 93450,
+            "adjusted": 2450,
+            "contracts": 0
           },
           {
             "label": "Внутренний экзамен · безлимит",
             "plan": 40000,
             "paid": 40000,
             "atEnd": 40000,
+            "adjusted": 0,
             "contracts": 0
           },
           {
@@ -290,6 +969,7 @@
             "plan": 25100,
             "paid": 25100,
             "atEnd": 25100,
+            "adjusted": 0,
             "contracts": 0
           },
           {
@@ -297,6 +977,7 @@
             "plan": 5600,
             "paid": 5600,
             "atEnd": 5600,
+            "adjusted": 0,
             "contracts": 0
           },
           {
@@ -304,6 +985,15 @@
             "plan": 2000,
             "paid": 2000,
             "atEnd": 2000,
+            "adjusted": 0,
+            "contracts": 0
+          },
+          {
+            "label": "АКПП",
+            "plan": 1000,
+            "paid": 1000,
+            "atEnd": 0,
+            "adjusted": 0,
             "contracts": 0
           },
           {
@@ -311,22 +1001,25 @@
             "plan": 1000,
             "paid": 1000,
             "atEnd": 1000,
+            "adjusted": 0,
             "contracts": 0
           }
-        ]
+        ],
+        "plan": 1177250,
+        "paid": 1086500,
+        "atEnd": 996550,
+        "adjusted": 22050,
+        "contracts": 13
       },
       {
         "label": "Коммерческое вождение",
-        "plan": 17800,
-        "paid": 17800,
-        "atEnd": 17800,
-        "contracts": 0,
         "items": [
           {
             "label": "Индивидуальные занятия",
             "plan": 13000,
             "paid": 13000,
             "atEnd": 13000,
+            "adjusted": 0,
             "contracts": 0
           },
           {
@@ -334,211 +1027,242 @@
             "plan": 4800,
             "paid": 4800,
             "atEnd": 4800,
+            "adjusted": 0,
             "contracts": 0
           }
-        ]
+        ],
+        "plan": 17800,
+        "paid": 17800,
+        "atEnd": 17800,
+        "adjusted": 0,
+        "contracts": 0
       }
     ],
     "days": [
       {
         "label": "2026-12-14",
         "plan": 587925,
-        "paid": 462080,
+        "paid": 485380,
         "atEnd": 450280,
-        "contracts": 11
+        "adjusted": 57900,
+        "contracts": 6
       },
       {
         "label": "2026-12-15",
         "plan": 1006649,
-        "paid": 618683,
+        "paid": 667758,
         "atEnd": 607708,
-        "contracts": 45
+        "adjusted": 65866,
+        "contracts": 33
       },
       {
         "label": "2026-12-16",
         "plan": 354450,
-        "paid": 307000,
+        "paid": 328525,
         "atEnd": 302200,
-        "contracts": 10
+        "adjusted": 0,
+        "contracts": 4
       },
       {
         "label": "2026-12-17",
         "plan": 517075,
-        "paid": 448200,
+        "paid": 476500,
         "atEnd": 437300,
-        "contracts": 16
+        "adjusted": 9800,
+        "contracts": 6
       },
       {
         "label": "2026-12-18",
         "plan": 370535,
-        "paid": 321435,
+        "paid": 348335,
         "atEnd": 274430,
-        "contracts": 7
+        "adjusted": 0,
+        "contracts": 3
       },
       {
         "label": "2026-12-19",
         "plan": 229710,
-        "paid": 185650,
+        "paid": 210510,
         "atEnd": 172475,
-        "contracts": 5
+        "adjusted": 15200,
+        "contracts": 1
       },
       {
         "label": "2026-12-20",
         "plan": 341008,
-        "paid": 254583,
+        "paid": 263808,
         "atEnd": 183558,
-        "contracts": 10
+        "adjusted": 47350,
+        "contracts": 5
       }
     ],
+    "categories": [
+      {
+        "label": "B",
+        "plan": 2918269,
+        "paid": 2417933,
+        "atEnd": 2127568,
+        "adjusted": 169116,
+        "contracts": 43
+      },
+      {
+        "label": "C",
+        "plan": 182500,
+        "paid": 137800,
+        "atEnd": 106300,
+        "adjusted": 0,
+        "contracts": 8
+      },
+      {
+        "label": "Спецтехника",
+        "plan": 97750,
+        "paid": 44750,
+        "atEnd": 16750,
+        "adjusted": 27000,
+        "contracts": 4
+      },
+      {
+        "label": "CE",
+        "plan": 69333,
+        "paid": 64333,
+        "atEnd": 61333,
+        "adjusted": 0,
+        "contracts": 1
+      },
+      {
+        "label": "D",
+        "plan": 56500,
+        "paid": 56500,
+        "atEnd": 56500,
+        "adjusted": 0,
+        "contracts": 0
+      },
+      {
+        "label": "A",
+        "plan": 41000,
+        "paid": 41000,
+        "atEnd": 41000,
+        "adjusted": 0,
+        "contracts": 0
+      },
+      {
+        "label": "ДОПОГ",
+        "plan": 18500,
+        "paid": 18500,
+        "atEnd": 18500,
+        "adjusted": 0,
+        "contracts": 0
+      },
+      {
+        "label": "C и D",
+        "plan": 14000,
+        "paid": 0,
+        "atEnd": 0,
+        "adjusted": 0,
+        "contracts": 1
+      },
+      {
+        "label": "B и C",
+        "plan": 9500,
+        "paid": 0,
+        "atEnd": 0,
+        "adjusted": 0,
+        "contracts": 1
+      }
+    ],
+    "count": 519,
+    "unconfirmed": 23500,
+    "plan": 3407352,
+    "paid": 2780816,
+    "atEnd": 2427951,
+    "adjusted": 196116,
+    "contracts": 58,
+    "shifted": 133066,
+    "writtenOff": 14000,
+    "missing": 49050,
     "instalments": {
       "start": "2026-12-14",
       "end": "2026-12-20",
-      "asOf": "2026-12-21",
-      "restored": "2026-12-24",
       "city": "omsk",
+      "restored": "2026-12-24",
+      "asOf": "2026-12-27",
       "list": "https://docs.google.com/spreadsheets/d/1bMzZLLU9ovdSQDoH6p_g6Yr_CEFGTaLhDucBWeJhoEs/edit#gid=2057297551&fvid=1007692787",
-      "categories": [
-        {
-          "label": "B",
-          "plan": 1627519,
-          "paid": 1109998,
-          "atEnd": 1012018,
-          "contracts": 49
-        },
-        {
-          "label": "C",
-          "plan": 135200,
-          "paid": 83500,
-          "atEnd": 69500,
-          "contracts": 10
-        },
-        {
-          "label": "CE",
-          "plan": 40333,
-          "paid": 35333,
-          "atEnd": 32333,
-          "contracts": 1
-        },
-        {
-          "label": "Спецтехника",
-          "plan": 38750,
-          "paid": 21750,
-          "atEnd": 16750,
-          "contracts": 4
-        },
-        {
-          "label": "D",
-          "plan": 32500,
-          "paid": 32500,
-          "atEnd": 32500,
-          "contracts": 0
-        },
-        {
-          "label": "A",
-          "plan": 31500,
-          "paid": 31500,
-          "atEnd": 31500,
-          "contracts": 0
-        },
-        {
-          "label": "C и D",
-          "plan": 14000,
-          "paid": 0,
-          "atEnd": 0,
-          "contracts": 1
-        },
-        {
-          "label": "B и C",
-          "plan": 9500,
-          "paid": 0,
-          "atEnd": 0,
-          "contracts": 1
-        }
-      ],
-      "unconfirmed": 0,
-      "plan": 1929302,
-      "paid": 1314581,
-      "atEnd": 1194601,
-      "contracts": 66,
-      "count": 240,
       "groups": [
         {
           "label": "Обучение · договоры прошлых месяцев",
-          "plan": 1502477,
-          "paid": 923931,
-          "atEnd": 868951,
-          "contracts": 61,
           "items": [
             {
               "label": "Стандарт",
               "plan": 633304,
-              "paid": 376563,
+              "paid": 401613,
               "atEnd": 345238,
-              "contracts": 22
+              "adjusted": 96766,
+              "contracts": 15
             },
             {
               "label": "Базовый",
               "plan": 410920,
-              "paid": 248500,
+              "paid": 297550,
               "atEnd": 230825,
-              "contracts": 21
+              "adjusted": 5400,
+              "contracts": 14
             },
             {
               "label": "Комфорт",
               "plan": 227990,
-              "paid": 151005,
+              "paid": 164640,
               "atEnd": 151005,
-              "contracts": 4
+              "adjusted": 44900,
+              "contracts": 2
             },
             {
               "label": "Digital",
               "plan": 75000,
-              "paid": 30500,
+              "paid": 41000,
               "atEnd": 30500,
-              "contracts": 8
-            },
-            {
-              "label": "Спецтехника",
-              "plan": 21000,
-              "paid": 4000,
-              "atEnd": 4000,
-              "contracts": 4
+              "adjusted": 0,
+              "contracts": 5
             },
             {
               "label": "VIP PRK",
               "plan": 97000,
               "paid": 82000,
               "atEnd": 82000,
+              "adjusted": 0,
               "contracts": 1
+            },
+            {
+              "label": "Спецтехника",
+              "plan": 21000,
+              "paid": 8000,
+              "atEnd": 4000,
+              "adjusted": 0,
+              "contracts": 3
             },
             {
               "label": "Лёгкий старт",
               "plan": 37263,
               "paid": 31363,
               "atEnd": 25383,
+              "adjusted": 0,
               "contracts": 1
             }
-          ]
+          ],
+          "plan": 1502477,
+          "paid": 1026166,
+          "atEnd": 868951,
+          "adjusted": 147066,
+          "contracts": 41
         },
         {
           "label": "Обучение · набор месяца",
-          "plan": 426825,
-          "paid": 390650,
-          "atEnd": 325650,
-          "contracts": 5,
           "items": [
-            {
-              "label": "Комфорт",
-              "plan": 79625,
-              "paid": 68400,
-              "atEnd": 68400,
-              "contracts": 1
-            },
             {
               "label": "Лёгкий старт",
               "plan": 36850,
               "paid": 26375,
               "atEnd": 26375,
+              "adjusted": 0,
               "contracts": 2
             },
             {
@@ -546,20 +1270,23 @@
               "plan": 186900,
               "paid": 177900,
               "atEnd": 131900,
+              "adjusted": 0,
               "contracts": 1
             },
             {
-              "label": "Базовый",
-              "plan": 23700,
-              "paid": 18225,
-              "atEnd": 15225,
-              "contracts": 1
+              "label": "Комфорт",
+              "plan": 79625,
+              "paid": 79625,
+              "atEnd": 68400,
+              "adjusted": 0,
+              "contracts": 0
             },
             {
               "label": "Digital",
               "plan": 34500,
               "paid": 34500,
               "atEnd": 31500,
+              "adjusted": 0,
               "contracts": 0
             },
             {
@@ -567,6 +1294,15 @@
               "plan": 27500,
               "paid": 27500,
               "atEnd": 19500,
+              "adjusted": 0,
+              "contracts": 0
+            },
+            {
+              "label": "Базовый",
+              "plan": 23700,
+              "paid": 23700,
+              "atEnd": 15225,
+              "adjusted": 0,
               "contracts": 0
             },
             {
@@ -574,6 +1310,7 @@
               "plan": 17750,
               "paid": 17750,
               "atEnd": 12750,
+              "adjusted": 0,
               "contracts": 0
             },
             {
@@ -581,6 +1318,7 @@
               "plan": 10000,
               "paid": 10000,
               "atEnd": 10000,
+              "adjusted": 0,
               "contracts": 0
             },
             {
@@ -588,62 +1326,153 @@
               "plan": 10000,
               "paid": 10000,
               "atEnd": 10000,
+              "adjusted": 0,
               "contracts": 0
             }
-          ]
+          ],
+          "plan": 426825,
+          "paid": 407350,
+          "atEnd": 325650,
+          "adjusted": 0,
+          "contracts": 3
         }
       ],
       "days": [
         {
           "label": "2026-12-14",
           "plan": 306475,
-          "paid": 233930,
+          "paid": 236930,
           "atEnd": 233930,
-          "contracts": 7
+          "adjusted": 30900,
+          "contracts": 5
         },
         {
           "label": "2026-12-15",
           "plan": 815499,
-          "paid": 459433,
+          "paid": 506208,
           "atEnd": 451958,
-          "contracts": 38
+          "adjusted": 65866,
+          "contracts": 28
         },
         {
           "label": "2026-12-16",
           "plan": 114800,
-          "paid": 90450,
+          "paid": 96175,
           "atEnd": 90450,
-          "contracts": 3
+          "adjusted": 0,
+          "contracts": 2
         },
         {
           "label": "2026-12-17",
           "plan": 135075,
-          "paid": 114150,
+          "paid": 124100,
           "atEnd": 114150,
-          "contracts": 4
+          "adjusted": 0,
+          "contracts": 2
         },
         {
           "label": "2026-12-18",
           "plan": 217785,
-          "paid": 185435,
+          "paid": 208585,
           "atEnd": 147230,
-          "contracts": 4
+          "adjusted": 0,
+          "contracts": 2
         },
         {
           "label": "2026-12-19",
           "plan": 128910,
-          "paid": 94650,
+          "paid": 119510,
           "atEnd": 83925,
-          "contracts": 4
+          "adjusted": 5400,
+          "contracts": 1
         },
         {
           "label": "2026-12-20",
           "plan": 210758,
-          "paid": 136533,
+          "paid": 142008,
           "atEnd": 72958,
-          "contracts": 6
+          "adjusted": 44900,
+          "contracts": 4
         }
-      ]
-    }
+      ],
+      "categories": [
+        {
+          "label": "B",
+          "plan": 1627519,
+          "paid": 1214433,
+          "atEnd": 1012018,
+          "adjusted": 147066,
+          "contracts": 31
+        },
+        {
+          "label": "C",
+          "plan": 135200,
+          "paid": 94000,
+          "atEnd": 69500,
+          "adjusted": 0,
+          "contracts": 7
+        },
+        {
+          "label": "CE",
+          "plan": 40333,
+          "paid": 35333,
+          "atEnd": 32333,
+          "adjusted": 0,
+          "contracts": 1
+        },
+        {
+          "label": "Спецтехника",
+          "plan": 38750,
+          "paid": 25750,
+          "atEnd": 16750,
+          "adjusted": 0,
+          "contracts": 3
+        },
+        {
+          "label": "D",
+          "plan": 32500,
+          "paid": 32500,
+          "atEnd": 32500,
+          "adjusted": 0,
+          "contracts": 0
+        },
+        {
+          "label": "A",
+          "plan": 31500,
+          "paid": 31500,
+          "atEnd": 31500,
+          "adjusted": 0,
+          "contracts": 0
+        },
+        {
+          "label": "C и D",
+          "plan": 14000,
+          "paid": 0,
+          "atEnd": 0,
+          "adjusted": 0,
+          "contracts": 1
+        },
+        {
+          "label": "B и C",
+          "plan": 9500,
+          "paid": 0,
+          "atEnd": 0,
+          "adjusted": 0,
+          "contracts": 1
+        }
+      ],
+      "count": 240,
+      "unconfirmed": 0,
+      "plan": 1929302,
+      "paid": 1433516,
+      "atEnd": 1194601,
+      "adjusted": 147066,
+      "contracts": 44,
+      "shifted": 133066,
+      "writtenOff": 14000,
+      "missing": 0,
+      "cutTime": "23:59"
+    },
+    "cutTime": "23:59"
   }
 ]

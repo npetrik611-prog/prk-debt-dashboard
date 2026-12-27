@@ -69,6 +69,7 @@ function getRecord(k,p = period,m = sel) {
 function dateLabel(r) {
   if (!r) return "За период нет данных";
   if (!r.start) return "Итог месяца · по " + short(r.end);
+  if (r.postedThrough) return (r.basis === "mtd" ? "С начала месяца" : span(r.start,r.end)) + " · проводки по " + short(r.postedThrough);
   if (r.observed) return "С начала месяца · данные в таблице на " + short(r.end);
   if (r.basis === "mtd") return "С начала месяца по " + short(r.end);
   return span(r.start,r.end);
@@ -280,7 +281,7 @@ function overview(root) {
   dueCard.onclick=()=>showReport("arrears");
   cards.append(dueCard);
   const monthShown=sel, weekShown=period;
-  import("./arrears.js?v=20261224-all").then(m=>m.overviewCard(dueCard,week,monthShown,
+  import("./arrears.js?v=20261227-week").then(m=>m.overviewCard(dueCard,week,monthShown,
     due=>choose({month:monthShown,period:weekShown,tab:"arrears",due}))).catch(()=>{
       dueCard.textContent="Долг по графику · открыть отчёт ↗";
     }).finally(()=>dueCard.removeAttribute("aria-busy"));
@@ -333,7 +334,7 @@ function waitingRow() {
   const day = r?.waitingAsOf || r?.asOf || r?.end;
   const notes = ["Ученики с медсправкой и без долга ждут первого назначения мастера."];
   if (day) notes.push("Данные АШК на " + short(day) + ".");
-  if (has(r?.waitingOverdue)) notes.push("Срок назначения прошёл у " + format(r.waitingOverdue," чел.") + ".");
+  if (has(r?.waitingOverdue)) notes.push((r.actionOn ? "К " + short(r.actionOn) + " срок назначения прошёл у " : "Срок назначения прошёл у ") + format(r.waitingOverdue," чел."));
   if (r?.waitingUnverified > 0) notes.push("Ещё у " + format(r.waitingUnverified," чел.") + " нужно подтвердить ШК.");
   return ["Готовы к вождению и ждут назначения мастера",format(r?.waitingEligible," чел."),notes.join(" ")];
 }
@@ -369,7 +370,7 @@ function normDetail(root,r) {
   ];
   const grid = el("div","detail-grid");
   const signalsDate = r.asOf || r.end;
-  grid.append(panel("Что требует внимания директора",metricList(rows),"Срез на " + short(signalsDate) + ". В списке нормы у ученика есть повод для действия и недобор до нормы его этапа. Указана основная причина. Ожидание мастера берём из отчёта по срокам."));
+  grid.append(panel("Что требует внимания директора",metricList(rows),(r.actionOn ? "К работе на " + short(r.actionOn) + ". Данные на " : "Срез на ") + short(signalsDate) + ". В списке нормы у ученика есть повод для действия и недобор до нормы его этапа. Указана основная причина. Ожидание мастера берём из отчёта по срокам."));
   if (cityKey !== "spb") grid.append(panel("Тариф РУЛИ",metricList([
     ["Учеников РУЛИ",format(r.ruliCount," чел.")],
     ["Мастера назначили на следующий день",format(r.onTime,"%"),"Доля учеников РУЛИ по исходному отчёту."],
@@ -384,7 +385,7 @@ function timeDetail(root,r) {
   const grid = el("div","detail-grid");
   grid.append(panel("Назначение мастера",metricList([
     ["Получили первое назначение · основные тарифы",format(r?.n," чел.")],
-    ["Средний срок первого назначения",format(r?.days," дн."),sample(r?.n)],
+    ["Средний срок первого назначения",format(r?.days," дн."),sample(r?.n) + (r?.longGapCount ? " У " + format(r.longGapCount," чел.") + " срок превысил три года. Без них средний срок составил бы " + format(r.otherDays," дн.") : "")],
     ["Получили первое назначение · РУЛИ",format(r?.rn," чел.")],
     ["Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),sample(r?.rn)],
     waitingRow()
@@ -421,10 +422,12 @@ function monthFinance(k,m) {
 }
 function cutoffText(r) {
   if (!r) return "Нет данных";
+  if (r.postedThrough) return "Проводки по " + short(r.postedThrough);
   if (r.observed) return "Данные в таблице на " + short(r.end);
   return r.start ? "По " + short(r.end) : "Полный месяц";
 }
 function cancelDetail(root,r) {
+  if (r?.postedThrough) root.append(el("p","caption","Предварительные данные. Последние проводки в бюджете за "+short(r.postedThrough)+". Суммы и доля могут измениться."));
   root.append(panel("Выплаты по расторгнутым договорам",metricList([
     ["Доля от выручки",format(r?.share,"%"),(cancelTone(r) === "above" ? "Выше нормы. " : "") + "Норма — до 2% включительно.",cancelTone(r)],
     ["Выплатили по расторжениям",format(r?.paid," р.")],["Выручка за тот же период",format(r?.revenue," р.")]
@@ -620,7 +623,7 @@ function paint(due) {
     const pending = el("p","","Загружаем графики платежей…");
     root.append(pending);
     root.setAttribute("aria-busy","true");
-    import("./arrears.js?v=20261224-all").then(m => m.openReport(root, pending, due)).catch(() => {
+    import("./arrears.js?v=20261227-week").then(m => m.openReport(root, pending, due)).catch(() => {
       if (!pending.isConnected) return;
       pending.textContent = "Не удалось загрузить отчёт по графикам. Обнови страницу.";
       root.setAttribute("aria-busy","false");
