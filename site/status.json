@@ -1,9 +1,9 @@
 {
-  "dataDate": "2026-12-23",
-  "sourceUpdated": "24.12.2026 в 09:23",
-  "preparedAt": "2026-12-24T09:23:55+06:00",
-  "total": 2831247,
-  "sha256": "ccad054f3065bcdd7e396f9211ed832097b064cdd01125bc5fd39679c1523d28",
+  "dataDate": "2026-12-27",
+  "sourceUpdated": "28.12.2026 в 09:40",
+  "preparedAt": "2026-12-28T09:40:42+06:00",
+  "total": 2963390,
+  "sha256": "0463535498eca39fd7d6353a30f117a6eabcc9603dd6f852d6e576cbf4bbba04",
   "automationEnabled": false,
   "timezone": "Asia/Omsk"
 }
