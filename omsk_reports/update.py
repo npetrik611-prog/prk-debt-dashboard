@@ -223,15 +223,29 @@ def waiting_release(db, r):
 
 
 def read_time(db, rows):
-    updated = iso(re.search(r"Обновлено (\d\d\.\d\d\.\d{4})", rows[1][0])[1])
+    stamp = re.search(r"Обновлено (\d\d\.\d\d\.\d{4})", rows[1][0])
+    issue = re.search(r"Первые назначения за .+? (\d{4}) года", rows[1][0])
+    if not stamp and not issue:
+        raise ValueError("Нет даты выпуска отчёта по срокам")
+    if stamp:
+        updated = iso(stamp[1])
+    else:
+        latest = next(str(cell) for cell in reversed(rows[4][1:]) if cell)
+        updated = iso(re.split("[–-]", latest)[-1] + "." + issue[1])
     for label, keys in [("Неделя", "n days rn rd"), ("Месяц", "n days rn rd driveN drive trainingN training rDriveN rDrive")]:
         i = next(i for i, r in enumerate(rows) if r and r[0] == label)
         keys = keys.split()
-        if any("учеников" not in rows[i+j+1][0].lower() if j % 2 == 0 else "средний срок" not in rows[i+j+1][0].lower() for j in range(len(keys))):
+        median = all("медиана" in rows[i+j+1][0].lower() for j in (1, 3))
+        if not median and updated >= date(2026, 12, 27):
+            raise ValueError("Для первого назначения нужна медиана сроков от 0 до 60 дней")
+        expected = ["учеников" if j % 2 == 0 else "медиана" if median and j < 4 else "средний срок" for j in range(len(keys))]
+        if any(term not in rows[i+j+1][0].lower() for j,term in enumerate(expected)):
             raise ValueError("Изменился формат показателей сроков")
         # Work backwards from the issue date to recover years across January.
         anchor = updated + DAY
-        for col in range(len(rows[i])-1, 0, -1):
+        # Column D in the monthly block is the director's personal comparison.
+        last_col = min(2, len(rows[i])-1) if label == "Месяц" and median else len(rows[i])-1
+        for col in range(last_col, 0, -1):
             title = rows[i][col]
             if not title:
                 continue
@@ -250,7 +264,12 @@ def read_time(db, rows):
                     raise ValueError("Проверить даты сроков")
                 anchor = end
             vals = {key: rows[i+j+1][col] for j,key in enumerate(keys)}
-            put(db, "time", end, vals, start)
+            if median:
+                for count, value in (("n", "days"), ("rn", "rd")):
+                    n, days = number(vals[count]), number(vals[value])
+                    if not isinstance(n, int) or n < 0 or (days is None) != (n == 0) or (n and not 0 <= days <= 60):
+                        raise ValueError("Проверить численность и медиану назначения")
+            put(db, "time", end, vals, start, **({"median60": True} if median else {}))
 
 
 def finance_period(db, report, end, values, fields):

@@ -69,7 +69,7 @@ function getRecord(k,p = period,m = sel) {
 function dateLabel(r) {
   if (!r) return "За период нет данных";
   if (!r.start) return "Итог месяца · по " + short(r.end);
-  if (r.postedThrough) return (r.basis === "mtd" ? "С начала месяца" : span(r.start,r.end)) + " · проводки по " + short(r.postedThrough);
+  if (r.postedThrough) return (r.basis === "mtd" ? "С начала месяца" : span(r.start,r.end)) + " · данные бюджета по " + short(r.postedThrough);
   if (r.observed) return "С начала месяца · данные в таблице на " + short(r.end);
   if (r.basis === "mtd") return "С начала месяца по " + short(r.end);
   return span(r.start,r.end);
@@ -91,6 +91,7 @@ function previous(k,r) {
 function changeLabel(k,r) {
   const spec = reports[k], a = r?.[spec.metric], b = previous(k,r)?.[spec.metric];
   if (!has(a) || !has(b) || r.basis === "mtd") return "";
+  if (k === "time" && r.median60 !== previous(k,r)?.median60) return "";
   const n = Math.round((a-b)*100)/100;
   const u = k === "cancel" ? " п. п." : spec.unit;
   return (n ? (n > 0 ? "+" : "−") + fmt.format(Math.abs(n)) + u : "Без изменений") + (r.start ? " к прошлой неделе" : " к прошлому месяцу");
@@ -230,7 +231,10 @@ function cityCard(k,r,month,selectedPeriod,periodText = dateLabel(r)) {
   const top = el("span","cardhead",spec.title); top.append(el("span","go","↗"));
   const v = r?.[spec.metric], info = [spec.label];
   if (k === "cancel") info.push("норма до 2% включительно");
-  if (k === "time" && has(r?.n)) info.push(sample(r.n));
+  if (k === "time" && has(r?.n)) {
+    if (r.median60) info[0] = "Медиана до назначения мастера · основные тарифы";
+    info.push(sample(r.n));
+  }
   if (k === "check" && has(r?.n)) info.push(sample(r.n));
   c.append(top,el("span","value" + (has(v) ? "" : " missing"),format(v,spec.unit)),el("span","what",info.join(" · ")));
   const change = changeLabel(k,r);
@@ -374,20 +378,21 @@ function normDetail(root,r) {
   if (cityKey !== "spb") grid.append(panel("Тариф РУЛИ",metricList([
     ["Учеников РУЛИ",format(r.ruliCount," чел.")],
     ["Мастера назначили на следующий день",format(r.onTime,"%"),"Доля учеников РУЛИ по исходному отчёту."],
-    ["Средний срок назначения мастера",format(r.ruliDays," дн.")],
+    ...(r.ruliMedian60 ? [["Медиана срока назначения мастера",format(r.ruliDays," дн."),"Сроки от 0 до 60 дней включительно. " + sample(r.ruliDaysN)]] : []),
     ["Занимаются в темпе тарифа",format(r.ruliPace," чел."),"В среднем не меньше одного занятия в неделю с начала вождения, перерыв меньше 14 дней и есть следующая запись."]
   ])));
   root.append(grid);
 }
 function timeDetail(root,r) {
+  const assignmentNote = excluded => r?.median60 ? "От 0 до 60 дней включительно." + (excluded ? " Свыше 60 дней исключено " + format(excluded," чел.") : "") : "";
   const data = db[sel], official = data?.finals.time;
   const month = has(official?.driveN) && has(official?.trainingN) && has(official?.rDriveN) ? official : data?.drivingDurations;
   const grid = el("div","detail-grid");
   grid.append(panel("Назначение мастера",metricList([
-    ["Получили первое назначение · основные тарифы",format(r?.n," чел.")],
-    ["Средний срок первого назначения",format(r?.days," дн."),sample(r?.n) + (r?.longGapCount ? " У " + format(r.longGapCount," чел.") + " срок превысил три года. Без них средний срок составил бы " + format(r.otherDays," дн.") : "")],
-    ["Получили первое назначение · РУЛИ",format(r?.rn," чел.")],
-    ["Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),sample(r?.rn)],
+    [r?.median60 ? "В расчёте · основные тарифы" : "Получили первое назначение · основные тарифы",format(r?.n," чел.")],
+    [r?.median60 ? "Медиана первого назначения" : "Средний срок первого назначения",format(r?.days," дн."),assignmentNote(r?.excluded)],
+    [r?.median60 ? "В расчёте · РУЛИ" : "Получили первое назначение · РУЛИ",format(r?.rn," чел.")],
+    [r?.median60 ? "Медиана первого назначения · РУЛИ" : "Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),assignmentNote(r?.rExcluded)],
     waitingRow()
   ]),dateLabel(r)));
   const caption = month ? "Итог за календарный месяц · " + monthName(sel) + (month === data?.drivingDurations ? " · по данным АШК" : "") : monthName(sel) + " · месячный расчёт пока отсутствует.";
@@ -422,12 +427,12 @@ function monthFinance(k,m) {
 }
 function cutoffText(r) {
   if (!r) return "Нет данных";
-  if (r.postedThrough) return "Проводки по " + short(r.postedThrough);
+  if (r.postedThrough) return "Данные бюджета по " + short(r.postedThrough);
   if (r.observed) return "Данные в таблице на " + short(r.end);
   return r.start ? "По " + short(r.end) : "Полный месяц";
 }
 function cancelDetail(root,r) {
-  if (r?.postedThrough) root.append(el("p","caption","Предварительные данные. Последние проводки в бюджете за "+short(r.postedThrough)+". Суммы и доля могут измениться."));
+  if (r?.postedThrough) root.append(el("p","caption","В бюджете учтены выручка и возвраты по "+short(r.postedThrough)+". Доля возвратов может измениться."));
   root.append(panel("Выплаты по расторгнутым договорам",metricList([
     ["Доля от выручки",format(r?.share,"%"),(cancelTone(r) === "above" ? "Выше нормы. " : "") + "Норма — до 2% включительно.",cancelTone(r)],
     ["Выплатили по расторжениям",format(r?.paid," р.")],["Выручка за тот же период",format(r?.revenue," р.")]
