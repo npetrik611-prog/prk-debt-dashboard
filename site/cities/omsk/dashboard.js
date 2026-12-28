@@ -232,7 +232,7 @@ function cityCard(k,r,month,selectedPeriod,periodText = dateLabel(r)) {
   const v = r?.[spec.metric], info = [spec.label];
   if (k === "cancel") info.push("норма до 2% включительно");
   if (k === "time" && has(r?.n)) {
-    if (r.median60) info[0] = "Медиана до назначения мастера · основные тарифы";
+    if (r.median60) info[0] = "Типичный срок назначения мастера · основные тарифы";
     info.push(sample(r.n));
   }
   if (k === "check" && has(r?.n)) info.push(sample(r.n));
@@ -378,7 +378,7 @@ function normDetail(root,r) {
   if (cityKey !== "spb") grid.append(panel("Тариф РУЛИ",metricList([
     ["Учеников РУЛИ",format(r.ruliCount," чел.")],
     ["Мастера назначили на следующий день",format(r.onTime,"%"),"Доля учеников РУЛИ по исходному отчёту."],
-    ...(r.ruliMedian60 ? [["Медиана срока назначения мастера",format(r.ruliDays," дн."),"Сроки от 0 до 60 дней включительно. " + sample(r.ruliDaysN)]] : []),
+    ...(r.ruliMedian60 ? [["Типичный срок назначения мастера",format(r.ruliDays," дн."),"Сроки от 0 до 60 дней включительно. " + sample(r.ruliDaysN)]] : []),
     ["Занимаются в темпе тарифа",format(r.ruliPace," чел."),"В среднем не меньше одного занятия в неделю с начала вождения, перерыв меньше 14 дней и есть следующая запись."]
   ])));
   root.append(grid);
@@ -390,9 +390,9 @@ function timeDetail(root,r) {
   const grid = el("div","detail-grid");
   grid.append(panel("Назначение мастера",metricList([
     [r?.median60 ? "В расчёте · основные тарифы" : "Получили первое назначение · основные тарифы",format(r?.n," чел.")],
-    [r?.median60 ? "Медиана первого назначения" : "Средний срок первого назначения",format(r?.days," дн."),assignmentNote(r?.excluded)],
+    [r?.median60 ? "Типичный срок до первого назначения" : "Средний срок первого назначения",format(r?.days," дн."),assignmentNote(r?.excluded)],
     [r?.median60 ? "В расчёте · РУЛИ" : "Получили первое назначение · РУЛИ",format(r?.rn," чел.")],
-    [r?.median60 ? "Медиана первого назначения · РУЛИ" : "Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),assignmentNote(r?.rExcluded)],
+    [r?.median60 ? "Типичный срок до первого назначения · РУЛИ" : "Средний срок первого назначения · РУЛИ",format(r?.rd," дн."),assignmentNote(r?.rExcluded)],
     waitingRow()
   ]),dateLabel(r)));
   const caption = month ? "Итог за календарный месяц · " + monthName(sel) + (month === data?.drivingDurations ? " · по данным АШК" : "") : monthName(sel) + " · месячный расчёт пока отсутствует.";
